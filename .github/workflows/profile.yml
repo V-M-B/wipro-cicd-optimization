@@ -32,7 +32,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cipro rebuild
-          for wf in ci-baseline.yml ci-optimized.yml ci-ephemeral.yml; do
+          for wf in ci-baseline.yml ci-cache.yml ci-parallel.yml ci-optimized.yml ci-ephemeral.yml; do
             if [ -f ".github/workflows/$wf" ]; then
               cipro fetch --repo "$GITHUB_REPOSITORY" --workflow "$wf" --last 200
             fi
@@ -40,7 +40,7 @@ jobs:
       - name: Build dashboard
         run: |
           args=""
-          for wf in ci-baseline.yml ci-optimized.yml ci-ephemeral.yml; do
+          for wf in ci-baseline.yml ci-cache.yml ci-parallel.yml ci-optimized.yml ci-ephemeral.yml; do
             [ -f ".github/workflows/$wf" ] && args="$args --workflow $wf"
           done
           pair=""
