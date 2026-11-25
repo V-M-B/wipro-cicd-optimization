@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import logs as logparse
 from . import report, store
-from .compare import compare, to_markdown
+from .compare import compare, compare_runs, to_markdown  # noqa: F401  (compare kept for library users)
 from .github import GitHub, resolve_token
 from .metrics import step_stats, summarize, workflow_runs
 
@@ -106,9 +106,22 @@ def cmd_report(args) -> int:
     return 0
 
 
+def pairing_mode(args) -> str:
+    """`auto`: per-branch pairing when a branch glob selects replay branches, per-SHA pairing otherwise."""
+    if args.pairing != "auto":
+        return args.pairing
+    return "branch" if args.branch_glob else "sha"
+
+
 def cmd_compare(args) -> int:
     con = store.connect(args.db)
-    res = compare(_load(con, args.a, args), _load(con, args.b, args))
+
+    def load_all(wf):
+        # every conclusion is loaded so that runs left out of the pairing can be reported
+        return workflow_runs(con, wf, branch_glob=args.branch_glob, success_only=False, since=args.since)
+
+    res = compare_runs(load_all(args.a), load_all(args.b), mode=pairing_mode(args),
+                       require_success=not args.include_failed)
     if args.json:
         Path(args.json).parent.mkdir(parents=True, exist_ok=True)
         Path(args.json).write_text(json.dumps(res, indent=2), encoding="utf-8")
@@ -199,6 +212,9 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--a", required=True)
     c.add_argument("--b", required=True)
     c.add_argument("--json", help="also write the raw result as JSON")
+    c.add_argument("--pairing", choices=["auto", "branch", "sha"], default="auto",
+                   help="branch: latest SHA per branch where both runs succeeded; sha: every common SHA; "
+                        "auto (default): branch if --branch-glob is given, else sha")
     filters(c)
     c.set_defaults(func=cmd_compare)
 

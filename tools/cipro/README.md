@@ -41,6 +41,19 @@ cipro rebuild
 Global option `--db` (default `experiments/results/cipro.sqlite`). Filters on `summary`, `report`,
 `compare`, `export`: `--branch-glob`, `--since`, `--include-failed` (default: successful runs only).
 
+### Pairing rule of `compare`
+
+Runs are always paired on the same head SHA. `--pairing branch` (the default when `--branch-glob` is given)
+treats each branch as one experiment commit: if a branch was re-pushed and has several SHAs, the latest SHA on
+which both workflows have a successful run is used, and within that SHA the latest successful run of each workflow.
+`--pairing sha` (the default without `--branch-glob`, e.g. for `main`) pairs every common SHA. Every run that is
+not used (cancelled, failed, no counterpart on its SHA, superseded by a later SHA, older duplicate) is listed after
+the table with its run id and reason, and in the `--json` output under `excluded`.
+
+```bash
+cipro compare --a ci-baseline.yml --b ci-parallel.yml --branch-glob 'exp/b/*' --json out.json
+```
+
 ## Metric definitions
 
 | Metric | Definition |

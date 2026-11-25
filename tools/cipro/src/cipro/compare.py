@@ -24,8 +24,74 @@ def pair(a_runs: list[RunMetrics], b_runs: list[RunMetrics]) -> list[tuple[RunMe
     return [(la[s], lb[s]) for s in sorted(set(la) & set(lb))]
 
 
-def compare(a_runs: list[RunMetrics], b_runs: list[RunMetrics], seed: int = 20261025) -> dict:
-    pairs = pair(a_runs, b_runs)
+PAIRING_MODES = ("branch", "sha")
+
+
+def _ok(r: RunMetrics, require_success: bool) -> bool:
+    return r.conclusion == "success" if require_success else r.conclusion is not None
+
+
+def pair_with_exclusions(
+    a_runs: list[RunMetrics], b_runs: list[RunMetrics], mode: str = "branch", require_success: bool = True,
+) -> tuple[list[tuple[RunMetrics, RunMetrics]], list[dict]]:
+    """Pair A and B runs on the same head SHA and account for every run that is not used.
+
+    mode="branch": per head branch, use the latest SHA (by run creation time) on which both workflows have a
+    usable run; older SHAs on the branch are excluded as superseded. This is the rule for replay branches,
+    where one branch is one experiment commit that may have been re-pushed.
+    mode="sha": every SHA on which both workflows have a usable run is one pair (for `main`).
+    Within a SHA the latest usable run of each workflow is used. A run is usable when it concluded `success`
+    (or, with require_success=False, when it completed at all).
+    Returns (pairs sorted by SHA, excluded runs as dicts with run_id, side, workflow, head_branch, head_sha,
+    conclusion and reason).
+    """
+    if mode not in PAIRING_MODES:
+        raise ValueError(f"mode must be one of {PAIRING_MODES}")
+    tagged = [("A", r) for r in a_runs] + [("B", r) for r in b_runs]
+    groups: dict[str, list[tuple[str, RunMetrics]]] = {}
+    for side, r in tagged:
+        key = (r.head_branch or "") if mode == "branch" else r.head_sha
+        groups.setdefault(key, []).append((side, r))
+
+    pairs: list[tuple[RunMetrics, RunMetrics]] = []
+    excluded: list[dict] = []
+    for key in sorted(groups):
+        members = groups[key]
+        by_sha: dict[str, dict[str, list[RunMetrics]]] = {}
+        for side, r in members:
+            by_sha.setdefault(r.head_sha, {"A": [], "B": []})[side].append(r)
+        last_seen = {sha: max(r.created_at for rs in d.values() for r in rs) for sha, d in by_sha.items()}
+        usable = {sha: {s: sorted((r for r in rs if _ok(r, require_success)), key=lambda r: r.created_at)
+                        for s, rs in d.items()} for sha, d in by_sha.items()}
+        candidates = [sha for sha, d in usable.items() if d["A"] and d["B"]]
+        chosen = max(candidates, key=lambda s: (last_seen[s], s)) if candidates else None
+        if chosen:
+            pairs.append((usable[chosen]["A"][-1], usable[chosen]["B"][-1]))
+        used = {id(p) for p in pairs[-1]} if chosen else set()
+        for side, r in members:
+            if id(r) in used:
+                continue
+            other = "B" if side == "A" else "A"
+            others = by_sha[r.head_sha][other]
+            if not _ok(r, require_success):
+                reason = f"conclusion {r.conclusion or 'none (not completed)'}"
+            elif r.head_sha == chosen:
+                reason = "older usable run of the same workflow on the same SHA"
+            elif chosen is not None and r.head_sha in candidates:
+                reason = f"superseded: branch is paired on later SHA {chosen[:7]}"
+            elif not others:
+                reason = f"no {other} run on the same SHA"
+            else:
+                desc = ", ".join(f"{o.id} {o.conclusion or 'not completed'}" for o in others)
+                reason = f"{other} run on the same SHA not usable ({desc})"
+            excluded.append({"run_id": r.id, "side": side, "workflow": r.workflow, "head_branch": r.head_branch,
+                             "head_sha": r.head_sha, "conclusion": r.conclusion, "reason": reason})
+    pairs.sort(key=lambda p: p[0].head_sha)
+    excluded.sort(key=lambda e: (e["head_branch"] or "", e["side"], e["run_id"]))
+    return pairs, excluded
+
+
+def _rows(pairs: list[tuple[RunMetrics, RunMetrics]], seed: int) -> list[dict]:
     rows = []
     for attr, label in METRICS:
         xs = [(getattr(a, attr), getattr(b, attr)) for a, b in pairs
@@ -42,7 +108,29 @@ def compare(a_runs: list[RunMetrics], b_runs: list[RunMetrics], seed: int = 2026
             "diff_p50": diff, "diff_ci95": [lo, hi],
             "reduction_pct": (-diff / a50 * 100) if a50 else None,
         })
-    return {"pairs": len(pairs), "shas": [a.head_sha for a, _ in pairs], "rows": rows}
+    return rows
+
+
+def compare(a_runs: list[RunMetrics], b_runs: list[RunMetrics], seed: int = 20261025) -> dict:
+    """Pair by SHA (latest run of each workflow per SHA) over runs the caller already filtered."""
+    pairs = pair(a_runs, b_runs)
+    return {"pairs": len(pairs), "shas": [a.head_sha for a, _ in pairs], "rows": _rows(pairs, seed)}
+
+
+def compare_runs(
+    a_runs: list[RunMetrics], b_runs: list[RunMetrics], mode: str = "branch", require_success: bool = True,
+    seed: int = 20261025,
+) -> dict:
+    """Like `compare`, but takes runs of every conclusion, pairs them with `pair_with_exclusions` and reports
+    the runs it did not use."""
+    pairs, excluded = pair_with_exclusions(a_runs, b_runs, mode=mode, require_success=require_success)
+    return {
+        "pairs": len(pairs), "shas": [a.head_sha for a, _ in pairs], "rows": _rows(pairs, seed),
+        "pairing": mode, "require_success": require_success,
+        "paired_runs": [{"head_branch": a.head_branch, "head_sha": a.head_sha, "a_run_id": a.id, "b_run_id": b.id}
+                        for a, b in pairs],
+        "excluded": excluded,
+    }
 
 
 def fmt(v, metric: str) -> str:
@@ -72,4 +160,18 @@ def to_markdown(result: dict, a_name: str, b_name: str) -> str:
         )
     lines.append("")
     lines.append("CI: paired bootstrap of the median difference, 5000 resamples, fixed seed.")
+    excluded = result.get("excluded") or []
+    if excluded:
+        n_a = sum(1 for e in excluded if e["side"] == "A")
+        lines += [
+            "",
+            f"Excluded runs: **{len(excluded)}** (A: {n_a}, B: {len(excluded) - n_a}); "
+            f"pairing rule: `{result.get('pairing', 'sha')}`.",
+            "",
+            "| Run | Side | Workflow | Branch | SHA | Conclusion | Reason |",
+            "|---:|---|---|---|---|---|---|",
+        ]
+        for e in excluded:
+            lines.append(f"| {e['run_id']} | {e['side']} | `{e['workflow']}` | `{e['head_branch']}` | "
+                         f"`{(e['head_sha'] or '')[:7]}` | {e['conclusion'] or 'not completed'} | {e['reason']} |")
     return "\n".join(lines)
