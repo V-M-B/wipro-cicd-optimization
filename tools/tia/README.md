@@ -38,4 +38,6 @@ Configuration reference: docstring at the top of `src/tia/select.py`; real confi
 Tests: `cd tools/tia && pytest --cov=tia` (25 tests, 98% coverage).
 
 **Hub files** (`hub_globs`): shared fixture modules that import most of the app (e.g. a root `conftest.py`).
-With a fresh coverage map, edges through a hub are not followed; without one, they are. See ADR-0005 addendum.
+Hubs are resolved per fixture: a test module depends on a hub only through the fixtures it requests (plus autouse
+fixtures), and each fixture depends on the modules its body references. A changed hub runs the full suite. The rule is
+the same with or without a coverage map. See ADR-0005, addendum 2 (it replaced an earlier rule that missed a fault).

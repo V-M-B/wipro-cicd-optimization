@@ -66,7 +66,7 @@ class AppDecision:
 
 
 class App:
-    def __init__(self, cfg: dict, repo: Path):
+    def __init__(self, cfg: dict, repo: Path) -> None:
         self.cfg = cfg
         self.repo = repo
         self.name = cfg["name"]

@@ -195,7 +195,7 @@ def reverse_closure(graph: dict[str, set[str]], tests: list[str]) -> dict[str, s
 
 
 # ----------------------------------------------------------------------------- pytest fixture-aware hubs
-def _fixture_info(hub: Path):
+def _fixture_info(hub: Path) -> tuple[dict, dict, bool]:
     """Parse a conftest: fixture name -> (names referenced in its body, fixtures it requests, autouse),
     module-level import bindings name -> dotted module, and whether it defines pytest hooks."""
     tree = ast.parse(hub.read_text(encoding="utf-8", errors="replace"))
