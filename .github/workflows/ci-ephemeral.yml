@@ -22,7 +22,7 @@ env:
 
 jobs:
   select:
-    if: vars.ARC_ENABLED == 'true'
+    if: vars.ARC_ENABLED == 'true' && github.actor == github.repository_owner
     runs-on: arc-retailops
     timeout-minutes: 5
     outputs:

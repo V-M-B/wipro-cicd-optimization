@@ -5,7 +5,8 @@ Differences, and nothing else:
   - toolchain setup steps removed (JDK, Node, Python preinstalled in the warm runner image)
   - Playwright browser cache/install steps removed (browsers + system deps baked into the image)
   - every job is gated on the repository variable ARC_ENABLED == 'true', so pushes do not queue forever
-    while the local cluster is down
+    while the local cluster is down, and on the actor being the repository owner (self-hosted runners never
+    run code pushed or dispatched by anyone else; there is no pull_request trigger)
   - triggers: exp/e/** pushes (replay round E) and manual dispatch only (never main)
 
 Run: python scripts/gen_ephemeral.py   (CI does not run this; the generated file is committed)
@@ -38,7 +39,8 @@ def main() -> int:
     t, n = re.subn(STEP_BLOCK, "", t)
     # gate the root job; every other job needs it
     t = t.replace("  select:\n    runs-on: arc-retailops",
-                  "  select:\n    if: vars.ARC_ENABLED == 'true'\n    runs-on: arc-retailops")
+                  "  select:\n    if: vars.ARC_ENABLED == 'true' && github.actor == github.repository_owner\n"
+                  "    runs-on: arc-retailops")
     # e2e no longer needs the Playwright version output
     DST.write_text(t, encoding="utf-8", newline="\n")
     print(f"wrote {DST.relative_to(ROOT)} ({n} setup steps removed)")
