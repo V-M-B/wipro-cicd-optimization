@@ -1,0 +1,926 @@
+{
+  "generated_at": "20261125T093248Z",
+  "status": "PARTIAL DATA: 11 of 30 commits paired; shard curve: no dispatches yet",
+  "commits_expected": 30,
+  "commits_paired": 11,
+  "compare": {
+    "pairs": 11,
+    "shas": [
+      "078c316d57c999872a75c7fbcdf32f6858c6ee86",
+      "174b2c0a7398db5cb83684a59e82c9ef0b492c72",
+      "4a62bd69d94a9b51a7774423badb708aa01fff1a",
+      "634a9c0b6d8d61dd270008c1a436f66004eb9041",
+      "83a4630d9f4c6178d77b9f1a4de36e82298cf18e",
+      "971c6ff293bbb878c406b441b01645319baa2c3b",
+      "9ac00cc6c6141e347db24f706a2609e950620e53",
+      "9ec47ea39212d30cf228875b77e5de249a4729d5",
+      "a564ebc66a4f36d734b6c2c7e08a010601b7dd1a",
+      "b60ce2a874b3e330e504895307313a3a3011f7a1",
+      "b69198fb9ad601a46d283b20219faa50248b374f"
+    ],
+    "rows": [
+      {
+        "metric": "wall_clock_s",
+        "label": "Wall-clock (s)",
+        "n_pairs": 11,
+        "a_p50": 334.0,
+        "a_p95": 401.0,
+        "b_p50": 173.0,
+        "b_p95": 968.0,
+        "diff_p50": -161.0,
+        "diff_ci95": [
+          -203.0,
+          447.0
+        ],
+        "reduction_pct": 48.20359281437126
+      },
+      {
+        "metric": "time_to_first_job_s",
+        "label": "Time to first job (s)",
+        "n_pairs": 11,
+        "a_p50": 3.0,
+        "a_p95": 3.5,
+        "b_p50": 2.0,
+        "b_p95": 3.0,
+        "diff_p50": -1.0,
+        "diff_ci95": [
+          -1.0,
+          0.0
+        ],
+        "reduction_pct": 33.33333333333333
+      },
+      {
+        "metric": "job_seconds",
+        "label": "Compute used (job-seconds)",
+        "n_pairs": 11,
+        "a_p50": 332.0,
+        "a_p95": 397.5,
+        "b_p50": 665.0,
+        "b_p95": 1475.5,
+        "diff_p50": 333.0,
+        "diff_ci95": [
+          269.0,
+          882.0
+        ],
+        "reduction_pct": -100.30120481927712
+      },
+      {
+        "metric": "billable_min",
+        "label": "Billable minutes",
+        "n_pairs": 11,
+        "a_p50": 6.0,
+        "a_p95": 7.0,
+        "b_p50": 20.0,
+        "b_p95": 33.5,
+        "diff_p50": 14.0,
+        "diff_ci95": [
+          13.0,
+          22.0
+        ],
+        "reduction_pct": -233.33333333333334
+      },
+      {
+        "metric": "cost_usd",
+        "label": "Cost per run (USD)",
+        "n_pairs": 11,
+        "a_p50": 0.036,
+        "a_p95": 0.042,
+        "b_p50": 0.12,
+        "b_p95": 0.201,
+        "diff_p50": 0.08399999999999999,
+        "diff_ci95": [
+          0.07799999999999999,
+          0.132
+        ],
+        "reduction_pct": -233.33333333333334
+      }
+    ],
+    "pairing": "branch",
+    "require_success": true,
+    "paired_runs": [
+      {
+        "head_branch": "exp/b/08-backend",
+        "head_sha": "078c316d57c999872a75c7fbcdf32f6858c6ee86",
+        "a_run_id": 40289281728,
+        "b_run_id": 40289281475
+      },
+      {
+        "head_branch": "exp/b/02-backend",
+        "head_sha": "174b2c0a7398db5cb83684a59e82c9ef0b492c72",
+        "a_run_id": 40283226985,
+        "b_run_id": 40283226826
+      },
+      {
+        "head_branch": "exp/b/14-backend",
+        "head_sha": "4a62bd69d94a9b51a7774423badb708aa01fff1a",
+        "a_run_id": 40308900848,
+        "b_run_id": 40308900785
+      },
+      {
+        "head_branch": "exp/b/11-docs",
+        "head_sha": "634a9c0b6d8d61dd270008c1a436f66004eb9041",
+        "a_run_id": 40302662280,
+        "b_run_id": 40302662585
+      },
+      {
+        "head_branch": "exp/b/12-config",
+        "head_sha": "83a4630d9f4c6178d77b9f1a4de36e82298cf18e",
+        "a_run_id": 40304476715,
+        "b_run_id": 40304476719
+      },
+      {
+        "head_branch": "exp/b/04-shared-lib",
+        "head_sha": "971c6ff293bbb878c406b441b01645319baa2c3b",
+        "a_run_id": 40284948554,
+        "b_run_id": 40284948533
+      },
+      {
+        "head_branch": "exp/b/03-analytics",
+        "head_sha": "9ac00cc6c6141e347db24f706a2609e950620e53",
+        "a_run_id": 40284288944,
+        "b_run_id": 40284289004
+      },
+      {
+        "head_branch": "exp/b/09-analytics",
+        "head_sha": "9ec47ea39212d30cf228875b77e5de249a4729d5",
+        "a_run_id": 40290401672,
+        "b_run_id": 40290401658
+      },
+      {
+        "head_branch": "exp/b/06-config",
+        "head_sha": "a564ebc66a4f36d734b6c2c7e08a010601b7dd1a",
+        "a_run_id": 40286136058,
+        "b_run_id": 40286136053
+      },
+      {
+        "head_branch": "exp/b/01-frontend",
+        "head_sha": "b60ce2a874b3e330e504895307313a3a3011f7a1",
+        "a_run_id": 40276529727,
+        "b_run_id": 40276529795
+      },
+      {
+        "head_branch": "exp/b/05-docs",
+        "head_sha": "b69198fb9ad601a46d283b20219faa50248b374f",
+        "a_run_id": 40285587760,
+        "b_run_id": 40285587746
+      }
+    ],
+    "excluded": [
+      {
+        "run_id": 40286702654,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/07-frontend",
+        "head_sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40286702642 cancelled)"
+      },
+      {
+        "run_id": 40286702642,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/07-frontend",
+        "head_sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40291894149,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/10-shared-lib",
+        "head_sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40292191965,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/10-shared-lib",
+        "head_sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40292191960 cancelled)"
+      },
+      {
+        "run_id": 40291894300,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/10-shared-lib",
+        "head_sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40292191960,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/10-shared-lib",
+        "head_sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40307011297,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/13-frontend",
+        "head_sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40307011307 failure)"
+      },
+      {
+        "run_id": 40307011307,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/13-frontend",
+        "head_sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+        "conclusion": "failure",
+        "reason": "conclusion failure"
+      },
+      {
+        "run_id": 40310759493,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/15-analytics",
+        "head_sha": "033b8ff748cc2913c2c46d26c326e0e94f89f928",
+        "conclusion": "success",
+        "reason": "no B run on the same SHA"
+      }
+    ]
+  },
+  "paired_table": {
+    "wall_clock_s": {
+      "metric": "wall_clock_s",
+      "n": 11,
+      "a_p50": 334.0,
+      "a_p95": 401.0,
+      "a_mean": 343.45454545454544,
+      "b_p50": 173.0,
+      "b_p95": 968.0,
+      "b_mean": 398.09090909090907,
+      "paired_diff_p50": -174.0
+    },
+    "time_to_first_job_s": {
+      "metric": "time_to_first_job_s",
+      "n": 11,
+      "a_p50": 3.0,
+      "a_p95": 3.5,
+      "a_mean": 2.727272727272727,
+      "b_p50": 2.0,
+      "b_p95": 3.0,
+      "b_mean": 2.4545454545454546,
+      "paired_diff_p50": 0.0
+    },
+    "queue_total_s": {
+      "metric": "queue_total_s",
+      "n": 11,
+      "a_p50": 3.0,
+      "a_p95": 3.5,
+      "a_mean": 2.727272727272727,
+      "b_p50": 47.0,
+      "b_p95": 52.0,
+      "b_mean": 46.72727272727273,
+      "paired_diff_p50": 45.0
+    },
+    "job_seconds": {
+      "metric": "job_seconds",
+      "n": 11,
+      "a_p50": 332.0,
+      "a_p95": 397.5,
+      "a_mean": 340.72727272727275,
+      "b_p50": 665.0,
+      "b_p95": 1475.5,
+      "b_mean": 876.6363636363636,
+      "paired_diff_p50": 345.0
+    },
+    "billable_min": {
+      "metric": "billable_min",
+      "n": 11,
+      "a_p50": 6.0,
+      "a_p95": 7.0,
+      "a_mean": 6.181818181818182,
+      "b_p50": 20.0,
+      "b_p95": 33.5,
+      "b_mean": 23.363636363636363,
+      "paired_diff_p50": 14.0
+    },
+    "cost_usd": {
+      "metric": "cost_usd",
+      "n": 11,
+      "a_p50": 0.036,
+      "a_p95": 0.042,
+      "a_mean": 0.03709090909090909,
+      "b_p50": 0.12,
+      "b_p95": 0.201,
+      "b_mean": 0.14018181818181819,
+      "paired_diff_p50": 0.08399999999999999
+    }
+  },
+  "wall_p50_ratio": 0.5179640718562875,
+  "planned_imbalance": [
+    {
+      "suite": "orders-api integration tests",
+      "job": "orders-it",
+      "shards": 1,
+      "units": 7,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 33.507,
+      "largest_unit_s": 18.091,
+      "lpt": {
+        "loads_s": [
+          33.507
+        ],
+        "max_s": 33.507,
+        "min_s": 33.507,
+        "spread_s": 0.0,
+        "ideal_s": 33.507
+      },
+      "round_robin": {
+        "loads_s": [
+          33.507
+        ],
+        "max_s": 33.507,
+        "min_s": 33.507,
+        "spread_s": 0.0,
+        "ideal_s": 33.507
+      }
+    },
+    {
+      "suite": "orders-api integration tests",
+      "job": "orders-it",
+      "shards": 2,
+      "units": 7,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 33.507,
+      "largest_unit_s": 18.091,
+      "lpt": {
+        "loads_s": [
+          18.091,
+          15.416
+        ],
+        "max_s": 18.091,
+        "min_s": 15.416,
+        "spread_s": 2.675,
+        "ideal_s": 16.754
+      },
+      "round_robin": {
+        "loads_s": [
+          25.7,
+          7.807
+        ],
+        "max_s": 25.7,
+        "min_s": 7.807,
+        "spread_s": 17.893,
+        "ideal_s": 16.753
+      }
+    },
+    {
+      "suite": "orders-api integration tests",
+      "job": "orders-it",
+      "shards": 4,
+      "units": 7,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 33.507,
+      "largest_unit_s": 18.091,
+      "lpt": {
+        "loads_s": [
+          18.091,
+          5.133,
+          5.067,
+          5.216
+        ],
+        "max_s": 18.091,
+        "min_s": 5.067,
+        "spread_s": 13.024,
+        "ideal_s": 8.377
+      },
+      "round_robin": {
+        "loads_s": [
+          5.133,
+          5.067,
+          20.567,
+          2.74
+        ],
+        "max_s": 20.567,
+        "min_s": 2.74,
+        "spread_s": 17.827,
+        "ideal_s": 8.377
+      }
+    },
+    {
+      "suite": "orders-api integration tests",
+      "job": "orders-it",
+      "shards": 8,
+      "units": 7,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 33.507,
+      "largest_unit_s": 18.091,
+      "lpt": {
+        "loads_s": [
+          18.091,
+          4.39,
+          2.76,
+          2.74,
+          2.476,
+          2.307,
+          0.743,
+          0
+        ],
+        "max_s": 18.091,
+        "min_s": 0,
+        "spread_s": 18.091,
+        "ideal_s": 4.188
+      },
+      "round_robin": {
+        "loads_s": [
+          4.39,
+          2.307,
+          2.476,
+          2.74,
+          0.743,
+          2.76,
+          18.091,
+          0
+        ],
+        "max_s": 18.091,
+        "min_s": 0,
+        "spread_s": 18.091,
+        "ideal_s": 4.188
+      }
+    },
+    {
+      "suite": "web unit tests (Vitest)",
+      "job": "web-unit",
+      "shards": 1,
+      "units": 44,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 8.296,
+      "largest_unit_s": 1.412,
+      "lpt": {
+        "loads_s": [
+          8.296
+        ],
+        "max_s": 8.296,
+        "min_s": 8.296,
+        "spread_s": 0.0,
+        "ideal_s": 8.296
+      },
+      "round_robin": {
+        "loads_s": [
+          8.296
+        ],
+        "max_s": 8.296,
+        "min_s": 8.296,
+        "spread_s": 0.0,
+        "ideal_s": 8.296
+      }
+    },
+    {
+      "suite": "web unit tests (Vitest)",
+      "job": "web-unit",
+      "shards": 2,
+      "units": 44,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 8.296,
+      "largest_unit_s": 1.412,
+      "lpt": {
+        "loads_s": [
+          4.148,
+          4.148
+        ],
+        "max_s": 4.148,
+        "min_s": 4.148,
+        "spread_s": 0.0,
+        "ideal_s": 4.148
+      },
+      "round_robin": {
+        "loads_s": [
+          4.949,
+          3.347
+        ],
+        "max_s": 4.949,
+        "min_s": 3.347,
+        "spread_s": 1.602,
+        "ideal_s": 4.148
+      }
+    },
+    {
+      "suite": "web unit tests (Vitest)",
+      "job": "web-unit",
+      "shards": 4,
+      "units": 44,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 8.296,
+      "largest_unit_s": 1.412,
+      "lpt": {
+        "loads_s": [
+          2.07,
+          2.078,
+          2.078,
+          2.07
+        ],
+        "max_s": 2.078,
+        "min_s": 2.07,
+        "spread_s": 0.008,
+        "ideal_s": 2.074
+      },
+      "round_robin": {
+        "loads_s": [
+          1.793,
+          1.22,
+          3.156,
+          2.127
+        ],
+        "max_s": 3.156,
+        "min_s": 1.22,
+        "spread_s": 1.936,
+        "ideal_s": 2.074
+      }
+    },
+    {
+      "suite": "web unit tests (Vitest)",
+      "job": "web-unit",
+      "shards": 8,
+      "units": 44,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 8.296,
+      "largest_unit_s": 1.412,
+      "lpt": {
+        "loads_s": [
+          1.412,
+          1.044,
+          0.975,
+          0.976,
+          0.969,
+          0.976,
+          0.976,
+          0.968
+        ],
+        "max_s": 1.412,
+        "min_s": 0.968,
+        "spread_s": 0.444,
+        "ideal_s": 1.037
+      },
+      "round_robin": {
+        "loads_s": [
+          1.392,
+          0.881,
+          1.332,
+          1.29,
+          0.401,
+          0.339,
+          1.824,
+          0.837
+        ],
+        "max_s": 1.824,
+        "min_s": 0.339,
+        "spread_s": 1.485,
+        "ideal_s": 1.037
+      }
+    },
+    {
+      "suite": "analytics tests (pytest)",
+      "job": "analytics-test",
+      "shards": 1,
+      "units": 33,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 43.349,
+      "largest_unit_s": 9.244,
+      "lpt": {
+        "loads_s": [
+          43.349
+        ],
+        "max_s": 43.349,
+        "min_s": 43.349,
+        "spread_s": 0.0,
+        "ideal_s": 43.349
+      },
+      "round_robin": {
+        "loads_s": [
+          43.349
+        ],
+        "max_s": 43.349,
+        "min_s": 43.349,
+        "spread_s": 0.0,
+        "ideal_s": 43.349
+      }
+    },
+    {
+      "suite": "analytics tests (pytest)",
+      "job": "analytics-test",
+      "shards": 2,
+      "units": 33,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 43.349,
+      "largest_unit_s": 9.244,
+      "lpt": {
+        "loads_s": [
+          21.673,
+          21.676
+        ],
+        "max_s": 21.676,
+        "min_s": 21.673,
+        "spread_s": 0.003,
+        "ideal_s": 21.674
+      },
+      "round_robin": {
+        "loads_s": [
+          35.913,
+          7.436
+        ],
+        "max_s": 35.913,
+        "min_s": 7.436,
+        "spread_s": 28.477,
+        "ideal_s": 21.674
+      }
+    },
+    {
+      "suite": "analytics tests (pytest)",
+      "job": "analytics-test",
+      "shards": 4,
+      "units": 33,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 43.349,
+      "largest_unit_s": 9.244,
+      "lpt": {
+        "loads_s": [
+          10.782,
+          10.985,
+          10.779,
+          10.803
+        ],
+        "max_s": 10.985,
+        "min_s": 10.779,
+        "spread_s": 0.206,
+        "ideal_s": 10.837
+      },
+      "round_robin": {
+        "loads_s": [
+          20.982,
+          6.812,
+          14.931,
+          0.624
+        ],
+        "max_s": 20.982,
+        "min_s": 0.624,
+        "spread_s": 20.358,
+        "ideal_s": 10.837
+      }
+    },
+    {
+      "suite": "analytics tests (pytest)",
+      "job": "analytics-test",
+      "shards": 8,
+      "units": 33,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 43.349,
+      "largest_unit_s": 9.244,
+      "lpt": {
+        "loads_s": [
+          9.244,
+          8.637,
+          7.52,
+          5.104,
+          3.647,
+          3.065,
+          3.067,
+          3.065
+        ],
+        "max_s": 9.244,
+        "min_s": 3.065,
+        "spread_s": 6.179,
+        "ideal_s": 5.419
+      },
+      "round_robin": {
+        "loads_s": [
+          20.561,
+          3.888,
+          12.724,
+          0.173,
+          0.421,
+          2.924,
+          2.207,
+          0.451
+        ],
+        "max_s": 20.561,
+        "min_s": 0.173,
+        "spread_s": 20.388,
+        "ideal_s": 5.419
+      }
+    }
+  ],
+  "measured_imbalance_round_b": {
+    "orders-it": {
+      "suite": "orders-api integration tests",
+      "runs": 11,
+      "shards_per_run": [
+        2
+      ],
+      "job_spread_p50_s": 14.0,
+      "job_spread_max_s": 28.0,
+      "test_step_spread_p50_s": 15.0,
+      "test_step_spread_max_s": 26.0
+    },
+    "web-unit": {
+      "suite": "web unit tests (Vitest)",
+      "runs": 11,
+      "shards_per_run": [
+        2
+      ],
+      "job_spread_p50_s": 4.0,
+      "job_spread_max_s": 10.0,
+      "test_step_spread_p50_s": 1.0,
+      "test_step_spread_max_s": 5.0
+    },
+    "analytics-test": {
+      "suite": "analytics tests (pytest)",
+      "runs": 11,
+      "shards_per_run": [
+        2
+      ],
+      "job_spread_p50_s": 4.0,
+      "job_spread_max_s": 12.0,
+      "test_step_spread_p50_s": 3.0,
+      "test_step_spread_max_s": 9.0
+    }
+  },
+  "shard_curve": {
+    "dispatches": [],
+    "summary_file": null,
+    "points": []
+  },
+  "non_success_parallel_runs": [
+    {
+      "run_id": 40286702642,
+      "branch": "exp/b/07-frontend",
+      "sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+      "conclusion": "cancelled",
+      "kind": "job timeout",
+      "jobs": [
+        {
+          "job": "web-e2e (webkit)",
+          "conclusion": "cancelled",
+          "job_s": 1219.0,
+          "timeout_min": 20,
+          "at_timeout": true,
+          "step": "Install Playwright system dependencies",
+          "step_s": 1199.0
+        }
+      ]
+    },
+    {
+      "run_id": 40291894300,
+      "branch": "exp/b/10-shared-lib",
+      "sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+      "conclusion": "cancelled",
+      "kind": "cancelled before any job reached its timeout",
+      "jobs": [
+        {
+          "job": "images (orders-api)",
+          "conclusion": "cancelled",
+          "job_s": 48.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "images (web)",
+          "conclusion": "cancelled",
+          "job_s": 73.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "orders-it (1)",
+          "conclusion": "cancelled",
+          "job_s": 62.0,
+          "timeout_min": 30,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "orders-it (0)",
+          "conclusion": "cancelled",
+          "job_s": 44.0,
+          "timeout_min": 30,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "analytics-test (0)",
+          "conclusion": "cancelled",
+          "job_s": 44.0,
+          "timeout_min": 15,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "analytics-test (1)",
+          "conclusion": "cancelled",
+          "job_s": 41.0,
+          "timeout_min": 15,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "web-e2e (firefox)",
+          "conclusion": "cancelled",
+          "job_s": 56.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "web-e2e (webkit)",
+          "conclusion": "cancelled",
+          "job_s": 90.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": "web - e2e tests (webkit)",
+          "step_s": 24.0
+        },
+        {
+          "job": "web-e2e (chromium)",
+          "conclusion": "cancelled",
+          "job_s": 91.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": "Install Playwright system dependencies",
+          "step_s": 68.0
+        },
+        {
+          "job": "publish",
+          "conclusion": "cancelled",
+          "job_s": 0.0,
+          "timeout_min": 15,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        }
+      ]
+    },
+    {
+      "run_id": 40292191960,
+      "branch": "exp/b/10-shared-lib",
+      "sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+      "conclusion": "cancelled",
+      "kind": "job timeout",
+      "jobs": [
+        {
+          "job": "web-e2e (webkit)",
+          "conclusion": "cancelled",
+          "job_s": 1219.0,
+          "timeout_min": 20,
+          "at_timeout": true,
+          "step": "Install Playwright system dependencies",
+          "step_s": 1196.0
+        }
+      ]
+    },
+    {
+      "run_id": 40307011307,
+      "branch": "exp/b/13-frontend",
+      "sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+      "conclusion": "failure",
+      "kind": "step failure",
+      "jobs": [
+        {
+          "job": "orders-it (1)",
+          "conclusion": "failure",
+          "job_s": 17.0,
+          "timeout_min": 30,
+          "at_timeout": false,
+          "step": "orders-api - integration tests (shard 1)",
+          "step_s": 0.0
+        }
+      ],
+      "log_line": "wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip"
+    }
+  ],
+  "playwright_system_deps_step_successful_runs": {
+    "n": 33,
+    "p50_s": 24.0,
+    "max_s": 968.0
+  }
+}

@@ -1,0 +1,1513 @@
+{
+  "generated_at": "20261125T123950Z",
+  "status": "complete data",
+  "commits_expected": 30,
+  "commits_paired": 30,
+  "compare": {
+    "pairs": 30,
+    "shas": [
+      "0000a193c330b25354ccdc6e787cd163dea4a97c",
+      "0215f5b387e6a46cbd28ecc9b7aea02faeb3c060",
+      "078c316d57c999872a75c7fbcdf32f6858c6ee86",
+      "174b2c0a7398db5cb83684a59e82c9ef0b492c72",
+      "19b45d20e15c3108df1ef79017e96a94db3d8900",
+      "1e8b2c6e776227b5e1b8251479763ddac11e0c35",
+      "1f7d857d4b9c78066cedd8a47dd22f470a2e7a0a",
+      "2ee11cd7360a145343d0957113b58b57c574c1fc",
+      "341fe59d1eaf9ab23904560ffdc4183e1faf5525",
+      "3b4343acfa5d35f94aba679668310574142555f4",
+      "4a62bd69d94a9b51a7774423badb708aa01fff1a",
+      "4abe22151b4eae1929674467be47a30b0ba187b6",
+      "634a9c0b6d8d61dd270008c1a436f66004eb9041",
+      "83a4630d9f4c6178d77b9f1a4de36e82298cf18e",
+      "971c6ff293bbb878c406b441b01645319baa2c3b",
+      "984b3a70395866a018835e27560592f7732e0070",
+      "9ac00cc6c6141e347db24f706a2609e950620e53",
+      "9afdca05118cd806fc9e33bdceb9480a0fd43de4",
+      "9ec47ea39212d30cf228875b77e5de249a4729d5",
+      "a078cc43b30357674b6191077f4d2dd525484df7",
+      "a564ebc66a4f36d734b6c2c7e08a010601b7dd1a",
+      "a681b97544132e4d6256c47886e2c6f81181b6e5",
+      "b60ce2a874b3e330e504895307313a3a3011f7a1",
+      "b69198fb9ad601a46d283b20219faa50248b374f",
+      "bf67085f7b5ab972bdeb9d2b28e063f5edea890c",
+      "c3206f7030ef17c38a02f1d2fb83122371fa5e69",
+      "c4ae1c99d1db61c152565e0e0247856e0f9606eb",
+      "d387edc9ac6f5a2f5545e86690633590048f3625",
+      "d64213d63377b8f0f491cdbc5d2b5f065fa3e50f",
+      "e830c51d07408ada8439e4d74ad485ab88c89496"
+    ],
+    "rows": [
+      {
+        "metric": "wall_clock_s",
+        "label": "Wall-clock (s)",
+        "n_pairs": 30,
+        "a_p50": 372.5,
+        "a_p95": 454.55,
+        "b_p50": 217.0,
+        "b_p95": 808.5,
+        "diff_p50": -155.5,
+        "diff_ci95": [
+          -195.0,
+          -132.5
+        ],
+        "reduction_pct": 41.74496644295302
+      },
+      {
+        "metric": "time_to_first_job_s",
+        "label": "Time to first job (s)",
+        "n_pairs": 30,
+        "a_p50": 3.0,
+        "a_p95": 3.0,
+        "b_p50": 2.0,
+        "b_p95": 3.0,
+        "diff_p50": -1.0,
+        "diff_ci95": [
+          -1.0,
+          0.0
+        ],
+        "reduction_pct": 33.33333333333333
+      },
+      {
+        "metric": "job_seconds",
+        "label": "Compute used (job-seconds)",
+        "n_pairs": 30,
+        "a_p50": 369.5,
+        "a_p95": 452.0,
+        "b_p50": 842.0,
+        "b_p95": 1431.5,
+        "diff_p50": 472.5,
+        "diff_ci95": [
+          424.5,
+          536.5
+        ],
+        "reduction_pct": -127.87550744248986
+      },
+      {
+        "metric": "billable_min",
+        "label": "Billable minutes",
+        "n_pairs": 30,
+        "a_p50": 7.0,
+        "a_p95": 8.0,
+        "b_p50": 23.0,
+        "b_p95": 32.0,
+        "diff_p50": 16.0,
+        "diff_ci95": [
+          14.5,
+          17.0
+        ],
+        "reduction_pct": -228.57142857142856
+      },
+      {
+        "metric": "cost_usd",
+        "label": "Cost per run (USD)",
+        "n_pairs": 30,
+        "a_p50": 0.042,
+        "a_p95": 0.048,
+        "b_p50": 0.138,
+        "b_p95": 0.192,
+        "diff_p50": 0.096,
+        "diff_ci95": [
+          0.087,
+          0.10199999999999998
+        ],
+        "reduction_pct": -228.57142857142856
+      }
+    ],
+    "pairing": "branch",
+    "require_success": true,
+    "paired_runs": [
+      {
+        "head_branch": "exp/b/24-config",
+        "head_sha": "0000a193c330b25354ccdc6e787cd163dea4a97c",
+        "a_run_id": 45587282159,
+        "b_run_id": 45587282672
+      },
+      {
+        "head_branch": "exp/b/19-frontend",
+        "head_sha": "0215f5b387e6a46cbd28ecc9b7aea02faeb3c060",
+        "a_run_id": 40319634321,
+        "b_run_id": 40319634314
+      },
+      {
+        "head_branch": "exp/b/08-backend",
+        "head_sha": "078c316d57c999872a75c7fbcdf32f6858c6ee86",
+        "a_run_id": 40289281728,
+        "b_run_id": 40289281475
+      },
+      {
+        "head_branch": "exp/b/02-backend",
+        "head_sha": "174b2c0a7398db5cb83684a59e82c9ef0b492c72",
+        "a_run_id": 40283226985,
+        "b_run_id": 40283226826
+      },
+      {
+        "head_branch": "exp/b/21-analytics",
+        "head_sha": "19b45d20e15c3108df1ef79017e96a94db3d8900",
+        "a_run_id": 40325000704,
+        "b_run_id": 40324998204
+      },
+      {
+        "head_branch": "exp/b/23-docs",
+        "head_sha": "1e8b2c6e776227b5e1b8251479763ddac11e0c35",
+        "a_run_id": 45585974967,
+        "b_run_id": 45585974993
+      },
+      {
+        "head_branch": "exp/b/28-shared-lib",
+        "head_sha": "1f7d857d4b9c78066cedd8a47dd22f470a2e7a0a",
+        "a_run_id": 45591829198,
+        "b_run_id": 45591829300
+      },
+      {
+        "head_branch": "exp/b/10-shared-lib",
+        "head_sha": "2ee11cd7360a145343d0957113b58b57c574c1fc",
+        "a_run_id": 45596943662,
+        "b_run_id": 45596943682
+      },
+      {
+        "head_branch": "exp/b/15-analytics",
+        "head_sha": "341fe59d1eaf9ab23904560ffdc4183e1faf5525",
+        "a_run_id": 45599344119,
+        "b_run_id": 45599344055
+      },
+      {
+        "head_branch": "exp/b/18-config",
+        "head_sha": "3b4343acfa5d35f94aba679668310574142555f4",
+        "a_run_id": 45613140111,
+        "b_run_id": 45613140134
+      },
+      {
+        "head_branch": "exp/b/14-backend",
+        "head_sha": "4a62bd69d94a9b51a7774423badb708aa01fff1a",
+        "a_run_id": 40308900848,
+        "b_run_id": 40308900785
+      },
+      {
+        "head_branch": "exp/b/25-frontend",
+        "head_sha": "4abe22151b4eae1929674467be47a30b0ba187b6",
+        "a_run_id": 45588574008,
+        "b_run_id": 45588573936
+      },
+      {
+        "head_branch": "exp/b/11-docs",
+        "head_sha": "634a9c0b6d8d61dd270008c1a436f66004eb9041",
+        "a_run_id": 40302662280,
+        "b_run_id": 40302662585
+      },
+      {
+        "head_branch": "exp/b/12-config",
+        "head_sha": "83a4630d9f4c6178d77b9f1a4de36e82298cf18e",
+        "a_run_id": 40304476715,
+        "b_run_id": 40304476719
+      },
+      {
+        "head_branch": "exp/b/04-shared-lib",
+        "head_sha": "971c6ff293bbb878c406b441b01645319baa2c3b",
+        "a_run_id": 40284948554,
+        "b_run_id": 40284948533
+      },
+      {
+        "head_branch": "exp/b/29-docs",
+        "head_sha": "984b3a70395866a018835e27560592f7732e0070",
+        "a_run_id": 45593149604,
+        "b_run_id": 45593150610
+      },
+      {
+        "head_branch": "exp/b/03-analytics",
+        "head_sha": "9ac00cc6c6141e347db24f706a2609e950620e53",
+        "a_run_id": 40284288944,
+        "b_run_id": 40284289004
+      },
+      {
+        "head_branch": "exp/b/27-analytics",
+        "head_sha": "9afdca05118cd806fc9e33bdceb9480a0fd43de4",
+        "a_run_id": 45590662582,
+        "b_run_id": 45590662929
+      },
+      {
+        "head_branch": "exp/b/09-analytics",
+        "head_sha": "9ec47ea39212d30cf228875b77e5de249a4729d5",
+        "a_run_id": 40290401672,
+        "b_run_id": 40290401658
+      },
+      {
+        "head_branch": "exp/b/17-docs",
+        "head_sha": "a078cc43b30357674b6191077f4d2dd525484df7",
+        "a_run_id": 40316155315,
+        "b_run_id": 40316155347
+      },
+      {
+        "head_branch": "exp/b/06-config",
+        "head_sha": "a564ebc66a4f36d734b6c2c7e08a010601b7dd1a",
+        "a_run_id": 40286136058,
+        "b_run_id": 40286136053
+      },
+      {
+        "head_branch": "exp/b/26-backend",
+        "head_sha": "a681b97544132e4d6256c47886e2c6f81181b6e5",
+        "a_run_id": 45589706208,
+        "b_run_id": 45589706310
+      },
+      {
+        "head_branch": "exp/b/01-frontend",
+        "head_sha": "b60ce2a874b3e330e504895307313a3a3011f7a1",
+        "a_run_id": 40276529727,
+        "b_run_id": 40276529795
+      },
+      {
+        "head_branch": "exp/b/05-docs",
+        "head_sha": "b69198fb9ad601a46d283b20219faa50248b374f",
+        "a_run_id": 40285587760,
+        "b_run_id": 40285587746
+      },
+      {
+        "head_branch": "exp/b/20-backend",
+        "head_sha": "bf67085f7b5ab972bdeb9d2b28e063f5edea890c",
+        "a_run_id": 45603073629,
+        "b_run_id": 45603073702
+      },
+      {
+        "head_branch": "exp/b/22-shared-lib",
+        "head_sha": "c3206f7030ef17c38a02f1d2fb83122371fa5e69",
+        "a_run_id": 40325804209,
+        "b_run_id": 40325804328
+      },
+      {
+        "head_branch": "exp/b/13-frontend",
+        "head_sha": "c4ae1c99d1db61c152565e0e0247856e0f9606eb",
+        "a_run_id": 45598073869,
+        "b_run_id": 45598074963
+      },
+      {
+        "head_branch": "exp/b/07-frontend",
+        "head_sha": "d387edc9ac6f5a2f5545e86690633590048f3625",
+        "a_run_id": 45595631969,
+        "b_run_id": 45595631976
+      },
+      {
+        "head_branch": "exp/b/16-shared-lib",
+        "head_sha": "d64213d63377b8f0f491cdbc5d2b5f065fa3e50f",
+        "a_run_id": 45600454986,
+        "b_run_id": 45600454822
+      },
+      {
+        "head_branch": "exp/b/30-config",
+        "head_sha": "e830c51d07408ada8439e4d74ad485ab88c89496",
+        "a_run_id": 45594320646,
+        "b_run_id": 45594320630
+      }
+    ],
+    "excluded": [
+      {
+        "run_id": 40286702654,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/07-frontend",
+        "head_sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40286702642 cancelled)"
+      },
+      {
+        "run_id": 40286702642,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/07-frontend",
+        "head_sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40291894149,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/10-shared-lib",
+        "head_sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40292191965,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/10-shared-lib",
+        "head_sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40292191960 cancelled)"
+      },
+      {
+        "run_id": 40291894300,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/10-shared-lib",
+        "head_sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40292191960,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/10-shared-lib",
+        "head_sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40307011297,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/13-frontend",
+        "head_sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40307011307 failure)"
+      },
+      {
+        "run_id": 40307011307,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/13-frontend",
+        "head_sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+        "conclusion": "failure",
+        "reason": "conclusion failure"
+      },
+      {
+        "run_id": 40310759493,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/15-analytics",
+        "head_sha": "033b8ff748cc2913c2c46d26c326e0e94f89f928",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40310759570 cancelled)"
+      },
+      {
+        "run_id": 40310759570,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/15-analytics",
+        "head_sha": "033b8ff748cc2913c2c46d26c326e0e94f89f928",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40313484846,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/16-shared-lib",
+        "head_sha": "dd80e4dfcdb52263a4c9fcdc0625beb71a1881f7",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40313485006 cancelled)"
+      },
+      {
+        "run_id": 40313485006,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/16-shared-lib",
+        "head_sha": "dd80e4dfcdb52263a4c9fcdc0625beb71a1881f7",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 40317013041,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/18-config",
+        "head_sha": "c6d713b03242c1fe8d80881b5b04f911172cbc7d",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40317012967 cancelled)"
+      },
+      {
+        "run_id": 45601607204,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/18-config",
+        "head_sha": "1ae2110becf5d5fa869a7b742d4358759fb304f9",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (45601607061 failure)"
+      },
+      {
+        "run_id": 45611787079,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/18-config",
+        "head_sha": "1a7dc6eead8f915a3ad56339d5bca1894b0bb354",
+        "conclusion": "failure",
+        "reason": "conclusion failure"
+      },
+      {
+        "run_id": 40317012967,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/18-config",
+        "head_sha": "c6d713b03242c1fe8d80881b5b04f911172cbc7d",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      },
+      {
+        "run_id": 45601607061,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/18-config",
+        "head_sha": "1ae2110becf5d5fa869a7b742d4358759fb304f9",
+        "conclusion": "failure",
+        "reason": "conclusion failure"
+      },
+      {
+        "run_id": 45611787041,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/18-config",
+        "head_sha": "1a7dc6eead8f915a3ad56339d5bca1894b0bb354",
+        "conclusion": "success",
+        "reason": "A run on the same SHA not usable (45611787079 failure)"
+      },
+      {
+        "run_id": 40322254875,
+        "side": "A",
+        "workflow": "ci-baseline.yml",
+        "head_branch": "exp/b/20-backend",
+        "head_sha": "53cf333ce830eb2ff1c0ccda65f986f26ff741be",
+        "conclusion": "success",
+        "reason": "B run on the same SHA not usable (40322255130 cancelled)"
+      },
+      {
+        "run_id": 40322255130,
+        "side": "B",
+        "workflow": "ci-parallel.yml",
+        "head_branch": "exp/b/20-backend",
+        "head_sha": "53cf333ce830eb2ff1c0ccda65f986f26ff741be",
+        "conclusion": "cancelled",
+        "reason": "conclusion cancelled"
+      }
+    ]
+  },
+  "paired_table": {
+    "wall_clock_s": {
+      "metric": "wall_clock_s",
+      "n": 30,
+      "a_p50": 372.5,
+      "a_p95": 454.55,
+      "a_mean": 407.43333333333334,
+      "b_p50": 217.0,
+      "b_p95": 808.5,
+      "b_mean": 309.5,
+      "paired_diff_p50": -179.5
+    },
+    "time_to_first_job_s": {
+      "metric": "time_to_first_job_s",
+      "n": 30,
+      "a_p50": 3.0,
+      "a_p95": 3.0,
+      "a_mean": 2.6666666666666665,
+      "b_p50": 2.0,
+      "b_p95": 3.0,
+      "b_mean": 2.4,
+      "paired_diff_p50": 0.0
+    },
+    "queue_total_s": {
+      "metric": "queue_total_s",
+      "n": 30,
+      "a_p50": 3.0,
+      "a_p95": 3.0,
+      "a_mean": 2.6666666666666665,
+      "b_p50": 46.0,
+      "b_p95": 53.2,
+      "b_mean": 46.833333333333336,
+      "paired_diff_p50": 43.0
+    },
+    "job_seconds": {
+      "metric": "job_seconds",
+      "n": 30,
+      "a_p50": 369.5,
+      "a_p95": 452.0,
+      "a_mean": 404.76666666666665,
+      "b_p50": 842.0,
+      "b_p95": 1431.5,
+      "b_mean": 886.5333333333333,
+      "paired_diff_p50": 429.5
+    },
+    "billable_min": {
+      "metric": "billable_min",
+      "n": 30,
+      "a_p50": 7.0,
+      "a_p95": 8.0,
+      "a_mean": 7.3,
+      "b_p50": 23.0,
+      "b_p95": 32.0,
+      "b_mean": 23.566666666666666,
+      "paired_diff_p50": 15.0
+    },
+    "cost_usd": {
+      "metric": "cost_usd",
+      "n": 30,
+      "a_p50": 0.042,
+      "a_p95": 0.048,
+      "a_mean": 0.0438,
+      "b_p50": 0.138,
+      "b_p95": 0.192,
+      "b_mean": 0.1414,
+      "paired_diff_p50": 0.09000000000000001
+    }
+  },
+  "wall_p50_ratio": 0.5825503355704698,
+  "planned_imbalance": [
+    {
+      "suite": "orders-api integration tests",
+      "job": "orders-it",
+      "shards": 1,
+      "units": 7,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 33.507,
+      "largest_unit_s": 18.091,
+      "lpt": {
+        "loads_s": [
+          33.507
+        ],
+        "max_s": 33.507,
+        "min_s": 33.507,
+        "spread_s": 0.0,
+        "ideal_s": 33.507
+      },
+      "round_robin": {
+        "loads_s": [
+          33.507
+        ],
+        "max_s": 33.507,
+        "min_s": 33.507,
+        "spread_s": 0.0,
+        "ideal_s": 33.507
+      }
+    },
+    {
+      "suite": "orders-api integration tests",
+      "job": "orders-it",
+      "shards": 2,
+      "units": 7,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 33.507,
+      "largest_unit_s": 18.091,
+      "lpt": {
+        "loads_s": [
+          18.091,
+          15.416
+        ],
+        "max_s": 18.091,
+        "min_s": 15.416,
+        "spread_s": 2.675,
+        "ideal_s": 16.754
+      },
+      "round_robin": {
+        "loads_s": [
+          25.7,
+          7.807
+        ],
+        "max_s": 25.7,
+        "min_s": 7.807,
+        "spread_s": 17.893,
+        "ideal_s": 16.753
+      }
+    },
+    {
+      "suite": "orders-api integration tests",
+      "job": "orders-it",
+      "shards": 4,
+      "units": 7,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 33.507,
+      "largest_unit_s": 18.091,
+      "lpt": {
+        "loads_s": [
+          18.091,
+          5.133,
+          5.067,
+          5.216
+        ],
+        "max_s": 18.091,
+        "min_s": 5.067,
+        "spread_s": 13.024,
+        "ideal_s": 8.377
+      },
+      "round_robin": {
+        "loads_s": [
+          5.133,
+          5.067,
+          20.567,
+          2.74
+        ],
+        "max_s": 20.567,
+        "min_s": 2.74,
+        "spread_s": 17.827,
+        "ideal_s": 8.377
+      }
+    },
+    {
+      "suite": "orders-api integration tests",
+      "job": "orders-it",
+      "shards": 8,
+      "units": 7,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 33.507,
+      "largest_unit_s": 18.091,
+      "lpt": {
+        "loads_s": [
+          18.091,
+          4.39,
+          2.76,
+          2.74,
+          2.476,
+          2.307,
+          0.743,
+          0
+        ],
+        "max_s": 18.091,
+        "min_s": 0,
+        "spread_s": 18.091,
+        "ideal_s": 4.188
+      },
+      "round_robin": {
+        "loads_s": [
+          4.39,
+          2.307,
+          2.476,
+          2.74,
+          0.743,
+          2.76,
+          18.091,
+          0
+        ],
+        "max_s": 18.091,
+        "min_s": 0,
+        "spread_s": 18.091,
+        "ideal_s": 4.188
+      }
+    },
+    {
+      "suite": "web unit tests (Vitest)",
+      "job": "web-unit",
+      "shards": 1,
+      "units": 44,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 8.296,
+      "largest_unit_s": 1.412,
+      "lpt": {
+        "loads_s": [
+          8.296
+        ],
+        "max_s": 8.296,
+        "min_s": 8.296,
+        "spread_s": 0.0,
+        "ideal_s": 8.296
+      },
+      "round_robin": {
+        "loads_s": [
+          8.296
+        ],
+        "max_s": 8.296,
+        "min_s": 8.296,
+        "spread_s": 0.0,
+        "ideal_s": 8.296
+      }
+    },
+    {
+      "suite": "web unit tests (Vitest)",
+      "job": "web-unit",
+      "shards": 2,
+      "units": 44,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 8.296,
+      "largest_unit_s": 1.412,
+      "lpt": {
+        "loads_s": [
+          4.148,
+          4.148
+        ],
+        "max_s": 4.148,
+        "min_s": 4.148,
+        "spread_s": 0.0,
+        "ideal_s": 4.148
+      },
+      "round_robin": {
+        "loads_s": [
+          4.949,
+          3.347
+        ],
+        "max_s": 4.949,
+        "min_s": 3.347,
+        "spread_s": 1.602,
+        "ideal_s": 4.148
+      }
+    },
+    {
+      "suite": "web unit tests (Vitest)",
+      "job": "web-unit",
+      "shards": 4,
+      "units": 44,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 8.296,
+      "largest_unit_s": 1.412,
+      "lpt": {
+        "loads_s": [
+          2.07,
+          2.078,
+          2.078,
+          2.07
+        ],
+        "max_s": 2.078,
+        "min_s": 2.07,
+        "spread_s": 0.008,
+        "ideal_s": 2.074
+      },
+      "round_robin": {
+        "loads_s": [
+          1.793,
+          1.22,
+          3.156,
+          2.127
+        ],
+        "max_s": 3.156,
+        "min_s": 1.22,
+        "spread_s": 1.936,
+        "ideal_s": 2.074
+      }
+    },
+    {
+      "suite": "web unit tests (Vitest)",
+      "job": "web-unit",
+      "shards": 8,
+      "units": 44,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 8.296,
+      "largest_unit_s": 1.412,
+      "lpt": {
+        "loads_s": [
+          1.412,
+          1.044,
+          0.975,
+          0.976,
+          0.969,
+          0.976,
+          0.976,
+          0.968
+        ],
+        "max_s": 1.412,
+        "min_s": 0.968,
+        "spread_s": 0.444,
+        "ideal_s": 1.037
+      },
+      "round_robin": {
+        "loads_s": [
+          1.392,
+          0.881,
+          1.332,
+          1.29,
+          0.401,
+          0.339,
+          1.824,
+          0.837
+        ],
+        "max_s": 1.824,
+        "min_s": 0.339,
+        "spread_s": 1.485,
+        "ideal_s": 1.037
+      }
+    },
+    {
+      "suite": "analytics tests (pytest)",
+      "job": "analytics-test",
+      "shards": 1,
+      "units": 33,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 43.349,
+      "largest_unit_s": 9.244,
+      "lpt": {
+        "loads_s": [
+          43.349
+        ],
+        "max_s": 43.349,
+        "min_s": 43.349,
+        "spread_s": 0.0,
+        "ideal_s": 43.349
+      },
+      "round_robin": {
+        "loads_s": [
+          43.349
+        ],
+        "max_s": 43.349,
+        "min_s": 43.349,
+        "spread_s": 0.0,
+        "ideal_s": 43.349
+      }
+    },
+    {
+      "suite": "analytics tests (pytest)",
+      "job": "analytics-test",
+      "shards": 2,
+      "units": 33,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 43.349,
+      "largest_unit_s": 9.244,
+      "lpt": {
+        "loads_s": [
+          21.673,
+          21.676
+        ],
+        "max_s": 21.676,
+        "min_s": 21.673,
+        "spread_s": 0.003,
+        "ideal_s": 21.674
+      },
+      "round_robin": {
+        "loads_s": [
+          35.913,
+          7.436
+        ],
+        "max_s": 35.913,
+        "min_s": 7.436,
+        "spread_s": 28.477,
+        "ideal_s": 21.674
+      }
+    },
+    {
+      "suite": "analytics tests (pytest)",
+      "job": "analytics-test",
+      "shards": 4,
+      "units": 33,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 43.349,
+      "largest_unit_s": 9.244,
+      "lpt": {
+        "loads_s": [
+          10.782,
+          10.985,
+          10.779,
+          10.803
+        ],
+        "max_s": 10.985,
+        "min_s": 10.779,
+        "spread_s": 0.206,
+        "ideal_s": 10.837
+      },
+      "round_robin": {
+        "loads_s": [
+          20.982,
+          6.812,
+          14.931,
+          0.624
+        ],
+        "max_s": 20.982,
+        "min_s": 0.624,
+        "spread_s": 20.358,
+        "ideal_s": 10.837
+      }
+    },
+    {
+      "suite": "analytics tests (pytest)",
+      "job": "analytics-test",
+      "shards": 8,
+      "units": 33,
+      "units_missing_from_snapshot": 0,
+      "missing": [],
+      "total_s": 43.349,
+      "largest_unit_s": 9.244,
+      "lpt": {
+        "loads_s": [
+          9.244,
+          8.637,
+          7.52,
+          5.104,
+          3.647,
+          3.065,
+          3.067,
+          3.065
+        ],
+        "max_s": 9.244,
+        "min_s": 3.065,
+        "spread_s": 6.179,
+        "ideal_s": 5.419
+      },
+      "round_robin": {
+        "loads_s": [
+          20.561,
+          3.888,
+          12.724,
+          0.173,
+          0.421,
+          2.924,
+          2.207,
+          0.451
+        ],
+        "max_s": 20.561,
+        "min_s": 0.173,
+        "spread_s": 20.388,
+        "ideal_s": 5.419
+      }
+    }
+  ],
+  "measured_imbalance_round_b": {
+    "orders-it": {
+      "suite": "orders-api integration tests",
+      "runs": 30,
+      "shards_per_run": [
+        2
+      ],
+      "job_spread_p50_s": 16.5,
+      "job_spread_max_s": 29.0,
+      "test_step_spread_p50_s": 15.5,
+      "test_step_spread_max_s": 28.0
+    },
+    "web-unit": {
+      "suite": "web unit tests (Vitest)",
+      "runs": 30,
+      "shards_per_run": [
+        2
+      ],
+      "job_spread_p50_s": 5.0,
+      "job_spread_max_s": 26.0,
+      "test_step_spread_p50_s": 1.5,
+      "test_step_spread_max_s": 7.0
+    },
+    "analytics-test": {
+      "suite": "analytics tests (pytest)",
+      "runs": 30,
+      "shards_per_run": [
+        2
+      ],
+      "job_spread_p50_s": 5.0,
+      "job_spread_max_s": 22.0,
+      "test_step_spread_p50_s": 4.0,
+      "test_step_spread_max_s": 9.0
+    }
+  },
+  "shard_curve": {
+    "dispatches": [
+      {
+        "shards": 1,
+        "repeat": 0,
+        "run_id": 45604177763,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 2,
+        "repeat": 0,
+        "run_id": 45604798782,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 4,
+        "repeat": 0,
+        "run_id": 45605425585,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 8,
+        "repeat": 0,
+        "run_id": 45606053778,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 1,
+        "repeat": 1,
+        "run_id": 45606670779,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 2,
+        "repeat": 1,
+        "run_id": 45607283265,
+        "conclusion": "failure",
+        "in_db": true
+      },
+      {
+        "shards": 4,
+        "repeat": 1,
+        "run_id": 45607895453,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 8,
+        "repeat": 1,
+        "run_id": 45608504909,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 1,
+        "repeat": 2,
+        "run_id": 45609117771,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 2,
+        "repeat": 2,
+        "run_id": 45609733912,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 4,
+        "repeat": 2,
+        "run_id": 45610367294,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 8,
+        "repeat": 2,
+        "run_id": 45611128272,
+        "conclusion": "success",
+        "in_db": true
+      },
+      {
+        "shards": 2,
+        "repeat": 0,
+        "run_id": 45612432806,
+        "conclusion": "success",
+        "in_db": true
+      }
+    ],
+    "summary_file": "experiments/results/shard-curve-20261125T123949Z.json",
+    "points": [
+      {
+        "shards": 1,
+        "n": 3,
+        "wall_p50_s": 228.0,
+        "billable_p50": 20,
+        "job_seconds_p50": 754.0,
+        "run_ids": [
+          45604177763,
+          45606670779,
+          45609117771
+        ],
+        "wall_p95_s": 235.2,
+        "billable_mean": 19.666666666666668,
+        "imbalance": null
+      },
+      {
+        "shards": 2,
+        "n": 3,
+        "wall_p50_s": 221.0,
+        "billable_p50": 23,
+        "job_seconds_p50": 802.0,
+        "run_ids": [
+          45604798782,
+          45609733912,
+          45612432806
+        ],
+        "wall_p95_s": 223.7,
+        "billable_mean": 22.666666666666668,
+        "imbalance": {
+          "orders-it": {
+            "suite": "orders-api integration tests",
+            "runs": 3,
+            "shards_per_run": [
+              2
+            ],
+            "job_spread_p50_s": 19.0,
+            "job_spread_max_s": 23.0,
+            "test_step_spread_p50_s": 15.0,
+            "test_step_spread_max_s": 22.0
+          },
+          "web-unit": {
+            "suite": "web unit tests (Vitest)",
+            "runs": 3,
+            "shards_per_run": [
+              2
+            ],
+            "job_spread_p50_s": 12.0,
+            "job_spread_max_s": 12.0,
+            "test_step_spread_p50_s": 1.0,
+            "test_step_spread_max_s": 5.0
+          },
+          "analytics-test": {
+            "suite": "analytics tests (pytest)",
+            "runs": 3,
+            "shards_per_run": [
+              2
+            ],
+            "job_spread_p50_s": 6.0,
+            "job_spread_max_s": 8.0,
+            "test_step_spread_p50_s": 6.0,
+            "test_step_spread_max_s": 9.0
+          }
+        }
+      },
+      {
+        "shards": 4,
+        "n": 3,
+        "wall_p50_s": 221.0,
+        "billable_p50": 30,
+        "job_seconds_p50": 1049.0,
+        "run_ids": [
+          45605425585,
+          45607895453,
+          45610367294
+        ],
+        "wall_p95_s": 236.3,
+        "billable_mean": 29.666666666666668,
+        "imbalance": {
+          "orders-it": {
+            "suite": "orders-api integration tests",
+            "runs": 3,
+            "shards_per_run": [
+              4
+            ],
+            "job_spread_p50_s": 10.0,
+            "job_spread_max_s": 13.0,
+            "test_step_spread_p50_s": 7.0,
+            "test_step_spread_max_s": 9.0
+          },
+          "web-unit": {
+            "suite": "web unit tests (Vitest)",
+            "runs": 3,
+            "shards_per_run": [
+              4
+            ],
+            "job_spread_p50_s": 22.0,
+            "job_spread_max_s": 25.0,
+            "test_step_spread_p50_s": 2.0,
+            "test_step_spread_max_s": 3.0
+          },
+          "analytics-test": {
+            "suite": "analytics tests (pytest)",
+            "runs": 3,
+            "shards_per_run": [
+              4
+            ],
+            "job_spread_p50_s": 5.0,
+            "job_spread_max_s": 7.0,
+            "test_step_spread_p50_s": 4.0,
+            "test_step_spread_max_s": 5.0
+          }
+        }
+      },
+      {
+        "shards": 8,
+        "n": 3,
+        "wall_p50_s": 208.0,
+        "billable_p50": 44,
+        "job_seconds_p50": 1432.0,
+        "run_ids": [
+          45606053778,
+          45608504909,
+          45611128272
+        ],
+        "wall_p95_s": 213.4,
+        "billable_mean": 43.333333333333336,
+        "imbalance": {
+          "orders-it": {
+            "suite": "orders-api integration tests",
+            "runs": 3,
+            "shards_per_run": [
+              8
+            ],
+            "job_spread_p50_s": 34.0,
+            "job_spread_max_s": 38.0,
+            "test_step_spread_p50_s": 35.0,
+            "test_step_spread_max_s": 39.0
+          },
+          "web-unit": {
+            "suite": "web unit tests (Vitest)",
+            "runs": 3,
+            "shards_per_run": [
+              8
+            ],
+            "job_spread_p50_s": 20.0,
+            "job_spread_max_s": 24.0,
+            "test_step_spread_p50_s": 2.0,
+            "test_step_spread_max_s": 3.0
+          },
+          "analytics-test": {
+            "suite": "analytics tests (pytest)",
+            "runs": 3,
+            "shards_per_run": [
+              8
+            ],
+            "job_spread_p50_s": 8.0,
+            "job_spread_max_s": 9.0,
+            "test_step_spread_p50_s": 7.0,
+            "test_step_spread_max_s": 7.0
+          }
+        }
+      }
+    ]
+  },
+  "non_success_parallel_runs": [
+    {
+      "run_id": 40286702642,
+      "branch": "exp/b/07-frontend",
+      "sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+      "conclusion": "cancelled",
+      "kind": "job timeout",
+      "jobs": [
+        {
+          "job": "web-e2e (webkit)",
+          "conclusion": "cancelled",
+          "job_s": 1219.0,
+          "timeout_min": 20,
+          "at_timeout": true,
+          "step": "Install Playwright system dependencies",
+          "step_s": 1199.0
+        }
+      ]
+    },
+    {
+      "run_id": 40291894300,
+      "branch": "exp/b/10-shared-lib",
+      "sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+      "conclusion": "cancelled",
+      "kind": "cancelled before any job reached its timeout",
+      "jobs": [
+        {
+          "job": "images (orders-api)",
+          "conclusion": "cancelled",
+          "job_s": 48.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "images (web)",
+          "conclusion": "cancelled",
+          "job_s": 73.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "orders-it (1)",
+          "conclusion": "cancelled",
+          "job_s": 62.0,
+          "timeout_min": 30,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "orders-it (0)",
+          "conclusion": "cancelled",
+          "job_s": 44.0,
+          "timeout_min": 30,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "analytics-test (0)",
+          "conclusion": "cancelled",
+          "job_s": 44.0,
+          "timeout_min": 15,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "analytics-test (1)",
+          "conclusion": "cancelled",
+          "job_s": 41.0,
+          "timeout_min": 15,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "web-e2e (firefox)",
+          "conclusion": "cancelled",
+          "job_s": 56.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        },
+        {
+          "job": "web-e2e (webkit)",
+          "conclusion": "cancelled",
+          "job_s": 90.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": "web - e2e tests (webkit)",
+          "step_s": 24.0
+        },
+        {
+          "job": "web-e2e (chromium)",
+          "conclusion": "cancelled",
+          "job_s": 91.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": "Install Playwright system dependencies",
+          "step_s": 68.0
+        },
+        {
+          "job": "publish",
+          "conclusion": "cancelled",
+          "job_s": 0.0,
+          "timeout_min": 15,
+          "at_timeout": false,
+          "step": null,
+          "step_s": null
+        }
+      ]
+    },
+    {
+      "run_id": 40292191960,
+      "branch": "exp/b/10-shared-lib",
+      "sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+      "conclusion": "cancelled",
+      "kind": "job timeout",
+      "jobs": [
+        {
+          "job": "web-e2e (webkit)",
+          "conclusion": "cancelled",
+          "job_s": 1219.0,
+          "timeout_min": 20,
+          "at_timeout": true,
+          "step": "Install Playwright system dependencies",
+          "step_s": 1196.0
+        }
+      ]
+    },
+    {
+      "run_id": 40307011307,
+      "branch": "exp/b/13-frontend",
+      "sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+      "conclusion": "failure",
+      "kind": "step failure",
+      "jobs": [
+        {
+          "job": "orders-it (1)",
+          "conclusion": "failure",
+          "job_s": 17.0,
+          "timeout_min": 30,
+          "at_timeout": false,
+          "step": "orders-api - integration tests (shard 1)",
+          "step_s": 0.0
+        }
+      ],
+      "log_line": "wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip"
+    },
+    {
+      "run_id": 40310759570,
+      "branch": "exp/b/15-analytics",
+      "sha": "033b8ff748cc2913c2c46d26c326e0e94f89f928",
+      "conclusion": "cancelled",
+      "kind": "job timeout",
+      "jobs": [
+        {
+          "job": "web-e2e (webkit)",
+          "conclusion": "cancelled",
+          "job_s": 1219.0,
+          "timeout_min": 20,
+          "at_timeout": true,
+          "step": "Install Playwright system dependencies",
+          "step_s": 1201.0
+        }
+      ]
+    },
+    {
+      "run_id": 40313485006,
+      "branch": "exp/b/16-shared-lib",
+      "sha": "dd80e4dfcdb52263a4c9fcdc0625beb71a1881f7",
+      "conclusion": "cancelled",
+      "kind": "job timeout",
+      "jobs": [
+        {
+          "job": "web-e2e (webkit)",
+          "conclusion": "cancelled",
+          "job_s": 1219.0,
+          "timeout_min": 20,
+          "at_timeout": true,
+          "step": "Install Playwright system dependencies",
+          "step_s": 1197.0
+        }
+      ]
+    },
+    {
+      "run_id": 40317012967,
+      "branch": "exp/b/18-config",
+      "sha": "c6d713b03242c1fe8d80881b5b04f911172cbc7d",
+      "conclusion": "cancelled",
+      "kind": "job timeout",
+      "jobs": [
+        {
+          "job": "web-e2e (firefox)",
+          "conclusion": "cancelled",
+          "job_s": 1219.0,
+          "timeout_min": 20,
+          "at_timeout": true,
+          "step": "Install Playwright system dependencies",
+          "step_s": 1200.0
+        },
+        {
+          "job": "web-e2e (webkit)",
+          "conclusion": "cancelled",
+          "job_s": 1219.0,
+          "timeout_min": 20,
+          "at_timeout": true,
+          "step": "Install Playwright system dependencies",
+          "step_s": 1199.0
+        }
+      ]
+    },
+    {
+      "run_id": 40322255130,
+      "branch": "exp/b/20-backend",
+      "sha": "53cf333ce830eb2ff1c0ccda65f986f26ff741be",
+      "conclusion": "cancelled",
+      "kind": "job timeout",
+      "jobs": [
+        {
+          "job": "web-e2e (firefox)",
+          "conclusion": "cancelled",
+          "job_s": 1218.0,
+          "timeout_min": 20,
+          "at_timeout": true,
+          "step": "Install Playwright system dependencies",
+          "step_s": 1199.0
+        }
+      ]
+    },
+    {
+      "run_id": 45601607061,
+      "branch": "exp/b/18-config",
+      "sha": "1ae2110becf5d5fa869a7b742d4358759fb304f9",
+      "conclusion": "failure",
+      "kind": "step failure",
+      "jobs": [
+        {
+          "job": "orders-unit",
+          "conclusion": "failure",
+          "job_s": 16.0,
+          "timeout_min": 20,
+          "at_timeout": false,
+          "step": "orders-api - unit tests",
+          "step_s": 0.0
+        }
+      ],
+      "log_line": "wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip"
+    }
+  ],
+  "playwright_system_deps_step_successful_runs": {
+    "n": 93,
+    "p50_s": 22.0,
+    "max_s": 968.0
+  }
+}

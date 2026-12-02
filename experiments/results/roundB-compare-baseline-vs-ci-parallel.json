@@ -1,0 +1,478 @@
+{
+  "pairs": 30,
+  "shas": [
+    "0000a193c330b25354ccdc6e787cd163dea4a97c",
+    "0215f5b387e6a46cbd28ecc9b7aea02faeb3c060",
+    "078c316d57c999872a75c7fbcdf32f6858c6ee86",
+    "174b2c0a7398db5cb83684a59e82c9ef0b492c72",
+    "19b45d20e15c3108df1ef79017e96a94db3d8900",
+    "1e8b2c6e776227b5e1b8251479763ddac11e0c35",
+    "1f7d857d4b9c78066cedd8a47dd22f470a2e7a0a",
+    "2ee11cd7360a145343d0957113b58b57c574c1fc",
+    "341fe59d1eaf9ab23904560ffdc4183e1faf5525",
+    "3b4343acfa5d35f94aba679668310574142555f4",
+    "4a62bd69d94a9b51a7774423badb708aa01fff1a",
+    "4abe22151b4eae1929674467be47a30b0ba187b6",
+    "634a9c0b6d8d61dd270008c1a436f66004eb9041",
+    "83a4630d9f4c6178d77b9f1a4de36e82298cf18e",
+    "971c6ff293bbb878c406b441b01645319baa2c3b",
+    "984b3a70395866a018835e27560592f7732e0070",
+    "9ac00cc6c6141e347db24f706a2609e950620e53",
+    "9afdca05118cd806fc9e33bdceb9480a0fd43de4",
+    "9ec47ea39212d30cf228875b77e5de249a4729d5",
+    "a078cc43b30357674b6191077f4d2dd525484df7",
+    "a564ebc66a4f36d734b6c2c7e08a010601b7dd1a",
+    "a681b97544132e4d6256c47886e2c6f81181b6e5",
+    "b60ce2a874b3e330e504895307313a3a3011f7a1",
+    "b69198fb9ad601a46d283b20219faa50248b374f",
+    "bf67085f7b5ab972bdeb9d2b28e063f5edea890c",
+    "c3206f7030ef17c38a02f1d2fb83122371fa5e69",
+    "c4ae1c99d1db61c152565e0e0247856e0f9606eb",
+    "d387edc9ac6f5a2f5545e86690633590048f3625",
+    "d64213d63377b8f0f491cdbc5d2b5f065fa3e50f",
+    "e830c51d07408ada8439e4d74ad485ab88c89496"
+  ],
+  "rows": [
+    {
+      "metric": "wall_clock_s",
+      "label": "Wall-clock (s)",
+      "n_pairs": 30,
+      "a_p50": 372.5,
+      "a_p95": 454.55,
+      "b_p50": 217.0,
+      "b_p95": 808.5,
+      "diff_p50": -155.5,
+      "diff_ci95": [
+        -195.0,
+        -132.5
+      ],
+      "reduction_pct": 41.74496644295302
+    },
+    {
+      "metric": "time_to_first_job_s",
+      "label": "Time to first job (s)",
+      "n_pairs": 30,
+      "a_p50": 3.0,
+      "a_p95": 3.0,
+      "b_p50": 2.0,
+      "b_p95": 3.0,
+      "diff_p50": -1.0,
+      "diff_ci95": [
+        -1.0,
+        0.0
+      ],
+      "reduction_pct": 33.33333333333333
+    },
+    {
+      "metric": "job_seconds",
+      "label": "Compute used (job-seconds)",
+      "n_pairs": 30,
+      "a_p50": 369.5,
+      "a_p95": 452.0,
+      "b_p50": 842.0,
+      "b_p95": 1431.5,
+      "diff_p50": 472.5,
+      "diff_ci95": [
+        424.5,
+        536.5
+      ],
+      "reduction_pct": -127.87550744248986
+    },
+    {
+      "metric": "billable_min",
+      "label": "Billable minutes",
+      "n_pairs": 30,
+      "a_p50": 7.0,
+      "a_p95": 8.0,
+      "b_p50": 23.0,
+      "b_p95": 32.0,
+      "diff_p50": 16.0,
+      "diff_ci95": [
+        14.5,
+        17.0
+      ],
+      "reduction_pct": -228.57142857142856
+    },
+    {
+      "metric": "cost_usd",
+      "label": "Cost per run (USD)",
+      "n_pairs": 30,
+      "a_p50": 0.042,
+      "a_p95": 0.048,
+      "b_p50": 0.138,
+      "b_p95": 0.192,
+      "diff_p50": 0.096,
+      "diff_ci95": [
+        0.087,
+        0.10199999999999998
+      ],
+      "reduction_pct": -228.57142857142856
+    }
+  ],
+  "pairing": "branch",
+  "require_success": true,
+  "paired_runs": [
+    {
+      "head_branch": "exp/b/24-config",
+      "head_sha": "0000a193c330b25354ccdc6e787cd163dea4a97c",
+      "a_run_id": 45587282159,
+      "b_run_id": 45587282672
+    },
+    {
+      "head_branch": "exp/b/19-frontend",
+      "head_sha": "0215f5b387e6a46cbd28ecc9b7aea02faeb3c060",
+      "a_run_id": 40319634321,
+      "b_run_id": 40319634314
+    },
+    {
+      "head_branch": "exp/b/08-backend",
+      "head_sha": "078c316d57c999872a75c7fbcdf32f6858c6ee86",
+      "a_run_id": 40289281728,
+      "b_run_id": 40289281475
+    },
+    {
+      "head_branch": "exp/b/02-backend",
+      "head_sha": "174b2c0a7398db5cb83684a59e82c9ef0b492c72",
+      "a_run_id": 40283226985,
+      "b_run_id": 40283226826
+    },
+    {
+      "head_branch": "exp/b/21-analytics",
+      "head_sha": "19b45d20e15c3108df1ef79017e96a94db3d8900",
+      "a_run_id": 40325000704,
+      "b_run_id": 40324998204
+    },
+    {
+      "head_branch": "exp/b/23-docs",
+      "head_sha": "1e8b2c6e776227b5e1b8251479763ddac11e0c35",
+      "a_run_id": 45585974967,
+      "b_run_id": 45585974993
+    },
+    {
+      "head_branch": "exp/b/28-shared-lib",
+      "head_sha": "1f7d857d4b9c78066cedd8a47dd22f470a2e7a0a",
+      "a_run_id": 45591829198,
+      "b_run_id": 45591829300
+    },
+    {
+      "head_branch": "exp/b/10-shared-lib",
+      "head_sha": "2ee11cd7360a145343d0957113b58b57c574c1fc",
+      "a_run_id": 45596943662,
+      "b_run_id": 45596943682
+    },
+    {
+      "head_branch": "exp/b/15-analytics",
+      "head_sha": "341fe59d1eaf9ab23904560ffdc4183e1faf5525",
+      "a_run_id": 45599344119,
+      "b_run_id": 45599344055
+    },
+    {
+      "head_branch": "exp/b/18-config",
+      "head_sha": "3b4343acfa5d35f94aba679668310574142555f4",
+      "a_run_id": 45613140111,
+      "b_run_id": 45613140134
+    },
+    {
+      "head_branch": "exp/b/14-backend",
+      "head_sha": "4a62bd69d94a9b51a7774423badb708aa01fff1a",
+      "a_run_id": 40308900848,
+      "b_run_id": 40308900785
+    },
+    {
+      "head_branch": "exp/b/25-frontend",
+      "head_sha": "4abe22151b4eae1929674467be47a30b0ba187b6",
+      "a_run_id": 45588574008,
+      "b_run_id": 45588573936
+    },
+    {
+      "head_branch": "exp/b/11-docs",
+      "head_sha": "634a9c0b6d8d61dd270008c1a436f66004eb9041",
+      "a_run_id": 40302662280,
+      "b_run_id": 40302662585
+    },
+    {
+      "head_branch": "exp/b/12-config",
+      "head_sha": "83a4630d9f4c6178d77b9f1a4de36e82298cf18e",
+      "a_run_id": 40304476715,
+      "b_run_id": 40304476719
+    },
+    {
+      "head_branch": "exp/b/04-shared-lib",
+      "head_sha": "971c6ff293bbb878c406b441b01645319baa2c3b",
+      "a_run_id": 40284948554,
+      "b_run_id": 40284948533
+    },
+    {
+      "head_branch": "exp/b/29-docs",
+      "head_sha": "984b3a70395866a018835e27560592f7732e0070",
+      "a_run_id": 45593149604,
+      "b_run_id": 45593150610
+    },
+    {
+      "head_branch": "exp/b/03-analytics",
+      "head_sha": "9ac00cc6c6141e347db24f706a2609e950620e53",
+      "a_run_id": 40284288944,
+      "b_run_id": 40284289004
+    },
+    {
+      "head_branch": "exp/b/27-analytics",
+      "head_sha": "9afdca05118cd806fc9e33bdceb9480a0fd43de4",
+      "a_run_id": 45590662582,
+      "b_run_id": 45590662929
+    },
+    {
+      "head_branch": "exp/b/09-analytics",
+      "head_sha": "9ec47ea39212d30cf228875b77e5de249a4729d5",
+      "a_run_id": 40290401672,
+      "b_run_id": 40290401658
+    },
+    {
+      "head_branch": "exp/b/17-docs",
+      "head_sha": "a078cc43b30357674b6191077f4d2dd525484df7",
+      "a_run_id": 40316155315,
+      "b_run_id": 40316155347
+    },
+    {
+      "head_branch": "exp/b/06-config",
+      "head_sha": "a564ebc66a4f36d734b6c2c7e08a010601b7dd1a",
+      "a_run_id": 40286136058,
+      "b_run_id": 40286136053
+    },
+    {
+      "head_branch": "exp/b/26-backend",
+      "head_sha": "a681b97544132e4d6256c47886e2c6f81181b6e5",
+      "a_run_id": 45589706208,
+      "b_run_id": 45589706310
+    },
+    {
+      "head_branch": "exp/b/01-frontend",
+      "head_sha": "b60ce2a874b3e330e504895307313a3a3011f7a1",
+      "a_run_id": 40276529727,
+      "b_run_id": 40276529795
+    },
+    {
+      "head_branch": "exp/b/05-docs",
+      "head_sha": "b69198fb9ad601a46d283b20219faa50248b374f",
+      "a_run_id": 40285587760,
+      "b_run_id": 40285587746
+    },
+    {
+      "head_branch": "exp/b/20-backend",
+      "head_sha": "bf67085f7b5ab972bdeb9d2b28e063f5edea890c",
+      "a_run_id": 45603073629,
+      "b_run_id": 45603073702
+    },
+    {
+      "head_branch": "exp/b/22-shared-lib",
+      "head_sha": "c3206f7030ef17c38a02f1d2fb83122371fa5e69",
+      "a_run_id": 40325804209,
+      "b_run_id": 40325804328
+    },
+    {
+      "head_branch": "exp/b/13-frontend",
+      "head_sha": "c4ae1c99d1db61c152565e0e0247856e0f9606eb",
+      "a_run_id": 45598073869,
+      "b_run_id": 45598074963
+    },
+    {
+      "head_branch": "exp/b/07-frontend",
+      "head_sha": "d387edc9ac6f5a2f5545e86690633590048f3625",
+      "a_run_id": 45595631969,
+      "b_run_id": 45595631976
+    },
+    {
+      "head_branch": "exp/b/16-shared-lib",
+      "head_sha": "d64213d63377b8f0f491cdbc5d2b5f065fa3e50f",
+      "a_run_id": 45600454986,
+      "b_run_id": 45600454822
+    },
+    {
+      "head_branch": "exp/b/30-config",
+      "head_sha": "e830c51d07408ada8439e4d74ad485ab88c89496",
+      "a_run_id": 45594320646,
+      "b_run_id": 45594320630
+    }
+  ],
+  "excluded": [
+    {
+      "run_id": 40286702654,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/07-frontend",
+      "head_sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+      "conclusion": "success",
+      "reason": "B run on the same SHA not usable (40286702642 cancelled)"
+    },
+    {
+      "run_id": 40286702642,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/07-frontend",
+      "head_sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+      "conclusion": "cancelled",
+      "reason": "conclusion cancelled"
+    },
+    {
+      "run_id": 40291894149,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/10-shared-lib",
+      "head_sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+      "conclusion": "cancelled",
+      "reason": "conclusion cancelled"
+    },
+    {
+      "run_id": 40292191965,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/10-shared-lib",
+      "head_sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+      "conclusion": "success",
+      "reason": "B run on the same SHA not usable (40292191960 cancelled)"
+    },
+    {
+      "run_id": 40291894300,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/10-shared-lib",
+      "head_sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+      "conclusion": "cancelled",
+      "reason": "conclusion cancelled"
+    },
+    {
+      "run_id": 40292191960,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/10-shared-lib",
+      "head_sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+      "conclusion": "cancelled",
+      "reason": "conclusion cancelled"
+    },
+    {
+      "run_id": 40307011297,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/13-frontend",
+      "head_sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+      "conclusion": "success",
+      "reason": "B run on the same SHA not usable (40307011307 failure)"
+    },
+    {
+      "run_id": 40307011307,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/13-frontend",
+      "head_sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+      "conclusion": "failure",
+      "reason": "conclusion failure"
+    },
+    {
+      "run_id": 40310759493,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/15-analytics",
+      "head_sha": "033b8ff748cc2913c2c46d26c326e0e94f89f928",
+      "conclusion": "success",
+      "reason": "B run on the same SHA not usable (40310759570 cancelled)"
+    },
+    {
+      "run_id": 40310759570,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/15-analytics",
+      "head_sha": "033b8ff748cc2913c2c46d26c326e0e94f89f928",
+      "conclusion": "cancelled",
+      "reason": "conclusion cancelled"
+    },
+    {
+      "run_id": 40313484846,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/16-shared-lib",
+      "head_sha": "dd80e4dfcdb52263a4c9fcdc0625beb71a1881f7",
+      "conclusion": "success",
+      "reason": "B run on the same SHA not usable (40313485006 cancelled)"
+    },
+    {
+      "run_id": 40313485006,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/16-shared-lib",
+      "head_sha": "dd80e4dfcdb52263a4c9fcdc0625beb71a1881f7",
+      "conclusion": "cancelled",
+      "reason": "conclusion cancelled"
+    },
+    {
+      "run_id": 40317013041,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/18-config",
+      "head_sha": "c6d713b03242c1fe8d80881b5b04f911172cbc7d",
+      "conclusion": "success",
+      "reason": "B run on the same SHA not usable (40317012967 cancelled)"
+    },
+    {
+      "run_id": 45601607204,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/18-config",
+      "head_sha": "1ae2110becf5d5fa869a7b742d4358759fb304f9",
+      "conclusion": "success",
+      "reason": "B run on the same SHA not usable (45601607061 failure)"
+    },
+    {
+      "run_id": 45611787079,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/18-config",
+      "head_sha": "1a7dc6eead8f915a3ad56339d5bca1894b0bb354",
+      "conclusion": "failure",
+      "reason": "conclusion failure"
+    },
+    {
+      "run_id": 40317012967,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/18-config",
+      "head_sha": "c6d713b03242c1fe8d80881b5b04f911172cbc7d",
+      "conclusion": "cancelled",
+      "reason": "conclusion cancelled"
+    },
+    {
+      "run_id": 45601607061,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/18-config",
+      "head_sha": "1ae2110becf5d5fa869a7b742d4358759fb304f9",
+      "conclusion": "failure",
+      "reason": "conclusion failure"
+    },
+    {
+      "run_id": 45611787041,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/18-config",
+      "head_sha": "1a7dc6eead8f915a3ad56339d5bca1894b0bb354",
+      "conclusion": "success",
+      "reason": "A run on the same SHA not usable (45611787079 failure)"
+    },
+    {
+      "run_id": 40322254875,
+      "side": "A",
+      "workflow": "ci-baseline.yml",
+      "head_branch": "exp/b/20-backend",
+      "head_sha": "53cf333ce830eb2ff1c0ccda65f986f26ff741be",
+      "conclusion": "success",
+      "reason": "B run on the same SHA not usable (40322255130 cancelled)"
+    },
+    {
+      "run_id": 40322255130,
+      "side": "B",
+      "workflow": "ci-parallel.yml",
+      "head_branch": "exp/b/20-backend",
+      "head_sha": "53cf333ce830eb2ff1c0ccda65f986f26ff741be",
+      "conclusion": "cancelled",
+      "reason": "conclusion cancelled"
+    }
+  ]
+}

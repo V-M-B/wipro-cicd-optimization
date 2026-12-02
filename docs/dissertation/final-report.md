@@ -46,12 +46,12 @@ playbook.
 ## 2. Background and related work
 
 Empirical studies show that CI is widely adopted and valued but costly in build time and developer waiting
-(Hilton et al., 2016; Vasilescu et al., 2015). Long build durations have multiple causes, including dependency
+(Hilton et al., 2016; Vasilescu et al., 2015). Shahin et al. (2017) review the approaches, tools and challenges of CI/CD practice. Long build durations have multiple causes, including dependency
 resolution and test execution (Ghaleb et al., 2019). Industrial reports from Google (Memon et al., 2017), Facebook
 (Machalica et al., 2019) and Microsoft (Herzig et al., 2015) describe running fewer tests with acceptable risk.
 Regression test selection has a long academic history, from safe selection (Rothermel and Harrold, 1997) to file-level
 dynamic dependencies (Gligoric et al., 2015) and static selection at scale (Legunsen et al., 2016). Yoo and Harman
-(2012) survey the area. Mutation-based evaluation (Jia and Harman, 2011) is the standard way to estimate whether a test
+(2012) survey the area, and Elbaum et al. (2014) study selection and prioritization specifically in CI environments. Mutation-based evaluation (Jia and Harman, 2011) is the standard way to estimate whether a test
 subset would have caught a fault. The DevOps literature (Humble and Farley, 2010; Forsgren et al., 2018) links lead
 time and deployment frequency to delivery performance, which motivates fast feedback.
 
@@ -84,8 +84,9 @@ for expected values.
 Thirty commits in six categories (frontend, backend, analytics, shared-lib, docs, config; five each) were authored as
 realistic developer changes and verified green. Each round pushes every commit once to a round-specific branch, so the
 baseline and the round's stages run on identical inputs. Caches are read from `main`, as for pull requests. Round A
-ran the cache and optimized stages, and round B the parallel stage. Rounds keep each commit under the 20
-concurrent-job limit of the GitHub Free plan.
+ran the cache and optimized stages, and round B the parallel stage. Splitting the stages into rounds keeps each commit at
+or near the 20 concurrent-job limit of the GitHub Free plan (round A can reach 21 jobs when every app is impacted;
+queue time is reported separately).
 
 ### 3.4 Metrics and statistics
 
@@ -134,7 +135,41 @@ runners, and cache restore and save cost about 12 s. Cache hit rate: 100%.
 
 ### 5.3 Parallelization and sharding (round B, `phase-3-results.md`)
 
-[pending: wall-clock and billable minutes vs baseline on 30 paired commits; shard-count curve 1/2/4/8]
+| Metric (30 paired commits) | Baseline | Parallel |
+|---|---:|---:|
+| Wall-clock p50 | 6m 12s | 3m 37s (−41.7%, CI of the median difference [−195, −132] s) |
+| Wall-clock p95 | 7m 35s | 13m 28s |
+| Billable minutes p50 | 7 | 23 |
+| Cost per run p50 | $0.0420 | $0.1380 |
+
+The parallel stage's median wall-clock is 58.3% of the baseline's. The planned target of at most 40% was **not met**.
+Billable minutes more than tripled, because the run is split into about 19 jobs and each is rounded up to a whole
+minute. The 95th percentile is worse than the baseline's: six of the 30 paired parallel runs took 9 to 18 minutes,
+each with a browser end-to-end job spending between 6m 59s and 16m 08s in "Install Playwright system dependencies".
+
+**Reliability.** Nine parallel runs on round B branches did not succeed and were replaced by re-pushing the commit
+(ADR-0008): six were cancelled when an end-to-end job reached its 20-minute timeout in the same install step, two
+failed on a transient download of the Maven wrapper distribution, and one was cancelled two minutes after it started
+for a reason the API does not record. One baseline run failed on the same Maven download. More jobs mean more
+independent downloads, so more chances for one of them to fail. All excluded runs are listed in `phase-3-results.md`.
+
+**Shard count** (three successful runs per point, `workflow_dispatch` on `main`):
+
+| Shards | Wall-clock p50 | Billable minutes p50 |
+|---:|---:|---:|
+| 1 | 3m 48s | 20 |
+| 2 | 3m 41s | 23 |
+| 4 | 3m 41s | 30 |
+| 8 | 3m 28s | 44 |
+
+Going from one shard to eight saves 20 seconds and more than doubles the billed minutes. The sharded suites take
+8 to 43 seconds in total, so job start-up dominates, and the critical path runs through the end-to-end jobs, which
+this experiment does not shard.
+
+**Balance.** At two shards, the planned imbalance (longest minus shortest shard) is 2.7 s, 0.0 s and 0.0 s for the
+integration, web unit and analytics suites with `shardkit`, against 17.9 s, 1.6 s and 28.5 s for a round-robin split
+of the same units. The round-robin figures are computed from the duration snapshot and were not measured in CI. The
+measured median imbalance of the `shardkit` shards in the 30 paired runs is 16 s, 2 s and 4 s (test step only).
 
 ### 5.4 Test impact analysis (`phase-4-results.md`, `phase-4-tia-safety.md`)
 
@@ -193,22 +228,31 @@ static + dynamic approach.
 
 ## References
 
-1. M. Hilton, T. Tunnell, K. Huang, D. Marinov and D. Dig. Usage, costs, and benefits of continuous integration in open-source projects. ASE 2016.
-2. T. A. Ghaleb, D. A. da Costa and Y. Zou. An empirical study of the long duration of continuous integration builds. Empirical Software Engineering 24(4), 2019.
-3. A. Memon et al. Taming Google-scale continuous testing. ICSE-SEIP 2017.
-4. M. Machalica, A. Samylkin, M. Porth and S. Chandra. Predictive test selection. ICSE-SEIP 2019.
-5. K. Herzig, M. Greiler, J. Czerwonka and B. Murphy. The art of testing less without sacrificing quality. ICSE 2015.
-6. M. Gligoric, L. Eloussi and D. Marinov. Practical regression test selection with dynamic file dependencies. ISSTA 2015.
-7. O. Legunsen et al. An extensive study of static regression test selection in modern software evolution. FSE 2016.
-8. S. Yoo and M. Harman. Regression testing minimization, selection and prioritization: a survey. STVR 22(2), 2012.
-9. G. Rothermel and M. J. Harrold. A safe, efficient regression test selection technique. ACM TOSEM 6(2), 1997.
-10. S. Elbaum, G. Rothermel and J. Penix. Techniques for improving regression testing in continuous integration development environments. FSE 2014.
-11. B. Vasilescu, Y. Yu, H. Wang, P. Devanbu and V. Filkov. Quality and productivity outcomes relating to continuous integration in GitHub. ESEC/FSE 2015.
-12. M. Shahin, M. Ali Babar and L. Zhu. Continuous integration, delivery and deployment: a systematic review. IEEE Access 5, 2017.
-13. Y. Jia and M. Harman. An analysis and survey of the development of mutation testing. IEEE TSE 37(5), 2011.
-14. J. Humble and D. Farley. Continuous Delivery. Addison-Wesley, 2010.
-15. N. Forsgren, J. Humble and G. Kim. Accelerate. IT Revolution, 2018.
-16. GitHub Docs: Actions runner pricing; Actions Runner Controller. Accessed 25 October 2026.
+Every entry was checked online on 25 November 2026; sources and caveats per entry are in `references.md`.
+
+1. M. Hilton, T. Tunnell, K. Huang, D. Marinov and D. Dig. Usage, costs, and benefits of continuous integration in open-source projects. In Proc. 31st IEEE/ACM Int. Conf. Automated Software Engineering (ASE), 2016, pp. 426–437. doi:10.1145/2970276.2970358
+2. T. A. Ghaleb, D. A. da Costa and Y. Zou. An empirical study of the long duration of continuous integration builds. Empirical Software Engineering 24(4):2102–2139, 2019. doi:10.1007/s10664-019-09695-9
+3. A. Memon, Z. Gao, B. Nguyen, S. Dhanda, E. Nickell, R. Siemborski and J. Micco. Taming Google-scale continuous testing. ICSE-SEIP 2017, pp. 233–242. doi:10.1109/ICSE-SEIP.2017.16
+4. M. Machalica, A. Samylkin, M. Porth and S. Chandra. Predictive test selection. ICSE-SEIP 2019, pp. 91–100. doi:10.1109/ICSE-SEIP.2019.00018
+5. K. Herzig, M. Greiler, J. Czerwonka and B. Murphy. The art of testing less without sacrificing quality. ICSE 2015, pp. 483–493. doi:10.1109/ICSE.2015.66
+6. M. Gligoric, L. Eloussi and D. Marinov. Practical regression test selection with dynamic file dependencies. ISSTA 2015, pp. 211–222. doi:10.1145/2771783.2771784
+7. O. Legunsen, F. Hariri, A. Shi, Y. Lu, L. Zhang and D. Marinov. An extensive study of static regression test selection in modern software evolution. FSE 2016, pp. 583–594. doi:10.1145/2950290.2950361
+8. S. Yoo and M. Harman. Regression testing minimization, selection and prioritization: a survey. Software Testing, Verification and Reliability 22(2):67–120, 2012. doi:10.1002/stvr.430
+9. G. Rothermel and M. J. Harrold. A safe, efficient regression test selection technique. ACM Trans. Software Engineering and Methodology 6(2):173–210, 1997. doi:10.1145/248233.248262
+10. S. Elbaum, G. Rothermel and J. Penix. Techniques for improving regression testing in continuous integration development environments. FSE 2014, pp. 235–245. doi:10.1145/2635868.2635910
+11. B. Vasilescu, Y. Yu, H. Wang, P. Devanbu and V. Filkov. Quality and productivity outcomes relating to continuous integration in GitHub. ESEC/FSE 2015, pp. 805–816. doi:10.1145/2786805.2786850
+12. M. Shahin, M. Ali Babar and L. Zhu. Continuous integration, delivery and deployment: a systematic review on approaches, tools, challenges and practices. IEEE Access 5:3909–3943, 2017. doi:10.1109/ACCESS.2017.2685629
+13. Y. Jia and M. Harman. An analysis and survey of the development of mutation testing. IEEE Trans. Software Engineering 37(5):649–678, 2011. doi:10.1109/TSE.2010.62
+14. J. Humble and D. Farley. Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation. Addison-Wesley Professional, 2010. ISBN 978-0-321-60191-9.
+15. N. Forsgren, J. Humble and G. Kim. Accelerate: The Science of Lean Software and DevOps: Building and Scaling High Performing Technology Organizations. IT Revolution Press, 2018. ISBN 978-1-942788-33-1.
+16. GitHub Docs. Dependency caching reference. https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching. Accessed 25 November 2026.
+17. GitHub Docs. Actions runner pricing. https://docs.github.com/en/billing/reference/actions-runner-pricing. Accessed 25 November 2026.
+18. GitHub Docs. Actions Runner Controller. https://docs.github.com/en/actions/concepts/runners/actions-runner-controller. Accessed 25 November 2026.
+19. Docker Docs. GitHub Actions cache (BuildKit `type=gha` backend). https://docs.docker.com/build/cache/backends/gha/. Accessed 25 November 2026.
+20. Playwright. Sharding. https://playwright.dev/docs/test-sharding. Accessed 25 November 2026.
+21. pytest documentation. Managing pytest's output: creating JUnitXML format files. https://docs.pytest.org/en/stable/how-to/output.html. Accessed 25 November 2026.
+22. Vitest. Reporters. https://vitest.dev/guide/reporters. Accessed 25 November 2026.
+23. Apache Maven. Maven Surefire Plugin. https://maven.apache.org/surefire/maven-surefire-plugin/. Accessed 25 November 2026.
 
 ## Appendices
 
