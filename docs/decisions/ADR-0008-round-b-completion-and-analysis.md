@@ -45,3 +45,18 @@
 - Modeled cost uses the list price for a Linux 2-core runner, while public-repository runners have 4 vCPUs
   (ADR-0006). Dollar figures are therefore list-price estimates of the billed minutes, not a bill, and a private
   repository on 2-core runners would see longer durations. Stated in the report's threats to validity.
+
+## Addendum (2026-12-02): log-event archive, final analysis, tags
+
+- **Parsed log events are archived.** Cache hit rate and "% tests executed" come from job logs, which existed only in
+  the local, git-ignored database, and GitHub deletes job logs after its retention period. `cipro logs-export` now
+  writes them to `experiments/results/log-events-<UTC stamp>.jsonl` (never overwritten), and `cipro rebuild` loads the
+  latest archive. The first archive holds 1,500 jobs; two `ci-parallel.yml` job logs were unavailable from the API
+  and are absent. A database rebuilt from a clean checkout was compared with the working one: runs, jobs, steps and
+  log events are identical.
+- **Phase 6 was re-run on the complete data** (`experiments/results/phase6-analysis-20261202T075352Z.json`): 30 pairs
+  for each of the three measured stages. The two analysis files of 2026-11-25 were produced while round B had 11
+  pairs; they are kept because result files are append-only, and are superseded.
+- **Tags.** `opt-parallel-v1` marks the commit that adds the Phase 3 results (`dff97c2`), although the wall-clock
+  acceptance criterion was not met (58.3% against at most 40%); the tag records when the stage was measured, not that
+  it passed. `experiment-v1` marks the Phase 6 analysis. `opt-ephemeral-v1` is not created (Phase 5 not measured).

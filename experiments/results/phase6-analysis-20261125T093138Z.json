@@ -1,0 +1,7401 @@
+{
+ "stages": {
+  "cache": {
+   "key": "cache",
+   "round": "a",
+   "workflow": "ci-cache.yml",
+   "label": "+ Cache",
+   "description": "dependency + Docker layer caches",
+   "pairs": [
+    {
+     "branch": "exp/a/01-frontend",
+     "sha": "928b3448a3d5777b9a0bf261dbb4841ed366113d",
+     "baseline_run": 40221382787,
+     "stage_run": 40221382766,
+     "baseline_created_at": "2026-10-25T18:28:07Z",
+     "stage_created_at": "2026-10-25T18:28:07Z",
+     "commit_id": 1,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40221382787,
+      "wall_clock_s": 390.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 388.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1879.0,
+      "overhead_share": 0.19220779220779222,
+      "install_share": 0.18181818181818182,
+      "ttfs_s": 391.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40221382766,
+      "wall_clock_s": 366.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 363.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1879.0,
+      "overhead_share": 0.33798882681564246,
+      "install_share": 0.23184357541899442,
+      "ttfs_s": 367.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/02-backend",
+     "sha": "c767365ce3da924bc56caa4563d59b80f45d6398",
+     "baseline_run": 40221943452,
+     "stage_run": 40221943488,
+     "baseline_created_at": "2026-10-25T18:35:05Z",
+     "stage_created_at": "2026-10-25T18:35:05Z",
+     "commit_id": 2,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40221943452,
+      "wall_clock_s": 299.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 296.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1871.0,
+      "overhead_share": 0.19387755102040816,
+      "install_share": 0.18027210884353742,
+      "ttfs_s": 299.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40221943488,
+      "wall_clock_s": 309.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 306.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1871.0,
+      "overhead_share": 0.26578073089701,
+      "install_share": 0.16943521594684385,
+      "ttfs_s": 309.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/03-analytics",
+     "sha": "995ecf941ea84762e627b6582e4ae3e096ba0678",
+     "baseline_run": 40222368553,
+     "stage_run": 40222368556,
+     "baseline_created_at": "2026-10-25T18:40:30Z",
+     "stage_created_at": "2026-10-25T18:40:30Z",
+     "commit_id": 3,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40222368553,
+      "wall_clock_s": 352.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 350.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1873.0,
+      "overhead_share": 0.16714697406340057,
+      "install_share": 0.16138328530259366,
+      "ttfs_s": 353.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40222368556,
+      "wall_clock_s": 227.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 4,
+      "cost_usd": 0.024,
+      "job_seconds": 224.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1873.0,
+      "overhead_share": 0.28054298642533937,
+      "install_share": 0.18099547511312217,
+      "ttfs_s": 228.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/04-shared-lib",
+     "sha": "8ae325b0ba1885ed28fd82b67c74511f7de0c341",
+     "baseline_run": 40222858104,
+     "stage_run": 40222858111,
+     "baseline_created_at": "2026-10-25T18:46:42Z",
+     "stage_created_at": "2026-10-25T18:46:42Z",
+     "commit_id": 4,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40222858104,
+      "wall_clock_s": 379.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 377.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.19623655913978494,
+      "install_share": 0.19086021505376344,
+      "ttfs_s": 380.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40222858111,
+      "wall_clock_s": 400.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 398.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.22588832487309646,
+      "install_share": 0.13705583756345177,
+      "ttfs_s": 401.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/05-docs",
+     "sha": "4b9a3b2c5c6bd9af1d4ec16789a0013ada6a58fb",
+     "baseline_run": 40223410227,
+     "stage_run": 40223410189,
+     "baseline_created_at": "2026-10-25T18:53:39Z",
+     "stage_created_at": "2026-10-25T18:53:39Z",
+     "commit_id": 5,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40223410227,
+      "wall_clock_s": 374.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 371.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.2016348773841962,
+      "install_share": 0.1907356948228883,
+      "ttfs_s": 374.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40223410189,
+      "wall_clock_s": 314.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 311.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.29411764705882354,
+      "install_share": 0.1830065359477124,
+      "ttfs_s": 314.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/06-config",
+     "sha": "43a86a9b9f9229e5bc8f76121b932e8076ab5a51",
+     "baseline_run": 40223949756,
+     "stage_run": 40223949818,
+     "baseline_created_at": "2026-10-25T19:00:35Z",
+     "stage_created_at": "2026-10-25T19:00:35Z",
+     "commit_id": 6,
+     "category": "config",
+     "baseline": {
+      "run_id": 40223949756,
+      "wall_clock_s": 358.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 356.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.17231638418079095,
+      "install_share": 0.1638418079096045,
+      "ttfs_s": 359.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40223949818,
+      "wall_clock_s": 326.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 323.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.234375,
+      "install_share": 0.125,
+      "ttfs_s": 327.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/07-frontend",
+     "sha": "f737e44d1495248b8e5ccfeb0b6e929a02b2c901",
+     "baseline_run": 40224458267,
+     "stage_run": 40224458455,
+     "baseline_created_at": "2026-10-25T19:06:45Z",
+     "stage_created_at": "2026-10-25T19:06:46Z",
+     "commit_id": 7,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40224458267,
+      "wall_clock_s": 342.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 340.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.19047619047619047,
+      "install_share": 0.17857142857142858,
+      "ttfs_s": 343.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40224458455,
+      "wall_clock_s": 314.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 311.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1869.0,
+      "overhead_share": 0.23624595469255663,
+      "install_share": 0.1553398058252427,
+      "ttfs_s": 314.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/08-backend",
+     "sha": "3fd0fec716c6eddeff69246eeb3ca5d3d5c6445e",
+     "baseline_run": 40224955940,
+     "stage_run": 40224955880,
+     "baseline_created_at": "2026-10-25T19:12:56Z",
+     "stage_created_at": "2026-10-25T19:12:56Z",
+     "commit_id": 8,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40224955940,
+      "wall_clock_s": 360.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 358.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1870.0,
+      "overhead_share": 0.17464788732394365,
+      "install_share": 0.16619718309859155,
+      "ttfs_s": 360.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40224955880,
+      "wall_clock_s": 307.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 304.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1870.0,
+      "overhead_share": 0.20198675496688742,
+      "install_share": 0.1291390728476821,
+      "ttfs_s": 307.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/09-analytics",
+     "sha": "ee1e52fee3ba81a67df8ba59558e3efc8c135737",
+     "baseline_run": 40225454777,
+     "stage_run": 40225454665,
+     "baseline_created_at": "2026-10-25T19:19:07Z",
+     "stage_created_at": "2026-10-25T19:19:07Z",
+     "commit_id": 9,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40225454777,
+      "wall_clock_s": 319.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 316.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.1891025641025641,
+      "install_share": 0.18269230769230768,
+      "ttfs_s": 319.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40225454665,
+      "wall_clock_s": 296.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 293.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1869.0,
+      "overhead_share": 0.2482758620689655,
+      "install_share": 0.15517241379310345,
+      "ttfs_s": 296.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/10-shared-lib",
+     "sha": "d3b43830a2759e1e9d1b0a581a3e92ad2f7e338b",
+     "baseline_run": 40225890567,
+     "stage_run": 40225890590,
+     "baseline_created_at": "2026-10-25T19:24:32Z",
+     "stage_created_at": "2026-10-25T19:24:32Z",
+     "commit_id": 10,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40225890567,
+      "wall_clock_s": 362.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 359.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.18207282913165265,
+      "install_share": 0.17647058823529413,
+      "ttfs_s": 362.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40225890590,
+      "wall_clock_s": 343.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 340.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1869.0,
+      "overhead_share": 0.19881305637982197,
+      "install_share": 0.12166172106824925,
+      "ttfs_s": 343.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/11-docs",
+     "sha": "6696b54d378f04e72ca62216f1456b96899777c2",
+     "baseline_run": 40226373518,
+     "stage_run": 40226373557,
+     "baseline_created_at": "2026-10-25T19:30:42Z",
+     "stage_created_at": "2026-10-25T19:30:42Z",
+     "commit_id": 11,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40226373518,
+      "wall_clock_s": 1675.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 28,
+      "cost_usd": 0.168,
+      "job_seconds": 1672.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.8255395683453237,
+      "install_share": 0.8237410071942446,
+      "ttfs_s": 1676.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40226373557,
+      "wall_clock_s": 391.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 388.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.4635416666666667,
+      "install_share": 0.3723958333333333,
+      "ttfs_s": 392.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/12-config",
+     "sha": "f5022ba6529dadb1351cc4bad7a48efc0fa56fe5",
+     "baseline_run": 40228586539,
+     "stage_run": 40228586589,
+     "baseline_created_at": "2026-10-25T19:58:58Z",
+     "stage_created_at": "2026-10-25T19:58:58Z",
+     "commit_id": 12,
+     "category": "config",
+     "baseline": {
+      "run_id": 40228586539,
+      "wall_clock_s": 367.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 365.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1878453038674033,
+      "install_share": 0.17955801104972377,
+      "ttfs_s": 368.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40228586589,
+      "wall_clock_s": 343.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 341.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.2182890855457227,
+      "install_share": 0.1504424778761062,
+      "ttfs_s": 344.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/13-frontend",
+     "sha": "42a51b8619f3b2d7d983b8fa7dfc2a8d8eacb29a",
+     "baseline_run": 40229150892,
+     "stage_run": 40229150857,
+     "baseline_created_at": "2026-10-25T20:05:54Z",
+     "stage_created_at": "2026-10-25T20:05:54Z",
+     "commit_id": 13,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40229150892,
+      "wall_clock_s": 323.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 321.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1870.0,
+      "overhead_share": 0.20504731861198738,
+      "install_share": 0.19242902208201892,
+      "ttfs_s": 324.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40229150857,
+      "wall_clock_s": 301.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 299.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1870.0,
+      "overhead_share": 0.20945945945945946,
+      "install_share": 0.13175675675675674,
+      "ttfs_s": 302.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/14-backend",
+     "sha": "54639072aceec09299ef430469842cac221ee8c3",
+     "baseline_run": 40229642124,
+     "stage_run": 40229642218,
+     "baseline_created_at": "2026-10-25T20:12:05Z",
+     "stage_created_at": "2026-10-25T20:12:05Z",
+     "commit_id": 14,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40229642124,
+      "wall_clock_s": 771.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 13,
+      "cost_usd": 0.078,
+      "job_seconds": 769.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.6679738562091503,
+      "install_share": 0.6640522875816993,
+      "ttfs_s": 772.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40229642218,
+      "wall_clock_s": 270.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 268.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1869.0,
+      "overhead_share": 0.2840909090909091,
+      "install_share": 0.1893939393939394,
+      "ttfs_s": 271.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/15-analytics",
+     "sha": "7b4d590711be5bd7d9f794799d5ba54bed270c26",
+     "baseline_run": 40230670274,
+     "stage_run": 40230670278,
+     "baseline_created_at": "2026-10-25T20:25:10Z",
+     "stage_created_at": "2026-10-25T20:25:10Z",
+     "commit_id": 15,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40230670274,
+      "wall_clock_s": 1561.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 26,
+      "cost_usd": 0.156,
+      "job_seconds": 1558.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.8346203346203346,
+      "install_share": 0.8333333333333334,
+      "ttfs_s": 1561.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40230670278,
+      "wall_clock_s": 329.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 326.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.32087227414330216,
+      "install_share": 0.21495327102803738,
+      "ttfs_s": 329.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/16-shared-lib",
+     "sha": "f3541162f293d80840aac3054aac8e314761c108",
+     "baseline_run": 40232764235,
+     "stage_run": 40232764284,
+     "baseline_created_at": "2026-10-25T20:51:55Z",
+     "stage_created_at": "2026-10-25T20:51:55Z",
+     "commit_id": 16,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40232764235,
+      "wall_clock_s": 368.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 366.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1790633608815427,
+      "install_share": 0.17355371900826447,
+      "ttfs_s": 369.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40232764284,
+      "wall_clock_s": 348.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 346.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.20699708454810495,
+      "install_share": 0.1282798833819242,
+      "ttfs_s": 349.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/17-docs",
+     "sha": "dc41592c97382756f87b0e2f3e5f98b889b53a8c",
+     "baseline_run": 40233283547,
+     "stage_run": 40233283744,
+     "baseline_created_at": "2026-10-25T20:58:51Z",
+     "stage_created_at": "2026-10-25T20:58:51Z",
+     "commit_id": 17,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40233283547,
+      "wall_clock_s": 363.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 361.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.22905027932960895,
+      "install_share": 0.21787709497206703,
+      "ttfs_s": 363.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40233283744,
+      "wall_clock_s": 259.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 256.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.2777777777777778,
+      "install_share": 0.1746031746031746,
+      "ttfs_s": 259.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/18-config",
+     "sha": "5b1420123f3d050a5445be71ef956fb95dc0f5af",
+     "baseline_run": 40233789858,
+     "stage_run": 40233789883,
+     "baseline_created_at": "2026-10-25T21:05:02Z",
+     "stage_created_at": "2026-10-25T21:05:02Z",
+     "commit_id": 18,
+     "category": "config",
+     "baseline": {
+      "run_id": 40233789858,
+      "wall_clock_s": 1208.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 21,
+      "cost_usd": 0.126,
+      "job_seconds": 1205.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.7668609492089925,
+      "install_share": 0.7635303913405496,
+      "ttfs_s": 1208.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40233789883,
+      "wall_clock_s": 323.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 320.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.24605678233438485,
+      "install_share": 0.138801261829653,
+      "ttfs_s": 323.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/19-frontend",
+     "sha": "dd6a59f7ea1e6e20d9e6331968f050adfd13f8a7",
+     "baseline_run": 40235442264,
+     "stage_run": 40235443086,
+     "baseline_created_at": "2026-10-25T21:25:41Z",
+     "stage_created_at": "2026-10-25T21:25:42Z",
+     "commit_id": 19,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40235442264,
+      "wall_clock_s": 2207.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 37,
+      "cost_usd": 0.222,
+      "job_seconds": 2205.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1876.0,
+      "overhead_share": 0.8773284870513403,
+      "install_share": 0.8755111313039527,
+      "ttfs_s": 2208.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40235443086,
+      "wall_clock_s": 255.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 252.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1876.0,
+      "overhead_share": 0.26104417670682734,
+      "install_share": 0.14457831325301204,
+      "ttfs_s": 255.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/20-backend",
+     "sha": "962e179fce66bf8604cc568da39aa9e4f0ed8f3d",
+     "baseline_run": 40238346314,
+     "stage_run": 40238346326,
+     "baseline_created_at": "2026-10-25T22:03:06Z",
+     "stage_created_at": "2026-10-25T22:03:06Z",
+     "commit_id": 20,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40238346314,
+      "wall_clock_s": 1260.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 21,
+      "cost_usd": 0.126,
+      "job_seconds": 1257.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.7829209896249002,
+      "install_share": 0.7797286512370312,
+      "ttfs_s": 1261.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40238346326,
+      "wall_clock_s": 298.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 295.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.20205479452054795,
+      "install_share": 0.1267123287671233,
+      "ttfs_s": 299.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/21-analytics",
+     "sha": "4a87f881094bca307082a12db3c7ffd3aa454060",
+     "baseline_run": 40273531402,
+     "stage_run": 40273531390,
+     "baseline_created_at": "2026-10-26T05:18:44Z",
+     "stage_created_at": "2026-10-26T05:18:44Z",
+     "commit_id": 21,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40273531402,
+      "wall_clock_s": 338.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 335.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1871.0,
+      "overhead_share": 0.17417417417417416,
+      "install_share": 0.16816816816816818,
+      "ttfs_s": 338.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40273531390,
+      "wall_clock_s": 268.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 265.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1871.0,
+      "overhead_share": 0.2813688212927757,
+      "install_share": 0.19771863117870722,
+      "ttfs_s": 268.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/22-shared-lib",
+     "sha": "8d0922b602c0fae9f38aae68a5dfc46a2fef54f0",
+     "baseline_run": 40274082282,
+     "stage_run": 40274082285,
+     "baseline_created_at": "2026-10-26T05:24:55Z",
+     "stage_created_at": "2026-10-26T05:24:55Z",
+     "commit_id": 22,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40274082282,
+      "wall_clock_s": 334.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 331.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1702127659574468,
+      "install_share": 0.1641337386018237,
+      "ttfs_s": 334.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40274082285,
+      "wall_clock_s": 398.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 396.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.27877237851662406,
+      "install_share": 0.16624040920716113,
+      "ttfs_s": 399.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/23-docs",
+     "sha": "ad75609a6550dd1551aef515284ce5160ffef748",
+     "baseline_run": 40274714179,
+     "stage_run": 40274714173,
+     "baseline_created_at": "2026-10-26T05:31:52Z",
+     "stage_created_at": "2026-10-26T05:31:52Z",
+     "commit_id": 23,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40274714179,
+      "wall_clock_s": 376.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 373.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.20652173913043478,
+      "install_share": 0.20108695652173914,
+      "ttfs_s": 3749.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40274714173,
+      "wall_clock_s": 323.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 320.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.2898089171974522,
+      "install_share": 0.18152866242038215,
+      "ttfs_s": 323.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/24-config",
+     "sha": "33ea69d4c7d163fb889fdb8e6dbd053bb28e7ee8",
+     "baseline_run": 40275269244,
+     "stage_run": 40275269334,
+     "baseline_created_at": "2026-10-26T05:38:03Z",
+     "stage_created_at": "2026-10-26T05:38:03Z",
+     "commit_id": 24,
+     "category": "config",
+     "baseline": {
+      "run_id": 40275269244,
+      "wall_clock_s": 375.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 373.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1891891891891892,
+      "install_share": 0.1837837837837838,
+      "ttfs_s": 375.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40275269334,
+      "wall_clock_s": 322.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 319.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.31962025316455694,
+      "install_share": 0.23734177215189872,
+      "ttfs_s": 322.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/25-frontend",
+     "sha": "476943cd270d98635444536728cb778063be757d",
+     "baseline_run": 40279474944,
+     "stage_run": 40279474964,
+     "baseline_created_at": "2026-10-26T06:22:51Z",
+     "stage_created_at": "2026-10-26T06:22:51Z",
+     "commit_id": 25,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40279474944,
+      "wall_clock_s": 385.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 382.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.21635883905013192,
+      "install_share": 0.20844327176781002,
+      "ttfs_s": 385.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40279474964,
+      "wall_clock_s": 323.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 320.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1869.0,
+      "overhead_share": 0.2618296529968454,
+      "install_share": 0.14195583596214512,
+      "ttfs_s": 323.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/26-backend",
+     "sha": "3625b88e1b9a81f4ffbbcd6c6740c08d91812dbd",
+     "baseline_run": 40280145807,
+     "stage_run": 40280145683,
+     "baseline_created_at": "2026-10-26T06:29:47Z",
+     "stage_created_at": "2026-10-26T06:29:47Z",
+     "commit_id": 26,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40280145807,
+      "wall_clock_s": 307.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 305.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1870.0,
+      "overhead_share": 0.19933554817275748,
+      "install_share": 0.18604651162790697,
+      "ttfs_s": 308.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40280145683,
+      "wall_clock_s": 305.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 302.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1870.0,
+      "overhead_share": 0.19333333333333333,
+      "install_share": 0.12,
+      "ttfs_s": 306.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/27-analytics",
+     "sha": "a0f2e3f35f329f38fbd302b514bf4b9a45fe4d4d",
+     "baseline_run": 40280695449,
+     "stage_run": 40280695366,
+     "baseline_created_at": "2026-10-26T06:35:14Z",
+     "stage_created_at": "2026-10-26T06:35:14Z",
+     "commit_id": 27,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40280695449,
+      "wall_clock_s": 357.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 354.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1878.0,
+      "overhead_share": 0.17094017094017094,
+      "install_share": 0.1623931623931624,
+      "ttfs_s": 357.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40280695366,
+      "wall_clock_s": 315.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 312.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1878.0,
+      "overhead_share": 0.26384364820846906,
+      "install_share": 0.16286644951140064,
+      "ttfs_s": 315.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/28-shared-lib",
+     "sha": "546b858d672f2e4371e2acab691e3099070d1f77",
+     "baseline_run": 40281296140,
+     "stage_run": 40281296130,
+     "baseline_created_at": "2026-10-26T06:41:25Z",
+     "stage_created_at": "2026-10-26T06:41:25Z",
+     "commit_id": 28,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40281296140,
+      "wall_clock_s": 342.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 339.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1870.0,
+      "overhead_share": 0.16964285714285715,
+      "install_share": 0.1636904761904762,
+      "ttfs_s": 342.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40281296130,
+      "wall_clock_s": 339.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 337.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1870.0,
+      "overhead_share": 0.19402985074626866,
+      "install_share": 0.11343283582089553,
+      "ttfs_s": 340.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/29-docs",
+     "sha": "67f3223fa960a09629e4ca18a01459566038aadb",
+     "baseline_run": 40281896092,
+     "stage_run": 40281896122,
+     "baseline_created_at": "2026-10-26T06:47:35Z",
+     "stage_created_at": "2026-10-26T06:47:35Z",
+     "commit_id": 29,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40281896092,
+      "wall_clock_s": 368.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 365.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1772853185595568,
+      "install_share": 0.16897506925207756,
+      "ttfs_s": 369.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40281896122,
+      "wall_clock_s": 305.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 303.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.21262458471760798,
+      "install_share": 0.12624584717607973,
+      "ttfs_s": 306.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    },
+    {
+     "branch": "exp/a/30-config",
+     "sha": "a0131eeaa6501dd6335604a8f2a3f9a062ea6fca",
+     "baseline_run": 40282577672,
+     "stage_run": 40282577683,
+     "baseline_created_at": "2026-10-26T06:54:32Z",
+     "stage_created_at": "2026-10-26T06:54:32Z",
+     "commit_id": 30,
+     "category": "config",
+     "baseline": {
+      "run_id": 40282577672,
+      "wall_clock_s": 362.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 360.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.16806722689075632,
+      "install_share": 0.15966386554621848,
+      "ttfs_s": 363.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40282577683,
+      "wall_clock_s": 293.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 290.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 1868.0,
+      "overhead_share": 0.3333333333333333,
+      "install_share": 0.22807017543859648,
+      "ttfs_s": 294.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     }
+    }
+   ],
+   "excluded": [],
+   "branches_without_pair": [],
+   "metrics": {
+    "wall_clock_s": {
+     "n": 30,
+     "baseline_p50": 365.0,
+     "baseline_p95": 1623.7,
+     "baseline_mean": 572.7333333333333,
+     "stage_p50": 314.5,
+     "stage_p95": 394.85,
+     "stage_mean": 317.0,
+     "diff_of_medians": -50.5,
+     "median_of_diffs": -53.0,
+     "diff_p95": -1228.85,
+     "diff_mean": -255.73333333333332,
+     "reduction_ratio_of_medians": 0.13835616438356169,
+     "ci95": {
+      "diff_of_medians": [
+       -63.0,
+       -37.5
+      ],
+      "median_of_diffs": [
+       -66.0,
+       -24.0
+      ],
+      "diff_p95": [
+       -1831.5,
+       -404.85875000000203
+      ],
+      "stage_p50": [
+       305.0,
+       325.5
+      ],
+      "baseline_p50": [
+       357.5,
+       376.0
+      ],
+      "reduction_ratio_of_medians": [
+       0.10306406685236769,
+       0.17119565217391308
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": {
+      "computed": false,
+      "reason": "scipy is not installed; no p-value is reported"
+     }
+    },
+    "time_to_first_job_s": {
+     "n": 30,
+     "baseline_p50": 2.5,
+     "baseline_p95": 3.0,
+     "baseline_mean": 2.5,
+     "stage_p50": 3.0,
+     "stage_p95": 3.0,
+     "stage_mean": 2.7333333333333334,
+     "diff_of_medians": 0.5,
+     "median_of_diffs": 0.0,
+     "diff_p95": 0.0,
+     "diff_mean": 0.23333333333333334,
+     "reduction_ratio_of_medians": -0.19999999999999996,
+     "ci95": {
+      "diff_of_medians": [
+       0.0,
+       1.0
+      ],
+      "median_of_diffs": [
+       0.0,
+       0.5
+      ],
+      "diff_p95": [
+       0.0,
+       0.0
+      ],
+      "stage_p50": [
+       3.0,
+       3.0
+      ],
+      "baseline_p50": [
+       2.0,
+       3.0
+      ],
+      "reduction_ratio_of_medians": [
+       -0.5,
+       0.0
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "queue_total_s": {
+     "n": 30,
+     "baseline_p50": 2.5,
+     "baseline_p95": 3.0,
+     "baseline_mean": 2.5,
+     "stage_p50": 3.0,
+     "stage_p95": 3.0,
+     "stage_mean": 2.7333333333333334,
+     "diff_of_medians": 0.5,
+     "median_of_diffs": 0.0,
+     "diff_p95": 0.0,
+     "diff_mean": 0.23333333333333334,
+     "reduction_ratio_of_medians": -0.19999999999999996,
+     "ci95": {
+      "diff_of_medians": [
+       0.0,
+       1.0
+      ],
+      "median_of_diffs": [
+       0.0,
+       0.5
+      ],
+      "diff_p95": [
+       0.0,
+       0.0
+      ],
+      "stage_p50": [
+       3.0,
+       3.0
+      ],
+      "baseline_p50": [
+       2.0,
+       3.0
+      ],
+      "reduction_ratio_of_medians": [
+       -0.5,
+       0.0
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "billable_min": {
+     "n": 30,
+     "baseline_p50": 7.0,
+     "baseline_p95": 27.1,
+     "baseline_mean": 9.966666666666667,
+     "stage_p50": 6.0,
+     "stage_p95": 7.0,
+     "stage_mean": 5.8,
+     "diff_of_medians": -1.0,
+     "median_of_diffs": -1.0,
+     "diff_p95": -20.1,
+     "diff_mean": -4.166666666666667,
+     "reduction_ratio_of_medians": 0.1428571428571429,
+     "ci95": {
+      "diff_of_medians": [
+       -1.0,
+       0.0
+      ],
+      "median_of_diffs": [
+       -1.0,
+       0.0
+      ],
+      "diff_p95": [
+       -30.0,
+       -6.438750000000163
+      ],
+      "stage_p50": [
+       6.0,
+       6.0
+      ],
+      "baseline_p50": [
+       6.0,
+       7.0
+      ],
+      "reduction_ratio_of_medians": [
+       0.0,
+       0.1428571428571429
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": {
+      "computed": false,
+      "reason": "scipy is not installed; no p-value is reported"
+     }
+    },
+    "cost_usd": {
+     "n": 30,
+     "baseline_p50": 0.042,
+     "baseline_p95": 0.16260000000000002,
+     "baseline_mean": 0.0598,
+     "stage_p50": 0.036,
+     "stage_p95": 0.042,
+     "stage_mean": 0.034800000000000005,
+     "diff_of_medians": -0.006000000000000005,
+     "median_of_diffs": -0.006000000000000002,
+     "diff_p95": -0.12060000000000001,
+     "diff_mean": -0.025,
+     "reduction_ratio_of_medians": 0.14285714285714302,
+     "ci95": {
+      "diff_of_medians": [
+       -0.006000000000000005,
+       0.0
+      ],
+      "median_of_diffs": [
+       -0.006000000000000005,
+       0.0
+      ],
+      "diff_p95": [
+       -0.18,
+       -0.03863250000000098
+      ],
+      "stage_p50": [
+       0.036,
+       0.036
+      ],
+      "baseline_p50": [
+       0.036,
+       0.042
+      ],
+      "reduction_ratio_of_medians": [
+       0.0,
+       0.14285714285714302
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null,
+     "per_1000_runs": {
+      "baseline_p50": 42.0,
+      "baseline_mean": 59.8,
+      "stage_p50": 36.0,
+      "stage_mean": 34.800000000000004,
+      "diff_of_medians": -6.000000000000005,
+      "diff_mean": -25.0,
+      "ci95_diff_of_medians": [
+       -6.000000000000005,
+       0.0
+      ]
+     }
+    },
+    "cache_hit_rate": {
+     "n_stage_runs_with_logs": 30,
+     "n_stage_runs_with_lookups": 30,
+     "n_pairs": 30,
+     "stage_p50": 1.0,
+     "stage_pooled": 1.0,
+     "baseline_cache_lookups_total": 0,
+     "baseline_runs_with_logs": 30,
+     "hits": 120,
+     "misses": 0
+    },
+    "overhead_share": {
+     "n": 30,
+     "baseline_p50": 0.19134199134199134,
+     "baseline_p95": 0.8305339897965797,
+     "baseline_mean": 0.30858992953295944,
+     "stage_p50": 0.2614369148518364,
+     "stage_p95": 0.33589385474860334,
+     "stage_mean": 0.2614254642826371,
+     "diff_of_medians": 0.07009492350984506,
+     "median_of_diffs": 0.04040504005238234,
+     "diff_p95": -0.4946401350479763,
+     "diff_mean": -0.04716446525032234,
+     "reduction_ratio_of_medians": -0.3663331975288282,
+     "ci95": {
+      "diff_of_medians": [
+       0.03736886377145807,
+       0.08962650187074742
+      ],
+      "median_of_diffs": [
+       0.02586293062317764,
+       0.06698089784790544
+      ],
+      "diff_p95": [
+       -0.5501660397939563,
+       -0.191512814429937
+      ],
+      "stage_p50": [
+       0.23013166243654823,
+       0.2796576824709817
+      ],
+      "baseline_p50": [
+       0.18056809500659768,
+       0.2033410979980918
+      ],
+      "reduction_ratio_of_medians": [
+       -0.4753549567861137,
+       -0.19445203706386782
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "install_share": {
+     "n": 30,
+     "baseline_p50": 0.18225524475524474,
+     "baseline_p95": 0.8290167865707434,
+     "baseline_mean": 0.30141808181014146,
+     "stage_p50": 0.1552561098091731,
+     "stage_p95": 0.23486758362209179,
+     "stage_mean": 0.1678655837538243,
+     "diff_of_medians": -0.026999134946071646,
+     "median_of_diffs": -0.04078551499280117,
+     "diff_p95": -0.5941492029486516,
+     "diff_mean": -0.1335524980563171,
+     "reduction_ratio_of_medians": 0.14813913850506455,
+     "ci95": {
+      "diff_of_medians": [
+       -0.04831528384487502,
+       -0.005001657942834442
+      ],
+      "median_of_diffs": [
+       -0.05430662232867827,
+       -0.021394958423771426
+      ],
+      "diff_p95": [
+       -0.6482441846577917,
+       -0.2853084583239834
+      ],
+      "stage_p50": [
+       0.13792854969655238,
+       0.17779932485814837
+      ],
+      "baseline_p50": [
+       0.1750121536217793,
+       0.19164461856789117
+      ],
+      "reduction_ratio_of_medians": [
+       0.027660060113421956,
+       0.2566106551733692
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "ttfs_s": {
+     "n": 30,
+     "baseline_p50": 365.5,
+     "baseline_p95": 1968.6000000000004,
+     "baseline_mean": 685.6666666666666,
+     "stage_p50": 314.5,
+     "stage_p95": 395.85,
+     "stage_mean": 317.5,
+     "diff_of_medians": -51.0,
+     "median_of_diffs": -53.0,
+     "diff_p95": -1572.7500000000005,
+     "diff_mean": -368.1666666666667,
+     "reduction_ratio_of_medians": 0.13953488372093026,
+     "ci95": {
+      "diff_of_medians": [
+       -64.5,
+       -37.5
+      ],
+      "median_of_diffs": [
+       -69.5,
+       -24.0
+      ],
+      "diff_p95": [
+       -3368.25,
+       -662.7350000000013
+      ],
+      "stage_p50": [
+       306.0,
+       325.5
+      ],
+      "baseline_p50": [
+       358.0,
+       380.0
+      ],
+      "reduction_ratio_of_medians": [
+       0.10344827586206895,
+       0.17236842105263162
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null,
+     "stage_runs_without_test_job": 0,
+     "baseline_runs_without_test_job": 0
+    },
+    "tests_share": {
+     "n": 30,
+     "baseline_p50": 1.0,
+     "baseline_p95": 1.0,
+     "baseline_mean": 1.0,
+     "stage_p50": 1.0,
+     "stage_p95": 1.0,
+     "stage_mean": 1.0,
+     "diff_of_medians": 0.0,
+     "median_of_diffs": 0.0,
+     "diff_p95": 0.0,
+     "diff_mean": 0.0,
+     "reduction_ratio_of_medians": 0.0,
+     "ci95": {
+      "diff_of_medians": [
+       0.0,
+       0.0
+      ],
+      "median_of_diffs": [
+       0.0,
+       0.0
+      ],
+      "diff_p95": [
+       0.0,
+       0.0
+      ],
+      "stage_p50": [
+       1.0,
+       1.0
+      ],
+      "baseline_p50": [
+       1.0,
+       1.0
+      ],
+      "reduction_ratio_of_medians": [
+       0.0,
+       0.0
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null,
+     "pairs_without_complete_logs": 0,
+     "pooled_share": 1.0
+    }
+   },
+   "by_category": {
+    "analytics": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 352.0,
+      "baseline_p95": 1320.1999999999998,
+      "baseline_mean": 585.4,
+      "stage_p50": 296.0,
+      "stage_p95": 326.2,
+      "stage_mean": 287.0,
+      "diff_of_medians": -56.0,
+      "median_of_diffs": -70.0,
+      "diff_p95": -993.9999999999998,
+      "diff_mean": -298.4,
+      "reduction_ratio_of_medians": 0.15909090909090906,
+      "ci95": {
+       "diff_of_medians": [
+        -1232.0,
+        -23.0
+       ],
+       "median_of_diffs": [
+        -1232.0,
+        -23.0
+       ],
+       "diff_p95": [
+        -1232.0,
+        -42.0
+       ],
+       "stage_p50": [
+        227.0,
+        329.0
+       ],
+       "baseline_p50": [
+        319.0,
+        1561.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.07210031347962387,
+        0.789237668161435
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 6.0,
+      "baseline_p95": 21.999999999999996,
+      "baseline_mean": 10.0,
+      "stage_p50": 5.0,
+      "stage_p95": 6.0,
+      "stage_mean": 5.2,
+      "diff_of_medians": -1.0,
+      "median_of_diffs": -1.0,
+      "diff_p95": -15.999999999999996,
+      "diff_mean": -4.8,
+      "reduction_ratio_of_medians": 0.16666666666666663,
+      "ci95": {
+       "diff_of_medians": [
+        -20.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        -20.0,
+        0.0
+       ],
+       "diff_p95": [
+        -20.0,
+        0.0
+       ],
+       "stage_p50": [
+        4.0,
+        6.0
+       ],
+       "baseline_p50": [
+        6.0,
+        26.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.7692307692307692
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 1.0,
+      "stage_p95": 1.0,
+      "stage_mean": 1.0,
+      "diff_of_medians": 0.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": 0.0,
+      "diff_mean": 0.0,
+      "reduction_ratio_of_medians": 0.0,
+      "ci95": {
+       "diff_of_medians": [
+        0.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        0.0,
+        0.0
+       ],
+       "diff_p95": [
+        0.0,
+        0.0
+       ],
+       "stage_p50": [
+        1.0,
+        1.0
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.0
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "backend": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 360.0,
+      "baseline_p95": 1162.1999999999998,
+      "baseline_mean": 599.4,
+      "stage_p50": 305.0,
+      "stage_p95": 308.6,
+      "stage_mean": 297.8,
+      "diff_of_medians": -55.0,
+      "median_of_diffs": -53.0,
+      "diff_p95": -853.5999999999998,
+      "diff_mean": -301.6,
+      "reduction_ratio_of_medians": 0.1527777777777778,
+      "ci95": {
+       "diff_of_medians": [
+        -962.0,
+        10.0
+       ],
+       "median_of_diffs": [
+        -962.0,
+        10.0
+       ],
+       "diff_p95": [
+        -956.4,
+        -40.39999999999998
+       ],
+       "stage_p50": [
+        270.0,
+        309.0
+       ],
+       "baseline_p50": [
+        299.0,
+        1260.0
+       ],
+       "reduction_ratio_of_medians": [
+        -0.03344481605351168,
+        0.7634920634920634
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 6.0,
+      "baseline_p95": 19.4,
+      "baseline_mean": 10.2,
+      "stage_p50": 6.0,
+      "stage_p95": 6.0,
+      "stage_mean": 5.6,
+      "diff_of_medians": 0.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": -13.399999999999999,
+      "diff_mean": -4.6,
+      "reduction_ratio_of_medians": 0.0,
+      "ci95": {
+       "diff_of_medians": [
+        -16.0,
+        1.0
+       ],
+       "median_of_diffs": [
+        -16.0,
+        1.0
+       ],
+       "diff_p95": [
+        -15.2,
+        0.0
+       ],
+       "stage_p50": [
+        5.0,
+        6.0
+       ],
+       "baseline_p50": [
+        5.0,
+        21.0
+       ],
+       "reduction_ratio_of_medians": [
+        -0.19999999999999996,
+        0.7619047619047619
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 1.0,
+      "stage_p95": 1.0,
+      "stage_mean": 1.0,
+      "diff_of_medians": 0.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": 0.0,
+      "diff_mean": 0.0,
+      "reduction_ratio_of_medians": 0.0,
+      "ci95": {
+       "diff_of_medians": [
+        0.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        0.0,
+        0.0
+       ],
+       "diff_p95": [
+        0.0,
+        0.0
+       ],
+       "stage_p50": [
+        1.0,
+        1.0
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.0
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "config": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 367.0,
+      "baseline_p95": 1041.3999999999999,
+      "baseline_mean": 534.0,
+      "stage_p50": 323.0,
+      "stage_p95": 339.6,
+      "stage_mean": 321.4,
+      "diff_of_medians": -44.0,
+      "median_of_diffs": -53.0,
+      "diff_p95": -701.7999999999998,
+      "diff_mean": -212.6,
+      "reduction_ratio_of_medians": 0.11989100817438691,
+      "ci95": {
+       "diff_of_medians": [
+        -885.0,
+        -24.0
+       ],
+       "median_of_diffs": [
+        -885.0,
+        -24.0
+       ],
+       "diff_p95": [
+        -885.0,
+        -24.0
+       ],
+       "stage_p50": [
+        293.0,
+        343.0
+       ],
+       "baseline_p50": [
+        358.0,
+        1208.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.06539509536784738,
+        0.7326158940397351
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 7.0,
+      "baseline_p95": 18.199999999999996,
+      "baseline_mean": 9.4,
+      "stage_p50": 6.0,
+      "stage_p95": 6.0,
+      "stage_mean": 5.8,
+      "diff_of_medians": -1.0,
+      "median_of_diffs": -1.0,
+      "diff_p95": -12.199999999999996,
+      "diff_mean": -3.6,
+      "reduction_ratio_of_medians": 0.1428571428571429,
+      "ci95": {
+       "diff_of_medians": [
+        -15.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        -15.0,
+        0.0
+       ],
+       "diff_p95": [
+        -15.0,
+        -0.7999999999999998
+       ],
+       "stage_p50": [
+        5.0,
+        6.0
+       ],
+       "baseline_p50": [
+        6.0,
+        21.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.7142857142857143
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 1.0,
+      "stage_p95": 1.0,
+      "stage_mean": 1.0,
+      "diff_of_medians": 0.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": 0.0,
+      "diff_mean": 0.0,
+      "reduction_ratio_of_medians": 0.0,
+      "ci95": {
+       "diff_of_medians": [
+        0.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        0.0,
+        0.0
+       ],
+       "diff_p95": [
+        0.0,
+        0.0
+       ],
+       "stage_p50": [
+        1.0,
+        1.0
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.0
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "docs": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 374.0,
+      "baseline_p95": 1415.1999999999998,
+      "baseline_mean": 631.2,
+      "stage_p50": 314.0,
+      "stage_p95": 377.4,
+      "stage_mean": 318.4,
+      "diff_of_medians": -60.0,
+      "median_of_diffs": -63.0,
+      "diff_p95": -1037.7999999999997,
+      "diff_mean": -312.8,
+      "reduction_ratio_of_medians": 0.160427807486631,
+      "ci95": {
+       "diff_of_medians": [
+        -1284.0,
+        -53.0
+       ],
+       "median_of_diffs": [
+        -1284.0,
+        -53.0
+       ],
+       "diff_p95": [
+        -1284.0,
+        -53.0
+       ],
+       "stage_p50": [
+        259.0,
+        391.0
+       ],
+       "baseline_p50": [
+        363.0,
+        1675.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.14095744680851063,
+        0.7665671641791045
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 7.0,
+      "baseline_p95": 23.799999999999997,
+      "baseline_mean": 11.2,
+      "stage_p50": 6.0,
+      "stage_p95": 6.8,
+      "stage_mean": 6.0,
+      "diff_of_medians": -1.0,
+      "median_of_diffs": -1.0,
+      "diff_p95": -16.999999999999996,
+      "diff_mean": -5.2,
+      "reduction_ratio_of_medians": 0.1428571428571429,
+      "ci95": {
+       "diff_of_medians": [
+        -21.0,
+        -1.0
+       ],
+       "median_of_diffs": [
+        -21.0,
+        -1.0
+       ],
+       "diff_p95": [
+        -21.0,
+        -1.0
+       ],
+       "stage_p50": [
+        5.0,
+        7.0
+       ],
+       "baseline_p50": [
+        7.0,
+        28.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.1428571428571429,
+        0.75
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 1.0,
+      "stage_p95": 1.0,
+      "stage_mean": 1.0,
+      "diff_of_medians": 0.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": 0.0,
+      "diff_mean": 0.0,
+      "reduction_ratio_of_medians": 0.0,
+      "ci95": {
+       "diff_of_medians": [
+        0.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        0.0,
+        0.0
+       ],
+       "diff_p95": [
+        0.0,
+        0.0
+       ],
+       "stage_p50": [
+        1.0,
+        1.0
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.0
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "frontend": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 385.0,
+      "baseline_p95": 1843.5999999999997,
+      "baseline_mean": 729.4,
+      "stage_p50": 314.0,
+      "stage_p95": 357.4,
+      "stage_mean": 311.8,
+      "diff_of_medians": -71.0,
+      "median_of_diffs": -28.0,
+      "diff_p95": -1486.1999999999998,
+      "diff_mean": -417.6,
+      "reduction_ratio_of_medians": 0.18441558441558437,
+      "ci95": {
+       "diff_of_medians": [
+        -1952.0,
+        -22.0
+       ],
+       "median_of_diffs": [
+        -1952.0,
+        -22.0
+       ],
+       "diff_p95": [
+        -1895.6,
+        -24.0
+       ],
+       "stage_p50": [
+        255.0,
+        366.0
+       ],
+       "baseline_p50": [
+        323.0,
+        2207.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.06153846153846154,
+        0.8844585410058904
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 7.0,
+      "baseline_p95": 30.999999999999993,
+      "baseline_mean": 12.6,
+      "stage_p50": 6.0,
+      "stage_p95": 6.8,
+      "stage_mean": 5.8,
+      "diff_of_medians": -1.0,
+      "median_of_diffs": -1.0,
+      "diff_p95": -24.199999999999992,
+      "diff_mean": -6.8,
+      "reduction_ratio_of_medians": 0.1428571428571429,
+      "ci95": {
+       "diff_of_medians": [
+        -32.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        -32.0,
+        0.0
+       ],
+       "diff_p95": [
+        -31.2,
+        0.0
+       ],
+       "stage_p50": [
+        5.0,
+        7.0
+       ],
+       "baseline_p50": [
+        6.0,
+        37.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.8648648648648649
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 1.0,
+      "stage_p95": 1.0,
+      "stage_mean": 1.0,
+      "diff_of_medians": 0.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": 0.0,
+      "diff_mean": 0.0,
+      "reduction_ratio_of_medians": 0.0,
+      "ci95": {
+       "diff_of_medians": [
+        0.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        0.0,
+        0.0
+       ],
+       "diff_p95": [
+        0.0,
+        0.0
+       ],
+       "stage_p50": [
+        1.0,
+        1.0
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.0
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "shared-lib": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 362.0,
+      "baseline_p95": 376.8,
+      "baseline_mean": 357.0,
+      "stage_p50": 348.0,
+      "stage_p95": 399.6,
+      "stage_mean": 365.6,
+      "diff_of_medians": -14.0,
+      "median_of_diffs": -3.0,
+      "diff_p95": 22.80000000000001,
+      "diff_mean": 8.6,
+      "reduction_ratio_of_medians": 0.03867403314917128,
+      "ci95": {
+       "diff_of_medians": [
+        -20.0,
+        64.0
+       ],
+       "median_of_diffs": [
+        -20.0,
+        64.0
+       ],
+       "diff_p95": [
+        -20.0,
+        36.80000000000001
+       ],
+       "stage_p50": [
+        339.0,
+        400.0
+       ],
+       "baseline_p50": [
+        334.0,
+        379.0
+       ],
+       "reduction_ratio_of_medians": [
+        -0.19161676646706582,
+        0.05434782608695654
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 6.0,
+      "baseline_p95": 7.0,
+      "baseline_mean": 6.4,
+      "stage_p50": 6.0,
+      "stage_p95": 7.0,
+      "stage_mean": 6.4,
+      "diff_of_medians": 0.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": 0.0,
+      "diff_mean": 0.0,
+      "reduction_ratio_of_medians": 0.0,
+      "ci95": {
+       "diff_of_medians": [
+        -1.0,
+        1.0
+       ],
+       "median_of_diffs": [
+        -1.0,
+        1.0
+       ],
+       "diff_p95": [
+        -1.0,
+        1.0
+       ],
+       "stage_p50": [
+        6.0,
+        7.0
+       ],
+       "baseline_p50": [
+        6.0,
+        7.0
+       ],
+       "reduction_ratio_of_medians": [
+        -0.16666666666666674,
+        0.1428571428571429
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 1.0,
+      "stage_p95": 1.0,
+      "stage_mean": 1.0,
+      "diff_of_medians": 0.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": 0.0,
+      "diff_mean": 0.0,
+      "reduction_ratio_of_medians": 0.0,
+      "ci95": {
+       "diff_of_medians": [
+        0.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        0.0,
+        0.0
+       ],
+       "diff_p95": [
+        0.0,
+        0.0
+       ],
+       "stage_p50": [
+        1.0,
+        1.0
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.0
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    }
+   }
+  },
+  "parallel": {
+   "key": "parallel",
+   "round": "b",
+   "workflow": "ci-parallel.yml",
+   "label": "+ Parallel/Shard",
+   "description": "cache + DAG of parallel jobs + duration-balanced sharding",
+   "pairs": [
+    {
+     "branch": "exp/b/01-frontend",
+     "sha": "b60ce2a874b3e330e504895307313a3a3011f7a1",
+     "baseline_run": 40276529727,
+     "stage_run": 40276529795,
+     "baseline_created_at": "2026-10-26T05:51:46Z",
+     "stage_created_at": "2026-10-26T05:51:46Z",
+     "commit_id": 1,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40276529727,
+      "wall_clock_s": 334.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 332.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1879.0,
+      "overhead_share": 0.2225609756097561,
+      "install_share": 0.21036585365853658,
+      "ttfs_s": 335.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40276529795,
+      "wall_clock_s": 146.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 41.0,
+      "billable_min": 19,
+      "cost_usd": 0.114,
+      "job_seconds": 631.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.42512908777969016,
+      "install_share": 0.16523235800344235,
+      "ttfs_s": 30.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/02-backend",
+     "sha": "174b2c0a7398db5cb83684a59e82c9ef0b492c72",
+     "baseline_run": 40283226985,
+     "stage_run": 40283226826,
+     "baseline_created_at": "2026-10-26T07:01:08Z",
+     "stage_created_at": "2026-10-26T07:01:08Z",
+     "commit_id": 2,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40283226985,
+      "wall_clock_s": 355.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 352.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1871.0,
+      "overhead_share": 0.1908831908831909,
+      "install_share": 0.18233618233618235,
+      "ttfs_s": 356.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40283226826,
+      "wall_clock_s": 567.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 47.0,
+      "billable_min": 28,
+      "cost_usd": 0.168,
+      "job_seconds": 1064.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.6840039254170756,
+      "install_share": 0.5201177625122669,
+      "ttfs_s": 31.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/03-analytics",
+     "sha": "9ac00cc6c6141e347db24f706a2609e950620e53",
+     "baseline_run": 40284288944,
+     "stage_run": 40284289004,
+     "baseline_created_at": "2026-10-26T07:11:41Z",
+     "stage_created_at": "2026-10-26T07:11:41Z",
+     "commit_id": 3,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40284288944,
+      "wall_clock_s": 334.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 331.0,
+      "logs_complete": false,
+      "jobs_executed": 1,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.20121951219512196,
+      "install_share": 0.18597560975609756,
+      "ttfs_s": 334.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40284289004,
+      "wall_clock_s": 160.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 48.0,
+      "billable_min": 19,
+      "cost_usd": 0.114,
+      "job_seconds": 616.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.3655536028119508,
+      "install_share": 0.15817223198594024,
+      "ttfs_s": 33.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/04-shared-lib",
+     "sha": "971c6ff293bbb878c406b441b01645319baa2c3b",
+     "baseline_run": 40284948554,
+     "stage_run": 40284948533,
+     "baseline_created_at": "2026-10-26T07:18:01Z",
+     "stage_created_at": "2026-10-26T07:18:01Z",
+     "commit_id": 4,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40284948554,
+      "wall_clock_s": 350.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 347.0,
+      "logs_complete": false,
+      "jobs_executed": 1,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.16569767441860464,
+      "install_share": 0.16279069767441862,
+      "ttfs_s": 350.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40284948533,
+      "wall_clock_s": 173.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 48.0,
+      "billable_min": 19,
+      "cost_usd": 0.114,
+      "job_seconds": 692.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.4806800618238022,
+      "install_share": 0.13446676970633695,
+      "ttfs_s": 27.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/05-docs",
+     "sha": "b69198fb9ad601a46d283b20219faa50248b374f",
+     "baseline_run": 40285587760,
+     "stage_run": 40285587746,
+     "baseline_created_at": "2026-10-26T07:24:22Z",
+     "stage_created_at": "2026-10-26T07:24:22Z",
+     "commit_id": 5,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40285587760,
+      "wall_clock_s": 291.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 289.0,
+      "logs_complete": false,
+      "jobs_executed": 1,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.1958041958041958,
+      "install_share": 0.1888111888111888,
+      "ttfs_s": 292.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40285587746,
+      "wall_clock_s": 113.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 47.0,
+      "billable_min": 19,
+      "cost_usd": 0.114,
+      "job_seconds": 571.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.34285714285714286,
+      "install_share": 0.16,
+      "ttfs_s": 31.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/06-config",
+     "sha": "a564ebc66a4f36d734b6c2c7e08a010601b7dd1a",
+     "baseline_run": 40286136058,
+     "stage_run": 40286136053,
+     "baseline_created_at": "2026-10-26T07:29:51Z",
+     "stage_created_at": "2026-10-26T07:29:51Z",
+     "commit_id": 6,
+     "category": "config",
+     "baseline": {
+      "run_id": 40286136058,
+      "wall_clock_s": 313.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 311.0,
+      "logs_complete": false,
+      "jobs_executed": 1,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.1986970684039088,
+      "install_share": 0.19218241042345277,
+      "ttfs_s": 314.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40286136053,
+      "wall_clock_s": 181.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 43.0,
+      "billable_min": 20,
+      "cost_usd": 0.12,
+      "job_seconds": 665.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.4458804523424879,
+      "install_share": 0.15508885298869143,
+      "ttfs_s": 31.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/08-backend",
+     "sha": "078c316d57c999872a75c7fbcdf32f6858c6ee86",
+     "baseline_run": 40289281728,
+     "stage_run": 40289281475,
+     "baseline_created_at": "2026-10-26T08:00:06Z",
+     "stage_created_at": "2026-10-26T08:00:06Z",
+     "commit_id": 8,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40289281728,
+      "wall_clock_s": 422.0,
+      "time_to_first_job_s": 4.0,
+      "queue_total_s": 4.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 418.0,
+      "logs_complete": false,
+      "jobs_executed": 1,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.24154589371980675,
+      "install_share": 0.2318840579710145,
+      "ttfs_s": 422.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40289281475,
+      "wall_clock_s": 169.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 41.0,
+      "billable_min": 20,
+      "cost_usd": 0.12,
+      "job_seconds": 638.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.4365482233502538,
+      "install_share": 0.155668358714044,
+      "ttfs_s": 25.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/09-analytics",
+     "sha": "9ec47ea39212d30cf228875b77e5de249a4729d5",
+     "baseline_run": 40290401672,
+     "stage_run": 40290401658,
+     "baseline_created_at": "2026-10-26T08:10:11Z",
+     "stage_created_at": "2026-10-26T08:10:11Z",
+     "commit_id": 9,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40290401672,
+      "wall_clock_s": 380.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 377.0,
+      "logs_complete": false,
+      "jobs_executed": 1,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.1769436997319035,
+      "install_share": 0.16890080428954424,
+      "ttfs_s": 380.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40290401658,
+      "wall_clock_s": 153.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 49.0,
+      "billable_min": 18,
+      "cost_usd": 0.108,
+      "job_seconds": 602.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.3453887884267631,
+      "install_share": 0.16817359855334538,
+      "ttfs_s": 30.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/11-docs",
+     "sha": "634a9c0b6d8d61dd270008c1a436f66004eb9041",
+     "baseline_run": 40302662280,
+     "stage_run": 40302662585,
+     "baseline_created_at": "2026-10-26T09:50:22Z",
+     "stage_created_at": "2026-10-26T09:50:22Z",
+     "commit_id": 11,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40302662280,
+      "wall_clock_s": 372.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 369.0,
+      "logs_complete": false,
+      "jobs_executed": 1,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.20273972602739726,
+      "install_share": 0.1917808219178082,
+      "ttfs_s": 372.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40302662585,
+      "wall_clock_s": 781.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 48.0,
+      "billable_min": 28,
+      "cost_usd": 0.168,
+      "job_seconds": 1213.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.7254063301967494,
+      "install_share": 0.6475620188195038,
+      "ttfs_s": 26.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/12-config",
+     "sha": "83a4630d9f4c6178d77b9f1a4de36e82298cf18e",
+     "baseline_run": 40304476715,
+     "stage_run": 40304476719,
+     "baseline_created_at": "2026-10-26T10:04:09Z",
+     "stage_created_at": "2026-10-26T10:04:09Z",
+     "commit_id": 12,
+     "category": "config",
+     "baseline": {
+      "run_id": 40304476715,
+      "wall_clock_s": 317.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 314.0,
+      "logs_complete": false,
+      "jobs_executed": 1,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.2057877813504823,
+      "install_share": 0.18971061093247588,
+      "ttfs_s": 317.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40304476719,
+      "wall_clock_s": 1105.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 55.0,
+      "billable_min": 35,
+      "cost_usd": 0.21,
+      "job_seconds": 1591.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.787012987012987,
+      "install_share": 0.6753246753246753,
+      "ttfs_s": 38.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    },
+    {
+     "branch": "exp/b/14-backend",
+     "sha": "4a62bd69d94a9b51a7774423badb708aa01fff1a",
+     "baseline_run": 40308900848,
+     "stage_run": 40308900785,
+     "baseline_created_at": "2026-10-26T10:37:48Z",
+     "stage_created_at": "2026-10-26T10:37:48Z",
+     "commit_id": 14,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40308900848,
+      "wall_clock_s": 310.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 308.0,
+      "logs_complete": false,
+      "jobs_executed": 1,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.19736842105263158,
+      "install_share": 0.18092105263157895,
+      "ttfs_s": 311.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     },
+     "stage": {
+      "run_id": 40308900785,
+      "wall_clock_s": 831.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 47.0,
+      "billable_min": 32,
+      "cost_usd": 0.192,
+      "job_seconds": 1360.0,
+      "logs_complete": false,
+      "jobs_executed": 17,
+      "jobs_with_logs": 0,
+      "cache_hit_rate": null,
+      "cache_lookups": null,
+      "tests_total": null,
+      "overhead_share": 0.7385321100917431,
+      "install_share": 0.6100917431192661,
+      "ttfs_s": 29.0,
+      "ttfs_basis": "first test job",
+      "tests_share": null
+     }
+    }
+   ],
+   "excluded": [
+    {
+     "run_id": 40286702654,
+     "workflow": "ci-baseline.yml",
+     "branch": "exp/b/07-frontend",
+     "sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+     "status": "completed",
+     "conclusion": "success",
+     "created_at": "2026-10-26T07:35:19Z",
+     "reason": "partner `ci-parallel.yml` run(s) on this SHA did not succeed: 40286702642 cancelled"
+    },
+    {
+     "run_id": 40286702642,
+     "workflow": "ci-parallel.yml",
+     "branch": "exp/b/07-frontend",
+     "sha": "be4079fc16ef0264781f3438ea20824d2c63f8cd",
+     "status": "completed",
+     "conclusion": "cancelled",
+     "created_at": "2026-10-26T07:35:19Z",
+     "reason": "conclusion cancelled"
+    },
+    {
+     "run_id": 40291894149,
+     "workflow": "ci-baseline.yml",
+     "branch": "exp/b/10-shared-lib",
+     "sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+     "status": "completed",
+     "conclusion": "cancelled",
+     "created_at": "2026-10-26T08:23:10Z",
+     "reason": "conclusion cancelled"
+    },
+    {
+     "run_id": 40292191965,
+     "workflow": "ci-baseline.yml",
+     "branch": "exp/b/10-shared-lib",
+     "sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+     "status": "completed",
+     "conclusion": "success",
+     "created_at": "2026-10-26T08:25:45Z",
+     "reason": "partner `ci-parallel.yml` run(s) on this SHA did not succeed: 40292191960 cancelled"
+    },
+    {
+     "run_id": 40291894300,
+     "workflow": "ci-parallel.yml",
+     "branch": "exp/b/10-shared-lib",
+     "sha": "1a042c0b1746812f71ad587a58109f18eaeefba6",
+     "status": "completed",
+     "conclusion": "cancelled",
+     "created_at": "2026-10-26T08:23:10Z",
+     "reason": "conclusion cancelled"
+    },
+    {
+     "run_id": 40292191960,
+     "workflow": "ci-parallel.yml",
+     "branch": "exp/b/10-shared-lib",
+     "sha": "ee3d8181a829c67ce8d9eb63beb5286688afec84",
+     "status": "completed",
+     "conclusion": "cancelled",
+     "created_at": "2026-10-26T08:25:45Z",
+     "reason": "conclusion cancelled"
+    },
+    {
+     "run_id": 40307011297,
+     "workflow": "ci-baseline.yml",
+     "branch": "exp/b/13-frontend",
+     "sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+     "status": "completed",
+     "conclusion": "success",
+     "created_at": "2026-10-26T10:23:16Z",
+     "reason": "partner `ci-parallel.yml` run(s) on this SHA did not succeed: 40307011307 failure"
+    },
+    {
+     "run_id": 40307011307,
+     "workflow": "ci-parallel.yml",
+     "branch": "exp/b/13-frontend",
+     "sha": "51bf9b5432548d25ad86ee4a23036e408b341bf7",
+     "status": "completed",
+     "conclusion": "failure",
+     "created_at": "2026-10-26T10:23:16Z",
+     "reason": "conclusion failure"
+    },
+    {
+     "run_id": 40310759493,
+     "workflow": "ci-baseline.yml",
+     "branch": "exp/b/15-analytics",
+     "sha": "033b8ff748cc2913c2c46d26c326e0e94f89f928",
+     "status": "completed",
+     "conclusion": "success",
+     "created_at": "2026-10-26T10:52:21Z",
+     "reason": "no `ci-parallel.yml` run on this SHA in the database (not fetched yet, still running, or never triggered)"
+    }
+   ],
+   "branches_without_pair": [
+    "exp/b/07-frontend",
+    "exp/b/10-shared-lib",
+    "exp/b/13-frontend",
+    "exp/b/15-analytics"
+   ],
+   "metrics": {
+    "wall_clock_s": {
+     "n": 11,
+     "baseline_p50": 334.0,
+     "baseline_p95": 401.0,
+     "baseline_mean": 343.45454545454544,
+     "stage_p50": 173.0,
+     "stage_p95": 968.0,
+     "stage_mean": 398.09090909090907,
+     "diff_of_medians": -161.0,
+     "median_of_diffs": -174.0,
+     "diff_p95": 567.0,
+     "diff_mean": 54.63636363636363,
+     "reduction_ratio_of_medians": 0.48203592814371254,
+     "ci95": {
+      "diff_of_medians": [
+       -203.0,
+       464.0
+      ],
+      "median_of_diffs": [
+       -188.0,
+       409.0
+      ],
+      "diff_p95": [
+       80.0,
+       741.5
+      ],
+      "stage_p50": [
+       153.0,
+       781.0
+      ],
+      "baseline_p50": [
+       313.0,
+       372.0
+      ],
+      "reduction_ratio_of_medians": [
+       -1.4637223974763405,
+       0.5552631578947369
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": {
+      "computed": false,
+      "reason": "scipy is not installed; no p-value is reported"
+     }
+    },
+    "time_to_first_job_s": {
+     "n": 11,
+     "baseline_p50": 3.0,
+     "baseline_p95": 3.5,
+     "baseline_mean": 2.727272727272727,
+     "stage_p50": 2.0,
+     "stage_p95": 3.0,
+     "stage_mean": 2.4545454545454546,
+     "diff_of_medians": -1.0,
+     "median_of_diffs": 0.0,
+     "diff_p95": -0.5,
+     "diff_mean": -0.2727272727272727,
+     "reduction_ratio_of_medians": 0.33333333333333337,
+     "ci95": {
+      "diff_of_medians": [
+       -1.0,
+       0.0
+      ],
+      "median_of_diffs": [
+       -1.0,
+       0.0
+      ],
+      "diff_p95": [
+       -1.0,
+       0.0
+      ],
+      "stage_p50": [
+       2.0,
+       3.0
+      ],
+      "baseline_p50": [
+       2.0,
+       3.0
+      ],
+      "reduction_ratio_of_medians": [
+       0.0,
+       0.33333333333333337
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "queue_total_s": {
+     "n": 11,
+     "baseline_p50": 3.0,
+     "baseline_p95": 3.5,
+     "baseline_mean": 2.727272727272727,
+     "stage_p50": 47.0,
+     "stage_p95": 52.0,
+     "stage_mean": 46.72727272727273,
+     "diff_of_medians": 44.0,
+     "median_of_diffs": 45.0,
+     "diff_p95": 48.5,
+     "diff_mean": 44.0,
+     "reduction_ratio_of_medians": -14.666666666666666,
+     "ci95": {
+      "diff_of_medians": [
+       40.0,
+       45.0
+      ],
+      "median_of_diffs": [
+       41.0,
+       45.0
+      ],
+      "diff_p95": [
+       44.0,
+       52.0
+      ],
+      "stage_p50": [
+       43.0,
+       48.0
+      ],
+      "baseline_p50": [
+       2.0,
+       3.0
+      ],
+      "reduction_ratio_of_medians": [
+       -22.5,
+       -13.333333333333334
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "billable_min": {
+     "n": 11,
+     "baseline_p50": 6.0,
+     "baseline_p95": 7.0,
+     "baseline_mean": 6.181818181818182,
+     "stage_p50": 20.0,
+     "stage_p95": 33.5,
+     "stage_mean": 23.363636363636363,
+     "diff_of_medians": 14.0,
+     "median_of_diffs": 14.0,
+     "diff_p95": 26.5,
+     "diff_mean": 17.181818181818183,
+     "reduction_ratio_of_medians": -2.3333333333333335,
+     "ci95": {
+      "diff_of_medians": [
+       13.0,
+       22.0
+      ],
+      "median_of_diffs": [
+       13.0,
+       22.0
+      ],
+      "diff_p95": [
+       17.0,
+       28.5
+      ],
+      "stage_p50": [
+       19.0,
+       28.0
+      ],
+      "baseline_p50": [
+       6.0,
+       7.0
+      ],
+      "reduction_ratio_of_medians": [
+       -3.666666666666667,
+       -1.8571428571428572
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": {
+      "computed": false,
+      "reason": "scipy is not installed; no p-value is reported"
+     }
+    },
+    "cost_usd": {
+     "n": 11,
+     "baseline_p50": 0.036,
+     "baseline_p95": 0.042,
+     "baseline_mean": 0.03709090909090909,
+     "stage_p50": 0.12,
+     "stage_p95": 0.201,
+     "stage_mean": 0.14018181818181819,
+     "diff_of_medians": 0.08399999999999999,
+     "median_of_diffs": 0.08399999999999999,
+     "diff_p95": 0.159,
+     "diff_mean": 0.10309090909090911,
+     "reduction_ratio_of_medians": -2.3333333333333335,
+     "ci95": {
+      "diff_of_medians": [
+       0.07799999999999999,
+       0.132
+      ],
+      "median_of_diffs": [
+       0.07800000000000001,
+       0.132
+      ],
+      "diff_p95": [
+       0.10200000000000001,
+       0.17099999999999999
+      ],
+      "stage_p50": [
+       0.114,
+       0.168
+      ],
+      "baseline_p50": [
+       0.036,
+       0.042
+      ],
+      "reduction_ratio_of_medians": [
+       -3.666666666666667,
+       -1.8571428571428568
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null,
+     "per_1000_runs": {
+      "baseline_p50": 36.0,
+      "baseline_mean": 37.09090909090909,
+      "stage_p50": 120.0,
+      "stage_mean": 140.1818181818182,
+      "diff_of_medians": 83.99999999999999,
+      "diff_mean": 103.09090909090911,
+      "ci95_diff_of_medians": [
+       77.99999999999999,
+       132.0
+      ]
+     }
+    },
+    "cache_hit_rate": {
+     "n_stage_runs_with_logs": 0,
+     "n_stage_runs_with_lookups": 0,
+     "n_pairs": 11,
+     "stage_p50": null,
+     "stage_pooled": null,
+     "baseline_cache_lookups_total": 0,
+     "baseline_runs_with_logs": 2,
+     "hits": 0,
+     "misses": 0
+    },
+    "overhead_share": {
+     "n": 11,
+     "baseline_p50": 0.1986970684039088,
+     "baseline_p95": 0.23205343466478143,
+     "baseline_mean": 0.19993164901790905,
+     "stage_p50": 0.4458804523424879,
+     "stage_p95": 0.7627725485523651,
+     "stage_mean": 0.5251811556464223,
+     "diff_of_medians": 0.2471833839385791,
+     "median_of_diffs": 0.2471833839385791,
+     "diff_p95": 0.5307191138875836,
+     "diff_mean": 0.3252495066285133,
+     "reduction_ratio_of_medians": -1.2440212929367833,
+     "ci95": {
+      "diff_of_medians": [
+       0.16685653440804202,
+       0.5241868180016274
+      ],
+      "median_of_diffs": [
+       0.16844508869485963,
+       0.5226666041693522
+      ],
+      "diff_p95": [
+       0.3630608680823305,
+       0.5812252056625047
+      ],
+      "stage_p50": [
+       0.3655536028119508,
+       0.7254063301967494
+      ],
+      "baseline_p50": [
+       0.1908831908831909,
+       0.2057877813504823
+      ],
+      "reduction_ratio_of_medians": [
+       -2.605049640977785,
+       -0.8397533780863753
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "install_share": {
+     "n": 11,
+     "baseline_p50": 0.1888111888111888,
+     "baseline_p95": 0.22112495581477554,
+     "baseline_mean": 0.1896053900365726,
+     "stage_p50": 0.16523235800344235,
+     "stage_p95": 0.6614433470720895,
+     "stage_mean": 0.322718033611592,
+     "diff_of_medians": -0.023578830807746448,
+     "median_of_diffs": -0.027803377770157317,
+     "diff_p95": 0.440318391257314,
+     "diff_mean": 0.13311264357501945,
+     "reduction_ratio_of_medians": 0.12488047427806448,
+     "ci95": {
+      "diff_of_medians": [
+       -0.03611246320376421,
+       0.42128055430807726
+      ],
+      "median_of_diffs": [
+       -0.03709355743476134,
+       0.4291706904876871
+      ],
+      "diff_p95": [
+       0.16800771502153022,
+       0.48334305915404485
+      ],
+      "stage_p50": [
+       0.155668358714044,
+       0.6100917431192661
+      ],
+      "baseline_p50": [
+       0.18092105263157895,
+       0.19218241042345277
+      ],
+      "reduction_ratio_of_medians": [
+       -2.2312266394835203,
+       0.18830070099105622
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "ttfs_s": {
+     "n": 11,
+     "baseline_p50": 335.0,
+     "baseline_p95": 401.0,
+     "baseline_mean": 343.90909090909093,
+     "stage_p50": 30.0,
+     "stage_p95": 35.5,
+     "stage_mean": 30.09090909090909,
+     "diff_of_medians": -305.0,
+     "median_of_diffs": -305.0,
+     "diff_p95": -365.5,
+     "diff_mean": -313.8181818181818,
+     "reduction_ratio_of_medians": 0.9104477611940298,
+     "ci95": {
+      "diff_of_medians": [
+       -343.0,
+       -283.0
+      ],
+      "median_of_diffs": [
+       -346.0,
+       -282.0
+      ],
+      "diff_p95": [
+       -391.0,
+       -320.0
+      ],
+      "stage_p50": [
+       27.0,
+       31.0
+      ],
+      "baseline_p50": [
+       314.0,
+       372.0
+      ],
+      "reduction_ratio_of_medians": [
+       0.9012738853503185,
+       0.9236842105263158
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null,
+     "stage_runs_without_test_job": 0,
+     "baseline_runs_without_test_job": 0
+    },
+    "tests_share": {
+     "n": 0
+    }
+   },
+   "by_category": {
+    "analytics": {
+     "n": 2,
+     "wall_clock_s": {
+      "n": 2,
+      "baseline_p50": 357.0,
+      "baseline_p95": 377.7,
+      "baseline_mean": 357.0,
+      "stage_p50": 156.5,
+      "stage_p95": 159.65,
+      "stage_mean": 156.5,
+      "diff_of_medians": -200.5,
+      "median_of_diffs": -200.5,
+      "diff_p95": -218.04999999999998,
+      "diff_mean": -200.5,
+      "reduction_ratio_of_medians": 0.561624649859944,
+      "ci95": {
+       "diff_of_medians": [
+        -227.0,
+        -174.0
+       ],
+       "median_of_diffs": [
+        -227.0,
+        -174.0
+       ],
+       "diff_p95": [
+        -227.0,
+        -174.0
+       ],
+       "stage_p50": [
+        153.0,
+        160.0
+       ],
+       "baseline_p50": [
+        334.0,
+        380.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.5209580838323353,
+        0.5973684210526315
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 2,
+      "baseline_p50": 6.5,
+      "baseline_p95": 6.95,
+      "baseline_mean": 6.5,
+      "stage_p50": 18.5,
+      "stage_p95": 18.95,
+      "stage_mean": 18.5,
+      "diff_of_medians": 12.0,
+      "median_of_diffs": 12.0,
+      "diff_p95": 12.0,
+      "diff_mean": 12.0,
+      "reduction_ratio_of_medians": -1.8461538461538463,
+      "ci95": {
+       "diff_of_medians": [
+        11.0,
+        13.0
+       ],
+       "median_of_diffs": [
+        11.0,
+        13.0
+       ],
+       "diff_p95": [
+        11.0,
+        13.0
+       ],
+       "stage_p50": [
+        18.0,
+        19.0
+       ],
+       "baseline_p50": [
+        6.0,
+        7.0
+       ],
+       "reduction_ratio_of_medians": [
+        -2.1666666666666665,
+        -1.5714285714285716
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 0
+     }
+    },
+    "backend": {
+     "n": 3,
+     "wall_clock_s": {
+      "n": 3,
+      "baseline_p50": 355.0,
+      "baseline_p95": 415.3,
+      "baseline_mean": 362.3333333333333,
+      "stage_p50": 567.0,
+      "stage_p95": 804.5999999999999,
+      "stage_mean": 522.3333333333334,
+      "diff_of_medians": 212.0,
+      "median_of_diffs": 212.0,
+      "diff_p95": 389.2999999999999,
+      "diff_mean": 160.0,
+      "reduction_ratio_of_medians": -0.5971830985915494,
+      "ci95": {
+       "diff_of_medians": [
+        -253.0,
+        521.0
+       ],
+       "median_of_diffs": [
+        -253.0,
+        521.0
+       ],
+       "diff_p95": [
+        -253.0,
+        521.0
+       ],
+       "stage_p50": [
+        169.0,
+        831.0
+       ],
+       "baseline_p50": [
+        310.0,
+        422.0
+       ],
+       "reduction_ratio_of_medians": [
+        -1.6806451612903226,
+        0.5995260663507109
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 3,
+      "baseline_p50": 6.0,
+      "baseline_p95": 6.9,
+      "baseline_mean": 6.333333333333333,
+      "stage_p50": 28.0,
+      "stage_p95": 31.6,
+      "stage_mean": 26.666666666666668,
+      "diff_of_medians": 22.0,
+      "median_of_diffs": 22.0,
+      "diff_p95": 24.700000000000003,
+      "diff_mean": 20.333333333333332,
+      "reduction_ratio_of_medians": -3.666666666666667,
+      "ci95": {
+       "diff_of_medians": [
+        13.0,
+        26.0
+       ],
+       "median_of_diffs": [
+        13.0,
+        26.0
+       ],
+       "diff_p95": [
+        13.0,
+        26.0
+       ],
+       "stage_p50": [
+        20.0,
+        32.0
+       ],
+       "baseline_p50": [
+        6.0,
+        7.0
+       ],
+       "reduction_ratio_of_medians": [
+        -4.333333333333333,
+        -1.8571428571428572
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 0
+     }
+    },
+    "config": {
+     "n": 2,
+     "wall_clock_s": {
+      "n": 2,
+      "baseline_p50": 315.0,
+      "baseline_p95": 316.8,
+      "baseline_mean": 315.0,
+      "stage_p50": 643.0,
+      "stage_p95": 1058.8,
+      "stage_mean": 643.0,
+      "diff_of_medians": 328.0,
+      "median_of_diffs": 328.0,
+      "diff_p95": 742.0,
+      "diff_mean": 328.0,
+      "reduction_ratio_of_medians": -1.0412698412698411,
+      "ci95": {
+       "diff_of_medians": [
+        -132.0,
+        788.0
+       ],
+       "median_of_diffs": [
+        -132.0,
+        788.0
+       ],
+       "diff_p95": [
+        -132.0,
+        788.0
+       ],
+       "stage_p50": [
+        181.0,
+        1105.0
+       ],
+       "baseline_p50": [
+        313.0,
+        317.0
+       ],
+       "reduction_ratio_of_medians": [
+        -2.4858044164037856,
+        0.42172523961661346
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 2,
+      "baseline_p50": 6.0,
+      "baseline_p95": 6.0,
+      "baseline_mean": 6.0,
+      "stage_p50": 27.5,
+      "stage_p95": 34.25,
+      "stage_mean": 27.5,
+      "diff_of_medians": 21.5,
+      "median_of_diffs": 21.5,
+      "diff_p95": 28.25,
+      "diff_mean": 21.5,
+      "reduction_ratio_of_medians": -3.583333333333333,
+      "ci95": {
+       "diff_of_medians": [
+        14.0,
+        29.0
+       ],
+       "median_of_diffs": [
+        14.0,
+        29.0
+       ],
+       "diff_p95": [
+        14.0,
+        29.0
+       ],
+       "stage_p50": [
+        20.0,
+        35.0
+       ],
+       "baseline_p50": [
+        6.0,
+        6.0
+       ],
+       "reduction_ratio_of_medians": [
+        -4.833333333333333,
+        -2.3333333333333335
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 0
+     }
+    },
+    "docs": {
+     "n": 2,
+     "wall_clock_s": {
+      "n": 2,
+      "baseline_p50": 331.5,
+      "baseline_p95": 367.95,
+      "baseline_mean": 331.5,
+      "stage_p50": 447.0,
+      "stage_p95": 747.6,
+      "stage_mean": 447.0,
+      "diff_of_medians": 115.5,
+      "median_of_diffs": 115.5,
+      "diff_p95": 379.65000000000003,
+      "diff_mean": 115.5,
+      "reduction_ratio_of_medians": -0.3484162895927603,
+      "ci95": {
+       "diff_of_medians": [
+        -178.0,
+        409.0
+       ],
+       "median_of_diffs": [
+        -178.0,
+        409.0
+       ],
+       "diff_p95": [
+        -178.0,
+        409.0
+       ],
+       "stage_p50": [
+        113.0,
+        781.0
+       ],
+       "baseline_p50": [
+        291.0,
+        372.0
+       ],
+       "reduction_ratio_of_medians": [
+        -1.099462365591398,
+        0.6116838487972509
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 2,
+      "baseline_p50": 6.0,
+      "baseline_p95": 6.9,
+      "baseline_mean": 6.0,
+      "stage_p50": 23.5,
+      "stage_p95": 27.549999999999997,
+      "stage_mean": 23.5,
+      "diff_of_medians": 17.5,
+      "median_of_diffs": 17.5,
+      "diff_p95": 20.65,
+      "diff_mean": 17.5,
+      "reduction_ratio_of_medians": -2.9166666666666665,
+      "ci95": {
+       "diff_of_medians": [
+        14.0,
+        21.0
+       ],
+       "median_of_diffs": [
+        14.0,
+        21.0
+       ],
+       "diff_p95": [
+        14.0,
+        21.0
+       ],
+       "stage_p50": [
+        19.0,
+        28.0
+       ],
+       "baseline_p50": [
+        5.0,
+        7.0
+       ],
+       "reduction_ratio_of_medians": [
+        -3.0,
+        -2.8
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 0
+     }
+    },
+    "frontend": {
+     "n": 1,
+     "wall_clock_s": {
+      "n": 1,
+      "baseline_p50": 334.0,
+      "baseline_p95": 334.0,
+      "baseline_mean": 334.0,
+      "stage_p50": 146.0,
+      "stage_p95": 146.0,
+      "stage_mean": 146.0,
+      "diff_of_medians": -188.0,
+      "median_of_diffs": -188.0,
+      "diff_p95": -188.0,
+      "diff_mean": -188.0,
+      "reduction_ratio_of_medians": 0.562874251497006,
+      "ci95": null
+     },
+     "billable_min": {
+      "n": 1,
+      "baseline_p50": 6,
+      "baseline_p95": 6,
+      "baseline_mean": 6.0,
+      "stage_p50": 19,
+      "stage_p95": 19,
+      "stage_mean": 19.0,
+      "diff_of_medians": 13,
+      "median_of_diffs": 13,
+      "diff_p95": 13,
+      "diff_mean": 13.0,
+      "reduction_ratio_of_medians": -2.1666666666666665,
+      "ci95": null
+     },
+     "tests_share": {
+      "n": 0
+     }
+    },
+    "shared-lib": {
+     "n": 1,
+     "wall_clock_s": {
+      "n": 1,
+      "baseline_p50": 350.0,
+      "baseline_p95": 350.0,
+      "baseline_mean": 350.0,
+      "stage_p50": 173.0,
+      "stage_p95": 173.0,
+      "stage_mean": 173.0,
+      "diff_of_medians": -177.0,
+      "median_of_diffs": -177.0,
+      "diff_p95": -177.0,
+      "diff_mean": -177.0,
+      "reduction_ratio_of_medians": 0.5057142857142858,
+      "ci95": null
+     },
+     "billable_min": {
+      "n": 1,
+      "baseline_p50": 6,
+      "baseline_p95": 6,
+      "baseline_mean": 6.0,
+      "stage_p50": 19,
+      "stage_p95": 19,
+      "stage_mean": 19.0,
+      "diff_of_medians": 13,
+      "median_of_diffs": 13,
+      "diff_p95": 13,
+      "diff_mean": 13.0,
+      "reduction_ratio_of_medians": -2.1666666666666665,
+      "ci95": null
+     },
+     "tests_share": {
+      "n": 0
+     }
+    }
+   }
+  },
+  "tia": {
+   "key": "tia",
+   "round": "a",
+   "workflow": "ci-optimized.yml",
+   "label": "+ TIA",
+   "description": "parallel/shard + path filtering + test impact analysis",
+   "pairs": [
+    {
+     "branch": "exp/a/01-frontend",
+     "sha": "928b3448a3d5777b9a0bf261dbb4841ed366113d",
+     "baseline_run": 40221382787,
+     "stage_run": 40221382790,
+     "baseline_created_at": "2026-10-25T18:28:07Z",
+     "stage_created_at": "2026-10-25T18:28:07Z",
+     "commit_id": 1,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40221382787,
+      "wall_clock_s": 390.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 388.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1879.0,
+      "overhead_share": 0.19220779220779222,
+      "install_share": 0.18181818181818182,
+      "ttfs_s": 391.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40221382790,
+      "wall_clock_s": 156.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 27.0,
+      "billable_min": 11,
+      "cost_usd": 0.066,
+      "job_seconds": 356.0,
+      "logs_complete": true,
+      "jobs_executed": 10,
+      "jobs_with_logs": 10,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 11,
+      "tests_total": 247.0,
+      "overhead_share": 0.574468085106383,
+      "install_share": 0.2613981762917933,
+      "ttfs_s": 33.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.13145290047897817
+     }
+    },
+    {
+     "branch": "exp/a/02-backend",
+     "sha": "c767365ce3da924bc56caa4563d59b80f45d6398",
+     "baseline_run": 40221943452,
+     "stage_run": 40221943447,
+     "baseline_created_at": "2026-10-25T18:35:05Z",
+     "stage_created_at": "2026-10-25T18:35:05Z",
+     "commit_id": 2,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40221943452,
+      "wall_clock_s": 299.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 296.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1871.0,
+      "overhead_share": 0.19387755102040816,
+      "install_share": 0.18027210884353742,
+      "ttfs_s": 299.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40221943447,
+      "wall_clock_s": 174.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 15.0,
+      "billable_min": 9,
+      "cost_usd": 0.054,
+      "job_seconds": 306.0,
+      "logs_complete": true,
+      "jobs_executed": 7,
+      "jobs_with_logs": 7,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 5,
+      "tests_total": 271.0,
+      "overhead_share": 0.5017421602787456,
+      "install_share": 0.010452961672473868,
+      "ttfs_s": 31.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.1448423303046499
+     }
+    },
+    {
+     "branch": "exp/a/03-analytics",
+     "sha": "995ecf941ea84762e627b6582e4ae3e096ba0678",
+     "baseline_run": 40222368553,
+     "stage_run": 40222368544,
+     "baseline_created_at": "2026-10-25T18:40:30Z",
+     "stage_created_at": "2026-10-25T18:40:30Z",
+     "commit_id": 3,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40222368553,
+      "wall_clock_s": 352.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 350.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1873.0,
+      "overhead_share": 0.16714697406340057,
+      "install_share": 0.16138328530259366,
+      "ttfs_s": 353.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40222368544,
+      "wall_clock_s": 57.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 14.0,
+      "billable_min": 5,
+      "cost_usd": 0.03,
+      "job_seconds": 87.0,
+      "logs_complete": true,
+      "jobs_executed": 5,
+      "jobs_with_logs": 5,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 3,
+      "tests_total": 94.0,
+      "overhead_share": 0.5454545454545454,
+      "install_share": 0.06493506493506493,
+      "ttfs_s": 30.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.05018686599038975
+     }
+    },
+    {
+     "branch": "exp/a/04-shared-lib",
+     "sha": "8ae325b0ba1885ed28fd82b67c74511f7de0c341",
+     "baseline_run": 40222858104,
+     "stage_run": 40222858087,
+     "baseline_created_at": "2026-10-25T18:46:42Z",
+     "stage_created_at": "2026-10-25T18:46:42Z",
+     "commit_id": 4,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40222858104,
+      "wall_clock_s": 379.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 377.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.19623655913978494,
+      "install_share": 0.19086021505376344,
+      "ttfs_s": 380.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40222858087,
+      "wall_clock_s": 168.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 49.0,
+      "billable_min": 21,
+      "cost_usd": 0.126,
+      "job_seconds": 748.0,
+      "logs_complete": true,
+      "jobs_executed": 19,
+      "jobs_with_logs": 19,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 16,
+      "tests_total": 1406.0,
+      "overhead_share": 0.514367816091954,
+      "install_share": 0.1752873563218391,
+      "ttfs_s": 33.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.7526766595289079
+     }
+    },
+    {
+     "branch": "exp/a/05-docs",
+     "sha": "4b9a3b2c5c6bd9af1d4ec16789a0013ada6a58fb",
+     "baseline_run": 40223410227,
+     "stage_run": 40223410244,
+     "baseline_created_at": "2026-10-25T18:53:39Z",
+     "stage_created_at": "2026-10-25T18:53:39Z",
+     "commit_id": 5,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40223410227,
+      "wall_clock_s": 374.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 371.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.2016348773841962,
+      "install_share": 0.1907356948228883,
+      "ttfs_s": 374.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40223410244,
+      "wall_clock_s": 8.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 1,
+      "cost_usd": 0.006,
+      "job_seconds": 6.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 0,
+      "overhead_share": 0.6666666666666666,
+      "install_share": 0.0,
+      "ttfs_s": 9.0,
+      "ttfs_basis": "run completion (no test job ran)",
+      "tests_share": 0.0
+     }
+    },
+    {
+     "branch": "exp/a/06-config",
+     "sha": "43a86a9b9f9229e5bc8f76121b932e8076ab5a51",
+     "baseline_run": 40223949756,
+     "stage_run": 40223949891,
+     "baseline_created_at": "2026-10-25T19:00:35Z",
+     "stage_created_at": "2026-10-25T19:00:36Z",
+     "commit_id": 6,
+     "category": "config",
+     "baseline": {
+      "run_id": 40223949756,
+      "wall_clock_s": 358.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 356.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.17231638418079095,
+      "install_share": 0.1638418079096045,
+      "ttfs_s": 359.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40223949891,
+      "wall_clock_s": 121.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 18.0,
+      "billable_min": 8,
+      "cost_usd": 0.048,
+      "job_seconds": 269.0,
+      "logs_complete": true,
+      "jobs_executed": 7,
+      "jobs_with_logs": 7,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 5,
+      "tests_total": 420.0,
+      "overhead_share": 0.39919354838709675,
+      "install_share": 0.008064516129032258,
+      "ttfs_s": 45.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.22483940042826553
+     }
+    },
+    {
+     "branch": "exp/a/07-frontend",
+     "sha": "f737e44d1495248b8e5ccfeb0b6e929a02b2c901",
+     "baseline_run": 40224458267,
+     "stage_run": 40224458312,
+     "baseline_created_at": "2026-10-25T19:06:45Z",
+     "stage_created_at": "2026-10-25T19:06:46Z",
+     "commit_id": 7,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40224458267,
+      "wall_clock_s": 342.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 340.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.19047619047619047,
+      "install_share": 0.17857142857142858,
+      "ttfs_s": 343.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40224458312,
+      "wall_clock_s": 165.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 26.0,
+      "billable_min": 11,
+      "cost_usd": 0.066,
+      "job_seconds": 346.0,
+      "logs_complete": true,
+      "jobs_executed": 9,
+      "jobs_with_logs": 9,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 10,
+      "tests_total": 140.0,
+      "overhead_share": 0.6055900621118012,
+      "install_share": 0.2670807453416149,
+      "ttfs_s": 25.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.0749063670411985
+     }
+    },
+    {
+     "branch": "exp/a/08-backend",
+     "sha": "3fd0fec716c6eddeff69246eeb3ca5d3d5c6445e",
+     "baseline_run": 40224955940,
+     "stage_run": 40224955947,
+     "baseline_created_at": "2026-10-25T19:12:56Z",
+     "stage_created_at": "2026-10-25T19:12:56Z",
+     "commit_id": 8,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40224955940,
+      "wall_clock_s": 360.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 358.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1870.0,
+      "overhead_share": 0.17464788732394365,
+      "install_share": 0.16619718309859155,
+      "ttfs_s": 360.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40224955947,
+      "wall_clock_s": 135.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 21.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 264.0,
+      "logs_complete": true,
+      "jobs_executed": 7,
+      "jobs_with_logs": 7,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 5,
+      "tests_total": 79.0,
+      "overhead_share": 0.39344262295081966,
+      "install_share": 0.00819672131147541,
+      "ttfs_s": 40.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.04224598930481283
+     }
+    },
+    {
+     "branch": "exp/a/09-analytics",
+     "sha": "ee1e52fee3ba81a67df8ba59558e3efc8c135737",
+     "baseline_run": 40225454777,
+     "stage_run": 40225454663,
+     "baseline_created_at": "2026-10-25T19:19:07Z",
+     "stage_created_at": "2026-10-25T19:19:07Z",
+     "commit_id": 9,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40225454777,
+      "wall_clock_s": 319.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 316.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.1891025641025641,
+      "install_share": 0.18269230769230768,
+      "ttfs_s": 319.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40225454663,
+      "wall_clock_s": 69.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 13.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 140.0,
+      "logs_complete": true,
+      "jobs_executed": 6,
+      "jobs_with_logs": 6,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 175.0,
+      "overhead_share": 0.4262295081967213,
+      "install_share": 0.1721311475409836,
+      "ttfs_s": 40.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.09363295880149813
+     }
+    },
+    {
+     "branch": "exp/a/10-shared-lib",
+     "sha": "d3b43830a2759e1e9d1b0a581a3e92ad2f7e338b",
+     "baseline_run": 40225890567,
+     "stage_run": 40225890596,
+     "baseline_created_at": "2026-10-25T19:24:32Z",
+     "stage_created_at": "2026-10-25T19:24:32Z",
+     "commit_id": 10,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40225890567,
+      "wall_clock_s": 362.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 359.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.18207282913165265,
+      "install_share": 0.17647058823529413,
+      "ttfs_s": 362.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40225890596,
+      "wall_clock_s": 161.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 49.0,
+      "billable_min": 21,
+      "cost_usd": 0.126,
+      "job_seconds": 744.0,
+      "logs_complete": true,
+      "jobs_executed": 19,
+      "jobs_with_logs": 19,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 16,
+      "tests_total": 1371.0,
+      "overhead_share": 0.4717800289435601,
+      "install_share": 0.13748191027496381,
+      "ttfs_s": 38.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.7335473515248796
+     }
+    },
+    {
+     "branch": "exp/a/11-docs",
+     "sha": "6696b54d378f04e72ca62216f1456b96899777c2",
+     "baseline_run": 40226373518,
+     "stage_run": 40226373498,
+     "baseline_created_at": "2026-10-25T19:30:42Z",
+     "stage_created_at": "2026-10-25T19:30:42Z",
+     "commit_id": 11,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40226373518,
+      "wall_clock_s": 1675.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 28,
+      "cost_usd": 0.168,
+      "job_seconds": 1672.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.8255395683453237,
+      "install_share": 0.8237410071942446,
+      "ttfs_s": 1676.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40226373498,
+      "wall_clock_s": 8.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 1,
+      "cost_usd": 0.006,
+      "job_seconds": 6.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 0,
+      "overhead_share": 0.6666666666666666,
+      "install_share": 0.0,
+      "ttfs_s": 9.0,
+      "ttfs_basis": "run completion (no test job ran)",
+      "tests_share": 0.0
+     }
+    },
+    {
+     "branch": "exp/a/12-config",
+     "sha": "f5022ba6529dadb1351cc4bad7a48efc0fa56fe5",
+     "baseline_run": 40228586539,
+     "stage_run": 40228586579,
+     "baseline_created_at": "2026-10-25T19:58:58Z",
+     "stage_created_at": "2026-10-25T19:58:58Z",
+     "commit_id": 12,
+     "category": "config",
+     "baseline": {
+      "run_id": 40228586539,
+      "wall_clock_s": 367.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 365.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1878453038674033,
+      "install_share": 0.17955801104972377,
+      "ttfs_s": 368.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40228586579,
+      "wall_clock_s": 162.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 27.0,
+      "billable_min": 13,
+      "cost_usd": 0.078,
+      "job_seconds": 365.0,
+      "logs_complete": true,
+      "jobs_executed": 10,
+      "jobs_with_logs": 10,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 11,
+      "tests_total": 833.0,
+      "overhead_share": 0.5617647058823529,
+      "install_share": 0.24411764705882352,
+      "ttfs_s": 37.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.44593147751605994
+     }
+    },
+    {
+     "branch": "exp/a/13-frontend",
+     "sha": "42a51b8619f3b2d7d983b8fa7dfc2a8d8eacb29a",
+     "baseline_run": 40229150892,
+     "stage_run": 40229150899,
+     "baseline_created_at": "2026-10-25T20:05:54Z",
+     "stage_created_at": "2026-10-25T20:05:54Z",
+     "commit_id": 13,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40229150892,
+      "wall_clock_s": 323.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 321.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1870.0,
+      "overhead_share": 0.20504731861198738,
+      "install_share": 0.19242902208201892,
+      "ttfs_s": 324.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40229150899,
+      "wall_clock_s": 139.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 24.0,
+      "billable_min": 12,
+      "cost_usd": 0.072,
+      "job_seconds": 357.0,
+      "logs_complete": true,
+      "jobs_executed": 9,
+      "jobs_with_logs": 9,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 10,
+      "tests_total": 202.0,
+      "overhead_share": 0.6287425149700598,
+      "install_share": 0.27245508982035926,
+      "ttfs_s": 27.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.10802139037433155
+     }
+    },
+    {
+     "branch": "exp/a/14-backend",
+     "sha": "54639072aceec09299ef430469842cac221ee8c3",
+     "baseline_run": 40229642124,
+     "stage_run": 40229642294,
+     "baseline_created_at": "2026-10-25T20:12:05Z",
+     "stage_created_at": "2026-10-25T20:12:05Z",
+     "commit_id": 14,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40229642124,
+      "wall_clock_s": 771.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 13,
+      "cost_usd": 0.078,
+      "job_seconds": 769.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.6679738562091503,
+      "install_share": 0.6640522875816993,
+      "ttfs_s": 772.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40229642294,
+      "wall_clock_s": 176.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 16.0,
+      "billable_min": 8,
+      "cost_usd": 0.048,
+      "job_seconds": 306.0,
+      "logs_complete": true,
+      "jobs_executed": 7,
+      "jobs_with_logs": 7,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 5,
+      "tests_total": 79.0,
+      "overhead_share": 0.527972027972028,
+      "install_share": 0.01048951048951049,
+      "ttfs_s": 35.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.04226859283039058
+     }
+    },
+    {
+     "branch": "exp/a/15-analytics",
+     "sha": "7b4d590711be5bd7d9f794799d5ba54bed270c26",
+     "baseline_run": 40230670274,
+     "stage_run": 40230670304,
+     "baseline_created_at": "2026-10-25T20:25:10Z",
+     "stage_created_at": "2026-10-25T20:25:10Z",
+     "commit_id": 15,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40230670274,
+      "wall_clock_s": 1561.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 26,
+      "cost_usd": 0.156,
+      "job_seconds": 1558.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.8346203346203346,
+      "install_share": 0.8333333333333334,
+      "ttfs_s": 1561.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40230670304,
+      "wall_clock_s": 67.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 18.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 118.0,
+      "logs_complete": true,
+      "jobs_executed": 6,
+      "jobs_with_logs": 6,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 174.0,
+      "overhead_share": 0.4411764705882353,
+      "install_share": 0.13725490196078433,
+      "ttfs_s": 34.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.09314775160599571
+     }
+    },
+    {
+     "branch": "exp/a/16-shared-lib",
+     "sha": "f3541162f293d80840aac3054aac8e314761c108",
+     "baseline_run": 40232764235,
+     "stage_run": 40232764194,
+     "baseline_created_at": "2026-10-25T20:51:55Z",
+     "stage_created_at": "2026-10-25T20:51:55Z",
+     "commit_id": 16,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40232764235,
+      "wall_clock_s": 368.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 366.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1790633608815427,
+      "install_share": 0.17355371900826447,
+      "ttfs_s": 369.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40232764194,
+      "wall_clock_s": 189.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 57.0,
+      "billable_min": 23,
+      "cost_usd": 0.138,
+      "job_seconds": 779.0,
+      "logs_complete": true,
+      "jobs_executed": 19,
+      "jobs_with_logs": 19,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 16,
+      "tests_total": 1310.0,
+      "overhead_share": 0.515818431911967,
+      "install_share": 0.16918844566712518,
+      "ttfs_s": 36.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.7012847965738758
+     }
+    },
+    {
+     "branch": "exp/a/17-docs",
+     "sha": "dc41592c97382756f87b0e2f3e5f98b889b53a8c",
+     "baseline_run": 40233283547,
+     "stage_run": 40233283577,
+     "baseline_created_at": "2026-10-25T20:58:51Z",
+     "stage_created_at": "2026-10-25T20:58:51Z",
+     "commit_id": 17,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40233283547,
+      "wall_clock_s": 363.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 361.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.22905027932960895,
+      "install_share": 0.21787709497206703,
+      "ttfs_s": 363.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40233283577,
+      "wall_clock_s": 8.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 1,
+      "cost_usd": 0.006,
+      "job_seconds": 4.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 0,
+      "overhead_share": 0.6666666666666666,
+      "install_share": 0.0,
+      "ttfs_s": 7.0,
+      "ttfs_basis": "run completion (no test job ran)",
+      "tests_share": 0.0
+     }
+    },
+    {
+     "branch": "exp/a/18-config",
+     "sha": "5b1420123f3d050a5445be71ef956fb95dc0f5af",
+     "baseline_run": 40233789858,
+     "stage_run": 40233789964,
+     "baseline_created_at": "2026-10-25T21:05:02Z",
+     "stage_created_at": "2026-10-25T21:05:02Z",
+     "commit_id": 18,
+     "category": "config",
+     "baseline": {
+      "run_id": 40233789858,
+      "wall_clock_s": 1208.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 21,
+      "cost_usd": 0.126,
+      "job_seconds": 1205.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.7668609492089925,
+      "install_share": 0.7635303913405496,
+      "ttfs_s": 1208.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40233789964,
+      "wall_clock_s": 154.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 21.0,
+      "billable_min": 12,
+      "cost_usd": 0.072,
+      "job_seconds": 367.0,
+      "logs_complete": true,
+      "jobs_executed": 10,
+      "jobs_with_logs": 10,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 11,
+      "tests_total": 833.0,
+      "overhead_share": 0.6235294117647059,
+      "install_share": 0.31470588235294117,
+      "ttfs_s": 32.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.44593147751605994
+     }
+    },
+    {
+     "branch": "exp/a/19-frontend",
+     "sha": "dd6a59f7ea1e6e20d9e6331968f050adfd13f8a7",
+     "baseline_run": 40235442264,
+     "stage_run": 40235442271,
+     "baseline_created_at": "2026-10-25T21:25:41Z",
+     "stage_created_at": "2026-10-25T21:25:41Z",
+     "commit_id": 19,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40235442264,
+      "wall_clock_s": 2207.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 37,
+      "cost_usd": 0.222,
+      "job_seconds": 2205.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1876.0,
+      "overhead_share": 0.8773284870513403,
+      "install_share": 0.8755111313039527,
+      "ttfs_s": 2208.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40235442271,
+      "wall_clock_s": 574.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 27.0,
+      "billable_min": 18,
+      "cost_usd": 0.108,
+      "job_seconds": 769.0,
+      "logs_complete": true,
+      "jobs_executed": 9,
+      "jobs_with_logs": 9,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 10,
+      "tests_total": 161.0,
+      "overhead_share": 0.821954484605087,
+      "install_share": 0.6626506024096386,
+      "ttfs_s": 28.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.08582089552238806
+     }
+    },
+    {
+     "branch": "exp/a/20-backend",
+     "sha": "962e179fce66bf8604cc568da39aa9e4f0ed8f3d",
+     "baseline_run": 40238346314,
+     "stage_run": 40238346298,
+     "baseline_created_at": "2026-10-25T22:03:06Z",
+     "stage_created_at": "2026-10-25T22:03:06Z",
+     "commit_id": 20,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40238346314,
+      "wall_clock_s": 1260.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 21,
+      "cost_usd": 0.126,
+      "job_seconds": 1257.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.7829209896249002,
+      "install_share": 0.7797286512370312,
+      "ttfs_s": 1261.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40238346298,
+      "wall_clock_s": 129.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 17.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 265.0,
+      "logs_complete": true,
+      "jobs_executed": 7,
+      "jobs_with_logs": 7,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 5,
+      "tests_total": 102.0,
+      "overhead_share": 0.42857142857142855,
+      "install_share": 0.00816326530612245,
+      "ttfs_s": 45.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.05460385438972163
+     }
+    },
+    {
+     "branch": "exp/a/21-analytics",
+     "sha": "4a87f881094bca307082a12db3c7ffd3aa454060",
+     "baseline_run": 40273531402,
+     "stage_run": 40273531384,
+     "baseline_created_at": "2026-10-26T05:18:44Z",
+     "stage_created_at": "2026-10-26T05:18:44Z",
+     "commit_id": 21,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40273531402,
+      "wall_clock_s": 338.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 335.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1871.0,
+      "overhead_share": 0.17417417417417416,
+      "install_share": 0.16816816816816818,
+      "ttfs_s": 338.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40273531384,
+      "wall_clock_s": 59.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 18.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 116.0,
+      "logs_complete": true,
+      "jobs_executed": 6,
+      "jobs_with_logs": 6,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 169.0,
+      "overhead_share": 0.5204081632653061,
+      "install_share": 0.15306122448979592,
+      "ttfs_s": 29.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.09032602886157136
+     }
+    },
+    {
+     "branch": "exp/a/22-shared-lib",
+     "sha": "8d0922b602c0fae9f38aae68a5dfc46a2fef54f0",
+     "baseline_run": 40274082282,
+     "stage_run": 40274082225,
+     "baseline_created_at": "2026-10-26T05:24:55Z",
+     "stage_created_at": "2026-10-26T05:24:55Z",
+     "commit_id": 22,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40274082282,
+      "wall_clock_s": 334.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 331.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1702127659574468,
+      "install_share": 0.1641337386018237,
+      "ttfs_s": 334.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40274082225,
+      "wall_clock_s": 158.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 61.0,
+      "billable_min": 20,
+      "cost_usd": 0.12,
+      "job_seconds": 686.0,
+      "logs_complete": true,
+      "jobs_executed": 19,
+      "jobs_with_logs": 19,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 16,
+      "tests_total": 1310.0,
+      "overhead_share": 0.4766355140186916,
+      "install_share": 0.1292834890965732,
+      "ttfs_s": 34.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.7012847965738758
+     }
+    },
+    {
+     "branch": "exp/a/23-docs",
+     "sha": "ad75609a6550dd1551aef515284ce5160ffef748",
+     "baseline_run": 40274714179,
+     "stage_run": 40274714188,
+     "baseline_created_at": "2026-10-26T05:31:52Z",
+     "stage_created_at": "2026-10-26T05:31:52Z",
+     "commit_id": 23,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40274714179,
+      "wall_clock_s": 376.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 373.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.20652173913043478,
+      "install_share": 0.20108695652173914,
+      "ttfs_s": 3749.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40274714188,
+      "wall_clock_s": 35.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 5.0,
+      "billable_min": 2,
+      "cost_usd": 0.012,
+      "job_seconds": 29.0,
+      "logs_complete": true,
+      "jobs_executed": 2,
+      "jobs_with_logs": 2,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 2,
+      "tests_total": 0,
+      "overhead_share": 0.34615384615384615,
+      "install_share": 0.11538461538461539,
+      "ttfs_s": 35.0,
+      "ttfs_basis": "run completion (no test job ran)",
+      "tests_share": 0.0
+     }
+    },
+    {
+     "branch": "exp/a/24-config",
+     "sha": "33ea69d4c7d163fb889fdb8e6dbd053bb28e7ee8",
+     "baseline_run": 40275269244,
+     "stage_run": 40275269406,
+     "baseline_created_at": "2026-10-26T05:38:03Z",
+     "stage_created_at": "2026-10-26T05:38:03Z",
+     "commit_id": 24,
+     "category": "config",
+     "baseline": {
+      "run_id": 40275269244,
+      "wall_clock_s": 375.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 373.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1891891891891892,
+      "install_share": 0.1837837837837838,
+      "ttfs_s": 375.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40275269406,
+      "wall_clock_s": 85.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 18.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 154.0,
+      "logs_complete": true,
+      "jobs_executed": 6,
+      "jobs_with_logs": 6,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 615.0,
+      "overhead_share": 0.3014705882352941,
+      "install_share": 0.08088235294117647,
+      "ttfs_s": 48.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.3292291220556745
+     }
+    },
+    {
+     "branch": "exp/a/25-frontend",
+     "sha": "476943cd270d98635444536728cb778063be757d",
+     "baseline_run": 40279474944,
+     "stage_run": 40279474973,
+     "baseline_created_at": "2026-10-26T06:22:51Z",
+     "stage_created_at": "2026-10-26T06:22:51Z",
+     "commit_id": 25,
+     "category": "frontend",
+     "baseline": {
+      "run_id": 40279474944,
+      "wall_clock_s": 385.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 382.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1869.0,
+      "overhead_share": 0.21635883905013192,
+      "install_share": 0.20844327176781002,
+      "ttfs_s": 385.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40279474973,
+      "wall_clock_s": 184.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 31.0,
+      "billable_min": 12,
+      "cost_usd": 0.072,
+      "job_seconds": 404.0,
+      "logs_complete": true,
+      "jobs_executed": 10,
+      "jobs_with_logs": 10,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 11,
+      "tests_total": 337.0,
+      "overhead_share": 0.6276595744680851,
+      "install_share": 0.29521276595744683,
+      "ttfs_s": 31.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.1803103263777421
+     }
+    },
+    {
+     "branch": "exp/a/26-backend",
+     "sha": "3625b88e1b9a81f4ffbbcd6c6740c08d91812dbd",
+     "baseline_run": 40280145807,
+     "stage_run": 40280145586,
+     "baseline_created_at": "2026-10-26T06:29:47Z",
+     "stage_created_at": "2026-10-26T06:29:47Z",
+     "commit_id": 26,
+     "category": "backend",
+     "baseline": {
+      "run_id": 40280145807,
+      "wall_clock_s": 307.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 305.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1870.0,
+      "overhead_share": 0.19933554817275748,
+      "install_share": 0.18604651162790697,
+      "ttfs_s": 308.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40280145586,
+      "wall_clock_s": 145.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 14.0,
+      "billable_min": 8,
+      "cost_usd": 0.048,
+      "job_seconds": 269.0,
+      "logs_complete": true,
+      "jobs_executed": 7,
+      "jobs_with_logs": 7,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 5,
+      "tests_total": 208.0,
+      "overhead_share": 0.46613545816733065,
+      "install_share": 0.01195219123505976,
+      "ttfs_s": 31.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.11122994652406418
+     }
+    },
+    {
+     "branch": "exp/a/27-analytics",
+     "sha": "a0f2e3f35f329f38fbd302b514bf4b9a45fe4d4d",
+     "baseline_run": 40280695449,
+     "stage_run": 40280695308,
+     "baseline_created_at": "2026-10-26T06:35:14Z",
+     "stage_created_at": "2026-10-26T06:35:14Z",
+     "commit_id": 27,
+     "category": "analytics",
+     "baseline": {
+      "run_id": 40280695449,
+      "wall_clock_s": 357.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 354.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1878.0,
+      "overhead_share": 0.17094017094017094,
+      "install_share": 0.1623931623931624,
+      "ttfs_s": 357.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40280695308,
+      "wall_clock_s": 69.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 18.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 140.0,
+      "logs_complete": true,
+      "jobs_executed": 6,
+      "jobs_with_logs": 6,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 536.0,
+      "overhead_share": 0.376,
+      "install_share": 0.096,
+      "ttfs_s": 36.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.2854100106496273
+     }
+    },
+    {
+     "branch": "exp/a/28-shared-lib",
+     "sha": "546b858d672f2e4371e2acab691e3099070d1f77",
+     "baseline_run": 40281296140,
+     "stage_run": 40281296126,
+     "baseline_created_at": "2026-10-26T06:41:25Z",
+     "stage_created_at": "2026-10-26T06:41:25Z",
+     "commit_id": 28,
+     "category": "shared-lib",
+     "baseline": {
+      "run_id": 40281296140,
+      "wall_clock_s": 342.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 339.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1870.0,
+      "overhead_share": 0.16964285714285715,
+      "install_share": 0.1636904761904762,
+      "ttfs_s": 342.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40281296126,
+      "wall_clock_s": 194.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 48.0,
+      "billable_min": 21,
+      "cost_usd": 0.126,
+      "job_seconds": 750.0,
+      "logs_complete": true,
+      "jobs_executed": 18,
+      "jobs_with_logs": 18,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 15,
+      "tests_total": 1281.0,
+      "overhead_share": 0.5236051502145923,
+      "install_share": 0.13161659513590845,
+      "ttfs_s": 37.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.6850267379679145
+     }
+    },
+    {
+     "branch": "exp/a/29-docs",
+     "sha": "67f3223fa960a09629e4ca18a01459566038aadb",
+     "baseline_run": 40281896092,
+     "stage_run": 40281896082,
+     "baseline_created_at": "2026-10-26T06:47:35Z",
+     "stage_created_at": "2026-10-26T06:47:35Z",
+     "commit_id": 29,
+     "category": "docs",
+     "baseline": {
+      "run_id": 40281896092,
+      "wall_clock_s": 368.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 7,
+      "cost_usd": 0.042,
+      "job_seconds": 365.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.1772853185595568,
+      "install_share": 0.16897506925207756,
+      "ttfs_s": 369.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40281896082,
+      "wall_clock_s": 11.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 3.0,
+      "billable_min": 1,
+      "cost_usd": 0.006,
+      "job_seconds": 7.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 0,
+      "overhead_share": 0.75,
+      "install_share": 0.0,
+      "ttfs_s": 11.0,
+      "ttfs_basis": "run completion (no test job ran)",
+      "tests_share": 0.0
+     }
+    },
+    {
+     "branch": "exp/a/30-config",
+     "sha": "a0131eeaa6501dd6335604a8f2a3f9a062ea6fca",
+     "baseline_run": 40282577672,
+     "stage_run": 40282577702,
+     "baseline_created_at": "2026-10-26T06:54:32Z",
+     "stage_created_at": "2026-10-26T06:54:32Z",
+     "commit_id": 30,
+     "category": "config",
+     "baseline": {
+      "run_id": 40282577672,
+      "wall_clock_s": 362.0,
+      "time_to_first_job_s": 2.0,
+      "queue_total_s": 2.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 360.0,
+      "logs_complete": true,
+      "jobs_executed": 1,
+      "jobs_with_logs": 1,
+      "cache_hit_rate": null,
+      "cache_lookups": 0,
+      "tests_total": 1868.0,
+      "overhead_share": 0.16806722689075632,
+      "install_share": 0.15966386554621848,
+      "ttfs_s": 363.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 1.0
+     },
+     "stage": {
+      "run_id": 40282577702,
+      "wall_clock_s": 85.0,
+      "time_to_first_job_s": 3.0,
+      "queue_total_s": 19.0,
+      "billable_min": 6,
+      "cost_usd": 0.036,
+      "job_seconds": 151.0,
+      "logs_complete": true,
+      "jobs_executed": 6,
+      "jobs_with_logs": 6,
+      "cache_hit_rate": 1.0,
+      "cache_lookups": 4,
+      "tests_total": 45.0,
+      "overhead_share": 0.21897810218978103,
+      "install_share": 0.021897810218978103,
+      "ttfs_s": 46.0,
+      "ttfs_basis": "first test job",
+      "tests_share": 0.024089935760171308
+     }
+    }
+   ],
+   "excluded": [],
+   "branches_without_pair": [],
+   "metrics": {
+    "wall_clock_s": {
+     "n": 30,
+     "baseline_p50": 365.0,
+     "baseline_p95": 1623.7,
+     "baseline_mean": 572.7333333333333,
+     "stage_p50": 137.0,
+     "stage_p95": 191.75,
+     "stage_mean": 128.16666666666666,
+     "diff_of_medians": -228.0,
+     "median_of_diffs": -263.5,
+     "diff_p95": -1431.95,
+     "diff_mean": -444.56666666666666,
+     "reduction_ratio_of_medians": 0.6246575342465753,
+     "ci95": {
+      "diff_of_medians": [
+       -291.0,
+       -204.0
+      ],
+      "median_of_diffs": [
+       -318.0,
+       -208.0
+      ],
+      "diff_p95": [
+       -1633.0,
+       -584.25
+      ],
+      "stage_p50": [
+       77.0,
+       159.5
+      ],
+      "baseline_p50": [
+       357.5,
+       376.0
+      ],
+      "reduction_ratio_of_medians": [
+       0.5625,
+       0.7907608695652174
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": {
+      "computed": false,
+      "reason": "scipy is not installed; no p-value is reported"
+     }
+    },
+    "time_to_first_job_s": {
+     "n": 30,
+     "baseline_p50": 2.5,
+     "baseline_p95": 3.0,
+     "baseline_mean": 2.5,
+     "stage_p50": 3.0,
+     "stage_p95": 3.0,
+     "stage_mean": 2.7,
+     "diff_of_medians": 0.5,
+     "median_of_diffs": 0.0,
+     "diff_p95": 0.0,
+     "diff_mean": 0.2,
+     "reduction_ratio_of_medians": -0.19999999999999996,
+     "ci95": {
+      "diff_of_medians": [
+       0.0,
+       1.0
+      ],
+      "median_of_diffs": [
+       0.0,
+       0.5
+      ],
+      "diff_p95": [
+       0.0,
+       0.0
+      ],
+      "stage_p50": [
+       3.0,
+       3.0
+      ],
+      "baseline_p50": [
+       2.0,
+       3.0
+      ],
+      "reduction_ratio_of_medians": [
+       -0.5,
+       0.0
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "queue_total_s": {
+     "n": 30,
+     "baseline_p50": 2.5,
+     "baseline_p95": 3.0,
+     "baseline_mean": 2.5,
+     "stage_p50": 18.0,
+     "stage_p95": 53.400000000000006,
+     "stage_mean": 22.7,
+     "diff_of_medians": 15.5,
+     "median_of_diffs": 16.0,
+     "diff_p95": 50.400000000000006,
+     "diff_mean": 20.2,
+     "reduction_ratio_of_medians": -6.2,
+     "ci95": {
+      "diff_of_medians": [
+       13.5,
+       23.0
+      ],
+      "median_of_diffs": [
+       14.0,
+       23.0
+      ],
+      "diff_p95": [
+       28.0,
+       58.0
+      ],
+      "stage_p50": [
+       16.5,
+       25.0
+      ],
+      "baseline_p50": [
+       2.0,
+       3.0
+      ],
+      "reduction_ratio_of_medians": [
+       -11.0,
+       -4.666666666666667
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "billable_min": {
+     "n": 30,
+     "baseline_p50": 7.0,
+     "baseline_p95": 27.1,
+     "baseline_mean": 9.966666666666667,
+     "stage_p50": 8.0,
+     "stage_p95": 21.0,
+     "stage_mean": 9.633333333333333,
+     "diff_of_medians": 1.0,
+     "median_of_diffs": 0.0,
+     "diff_p95": -6.100000000000001,
+     "diff_mean": -0.3333333333333333,
+     "reduction_ratio_of_medians": -0.1428571428571428,
+     "ci95": {
+      "diff_of_medians": [
+       -1.0,
+       5.0
+      ],
+      "median_of_diffs": [
+       -3.0,
+       4.0
+      ],
+      "diff_p95": [
+       -16.0,
+       8.0
+      ],
+      "stage_p50": [
+       6.0,
+       11.5
+      ],
+      "baseline_p50": [
+       6.0,
+       7.0
+      ],
+      "reduction_ratio_of_medians": [
+       -0.8333333333333333,
+       0.1428571428571429
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": {
+      "computed": false,
+      "reason": "scipy is not installed; no p-value is reported"
+     }
+    },
+    "cost_usd": {
+     "n": 30,
+     "baseline_p50": 0.042,
+     "baseline_p95": 0.16260000000000002,
+     "baseline_mean": 0.0598,
+     "stage_p50": 0.048,
+     "stage_p95": 0.126,
+     "stage_mean": 0.0578,
+     "diff_of_medians": 0.005999999999999998,
+     "median_of_diffs": 0.0,
+     "diff_p95": -0.03660000000000002,
+     "diff_mean": -0.0020000000000000013,
+     "reduction_ratio_of_medians": -0.1428571428571428,
+     "ci95": {
+      "diff_of_medians": [
+       -0.006000000000000005,
+       0.030000000000000006
+      ],
+      "median_of_diffs": [
+       -0.018000000000000002,
+       0.024
+      ],
+      "diff_p95": [
+       -0.096,
+       0.048
+      ],
+      "stage_p50": [
+       0.036,
+       0.069
+      ],
+      "baseline_p50": [
+       0.036,
+       0.042
+      ],
+      "reduction_ratio_of_medians": [
+       -0.8333333333333335,
+       0.14285714285714302
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null,
+     "per_1000_runs": {
+      "baseline_p50": 42.0,
+      "baseline_mean": 59.8,
+      "stage_p50": 48.0,
+      "stage_mean": 57.8,
+      "diff_of_medians": 5.999999999999998,
+      "diff_mean": -2.0000000000000013,
+      "ci95_diff_of_medians": [
+       -6.000000000000005,
+       30.000000000000007
+      ]
+     }
+    },
+    "cache_hit_rate": {
+     "n_stage_runs_with_logs": 30,
+     "n_stage_runs_with_lookups": 26,
+     "n_pairs": 30,
+     "stage_p50": 1.0,
+     "stage_pooled": 1.0,
+     "baseline_cache_lookups_total": 0,
+     "baseline_runs_with_logs": 30,
+     "hits": 212,
+     "misses": 0
+    },
+    "overhead_share": {
+     "n": 30,
+     "baseline_p50": 0.19134199134199134,
+     "baseline_p95": 0.8305339897965797,
+     "baseline_mean": 0.30858992953295944,
+     "stage_p50": 0.5181132975886366,
+     "stage_p95": 0.7125,
+     "stage_mean": 0.5196281416833473,
+     "diff_of_medians": 0.3267713062466452,
+     "median_of_diffs": 0.2980649739365761,
+     "diff_p95": -0.11803398979657964,
+     "diff_mean": 0.21103821215038784,
+     "reduction_ratio_of_medians": -1.7077866910175348,
+     "ci95": {
+      "diff_of_medians": [
+       0.2755999212738656,
+       0.37590860328657577
+      ],
+      "median_of_diffs": [
+       0.21192728234335254,
+       0.35009814108143356
+      ],
+      "diff_p95": [
+       -0.18093319139338604,
+       0.1876538522367297
+      ],
+      "stage_p50": [
+       0.4689577435554454,
+       0.568116395494368
+      ],
+      "baseline_p50": [
+       0.18056809500659768,
+       0.2033410979980918
+      ],
+      "reduction_ratio_of_medians": [
+       -1.9557407062882657,
+       -1.417404204323241
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "install_share": {
+     "n": 30,
+     "baseline_p50": 0.18225524475524474,
+     "baseline_p95": 0.8290167865707434,
+     "baseline_mean": 0.30141808181014146,
+     "stage_p50": 0.1223340522405943,
+     "stage_p95": 0.30593397997496874,
+     "stage_mean": 0.13197816631147,
+     "diff_of_medians": -0.059921192514650445,
+     "median_of_diffs": -0.09967482560506802,
+     "diff_p95": -0.5230828065957747,
+     "diff_mean": -0.16943991549867138,
+     "reduction_ratio_of_medians": 0.32877623135136747,
+     "ci95": {
+      "diff_of_medians": [
+       -0.16606168449522246,
+       -0.021186168066103794
+      ],
+      "median_of_diffs": [
+       -0.16939710821157056,
+       -0.03346206527990912
+      ],
+      "diff_p95": [
+       -0.5676186102789501,
+       -0.21286052889431417
+      ],
+      "stage_p50": [
+       0.016925000727018934,
+       0.16112483507846054
+      ],
+      "baseline_p50": [
+       0.1750121536217793,
+       0.19164461856789117
+      ],
+      "reduction_ratio_of_medians": [
+       0.1159385547733387,
+       0.9074738344799376
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null
+    },
+    "ttfs_s": {
+     "n": 30,
+     "baseline_p50": 365.5,
+     "baseline_p95": 1968.6000000000004,
+     "baseline_mean": 685.6666666666666,
+     "stage_p50": 33.5,
+     "stage_p95": 45.55,
+     "stage_mean": 31.733333333333334,
+     "diff_of_medians": -332.0,
+     "median_of_diffs": -329.0,
+     "diff_p95": -1923.0500000000004,
+     "diff_mean": -653.9333333333333,
+     "reduction_ratio_of_medians": 0.908344733242134,
+     "ci95": {
+      "diff_of_medians": [
+       -346.0,
+       -324.0
+      ],
+      "median_of_diffs": [
+       -357.0,
+       -319.0
+      ],
+      "diff_p95": [
+       -3704.0,
+       -993.8500000000003
+      ],
+      "stage_p50": [
+       31.0,
+       36.0
+      ],
+      "baseline_p50": [
+       358.0,
+       380.0
+      ],
+      "reduction_ratio_of_medians": [
+       0.9006896551724138,
+       0.9165545087483177
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null,
+     "stage_runs_without_test_job": 5,
+     "baseline_runs_without_test_job": 0
+    },
+    "tests_share": {
+     "n": 30,
+     "baseline_p50": 1.0,
+     "baseline_p95": 1.0,
+     "baseline_mean": 1.0,
+     "stage_p50": 0.10082717458791485,
+     "stage_p95": 0.7190292017969279,
+     "stage_mean": 0.22107493215010146,
+     "diff_of_medians": -0.8991728254120852,
+     "median_of_diffs": -0.8991728254120852,
+     "diff_p95": -0.28097079820307214,
+     "diff_mean": -0.7789250678498986,
+     "reduction_ratio_of_medians": 0.8991728254120852,
+     "ci95": {
+      "diff_of_medians": [
+       -0.93524488928454,
+       -0.7974251365969962
+      ],
+      "median_of_diffs": [
+       -0.93524488928454,
+       -0.7974251365969962
+      ],
+      "diff_p95": [
+       -0.5540685224839401,
+       -0.24732334047109206
+      ],
+      "stage_p50": [
+       0.06475511071546007,
+       0.20257486340300382
+      ],
+      "baseline_p50": [
+       1.0,
+       1.0
+      ],
+      "reduction_ratio_of_medians": [
+       0.7974251365969962,
+       0.93524488928454
+      ]
+     },
+     "ci95_resamples_used": {
+      "diff_of_medians": 10000,
+      "median_of_diffs": 10000,
+      "diff_p95": 10000,
+      "stage_p50": 10000,
+      "baseline_p50": 10000,
+      "reduction_ratio_of_medians": 10000
+     },
+     "wilcoxon": null,
+     "pairs_without_complete_logs": 0,
+     "pooled_share": 0.22102579644518924
+    }
+   },
+   "by_category": {
+    "analytics": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 352.0,
+      "baseline_p95": 1320.1999999999998,
+      "baseline_mean": 585.4,
+      "stage_p50": 67.0,
+      "stage_p95": 69.0,
+      "stage_mean": 64.2,
+      "diff_of_medians": -285.0,
+      "median_of_diffs": -288.0,
+      "diff_p95": -1251.1999999999998,
+      "diff_mean": -521.2,
+      "reduction_ratio_of_medians": 0.8096590909090909,
+      "ci95": {
+       "diff_of_medians": [
+        -1494.0,
+        -250.0
+       ],
+       "median_of_diffs": [
+        -1494.0,
+        -250.0
+       ],
+       "diff_p95": [
+        -1494.0,
+        -280.2
+       ],
+       "stage_p50": [
+        57.0,
+        69.0
+       ],
+       "baseline_p50": [
+        319.0,
+        1561.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.7836990595611285,
+        0.957078795643818
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 6.0,
+      "baseline_p95": 21.999999999999996,
+      "baseline_mean": 10.0,
+      "stage_p50": 6.0,
+      "stage_p95": 6.0,
+      "stage_mean": 5.8,
+      "diff_of_medians": 0.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": -15.999999999999996,
+      "diff_mean": -4.2,
+      "reduction_ratio_of_medians": 0.0,
+      "ci95": {
+       "diff_of_medians": [
+        -20.0,
+        0.0
+       ],
+       "median_of_diffs": [
+        -20.0,
+        0.0
+       ],
+       "diff_p95": [
+        -20.0,
+        0.0
+       ],
+       "stage_p50": [
+        5.0,
+        6.0
+       ],
+       "baseline_p50": [
+        6.0,
+        26.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.0,
+        0.7692307692307692
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 0.09314775160599571,
+      "stage_p95": 0.24705460028000142,
+      "stage_mean": 0.12254072318181645,
+      "diff_of_medians": -0.9068522483940042,
+      "median_of_diffs": -0.9068522483940042,
+      "diff_p95": -0.7529453997199986,
+      "diff_mean": -0.8774592768181835,
+      "reduction_ratio_of_medians": 0.9068522483940042,
+      "ci95": {
+       "diff_of_medians": [
+        -0.9498131340096102,
+        -0.7145899893503727
+       ],
+       "median_of_diffs": [
+        -0.9498131340096102,
+        -0.7145899893503727
+       ],
+       "diff_p95": [
+        -0.9074165929428891,
+        -0.7145899893503727
+       ],
+       "stage_p50": [
+        0.05018686599038975,
+        0.2854100106496273
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.7145899893503727,
+        0.9498131340096102
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "backend": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 360.0,
+      "baseline_p95": 1162.1999999999998,
+      "baseline_mean": 599.4,
+      "stage_p50": 145.0,
+      "stage_p95": 175.6,
+      "stage_mean": 151.8,
+      "diff_of_medians": -215.0,
+      "median_of_diffs": -225.0,
+      "diff_p95": -986.5999999999998,
+      "diff_mean": -447.6,
+      "reduction_ratio_of_medians": 0.5972222222222222,
+      "ci95": {
+       "diff_of_medians": [
+        -1131.0,
+        -125.0
+       ],
+       "median_of_diffs": [
+        -1131.0,
+        -125.0
+       ],
+       "diff_p95": [
+        -1117.0,
+        -175.39999999999998
+       ],
+       "stage_p50": [
+        129.0,
+        176.0
+       ],
+       "baseline_p50": [
+        299.0,
+        1260.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.4180602006688964,
+        0.8976190476190476
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 6.0,
+      "baseline_p95": 19.4,
+      "baseline_mean": 10.2,
+      "stage_p50": 8.0,
+      "stage_p95": 8.8,
+      "stage_mean": 7.8,
+      "diff_of_medians": 2.0,
+      "median_of_diffs": 1.0,
+      "diff_p95": -10.599999999999998,
+      "diff_mean": -2.4,
+      "reduction_ratio_of_medians": -0.33333333333333326,
+      "ci95": {
+       "diff_of_medians": [
+        -14.0,
+        4.0
+       ],
+       "median_of_diffs": [
+        -14.0,
+        4.0
+       ],
+       "diff_p95": [
+        -13.2,
+        3.0
+       ],
+       "stage_p50": [
+        7.0,
+        9.0
+       ],
+       "baseline_p50": [
+        5.0,
+        21.0
+       ],
+       "reduction_ratio_of_medians": [
+        -0.8,
+        0.6666666666666667
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 0.05460385438972163,
+      "stage_p95": 0.13811985354853276,
+      "stage_mean": 0.07903814267072783,
+      "diff_of_medians": -0.9453961456102784,
+      "median_of_diffs": -0.9453961456102784,
+      "diff_p95": -0.8618801464514673,
+      "diff_mean": -0.9209618573292723,
+      "reduction_ratio_of_medians": 0.9453961456102784,
+      "ci95": {
+       "diff_of_medians": [
+        -0.9577540106951872,
+        -0.8551576696953501
+       ],
+       "median_of_diffs": [
+        -0.9577540106951872,
+        -0.8551576696953501
+       ],
+       "diff_p95": [
+        -0.9478631979221446,
+        -0.8551576696953501
+       ],
+       "stage_p50": [
+        0.04224598930481283,
+        0.1448423303046499
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.8551576696953501,
+        0.9577540106951872
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "config": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 367.0,
+      "baseline_p95": 1041.3999999999999,
+      "baseline_mean": 534.0,
+      "stage_p50": 121.0,
+      "stage_p95": 160.4,
+      "stage_mean": 121.4,
+      "diff_of_medians": -246.0,
+      "median_of_diffs": -277.0,
+      "diff_p95": -880.9999999999999,
+      "diff_mean": -412.6,
+      "reduction_ratio_of_medians": 0.670299727520436,
+      "ci95": {
+       "diff_of_medians": [
+        -1054.0,
+        -205.0
+       ],
+       "median_of_diffs": [
+        -1054.0,
+        -205.0
+       ],
+       "diff_p95": [
+        -1054.0,
+        -205.0
+       ],
+       "stage_p50": [
+        85.0,
+        162.0
+       ],
+       "baseline_p50": [
+        358.0,
+        1208.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.5585831062670299,
+        0.8725165562913907
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 7.0,
+      "baseline_p95": 18.199999999999996,
+      "baseline_mean": 9.4,
+      "stage_p50": 8.0,
+      "stage_p95": 12.8,
+      "stage_mean": 9.0,
+      "diff_of_medians": 1.0,
+      "median_of_diffs": 0.0,
+      "diff_p95": -5.399999999999995,
+      "diff_mean": -0.4,
+      "reduction_ratio_of_medians": -0.1428571428571428,
+      "ci95": {
+       "diff_of_medians": [
+        -9.0,
+        6.0
+       ],
+       "median_of_diffs": [
+        -9.0,
+        6.0
+       ],
+       "diff_p95": [
+        -9.0,
+        6.0
+       ],
+       "stage_p50": [
+        6.0,
+        13.0
+       ],
+       "baseline_p50": [
+        6.0,
+        21.0
+       ],
+       "reduction_ratio_of_medians": [
+        -0.8571428571428572,
+        0.4285714285714286
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 0.3292291220556745,
+      "stage_p95": 0.44593147751605994,
+      "stage_mean": 0.29400428265524625,
+      "diff_of_medians": -0.6707708779443255,
+      "median_of_diffs": -0.6707708779443255,
+      "diff_p95": -0.5540685224839401,
+      "diff_mean": -0.7059957173447537,
+      "reduction_ratio_of_medians": 0.6707708779443255,
+      "ci95": {
+       "diff_of_medians": [
+        -0.9759100642398287,
+        -0.5540685224839401
+       ],
+       "median_of_diffs": [
+        -0.9759100642398287,
+        -0.5540685224839401
+       ],
+       "diff_p95": [
+        -0.6916488222698073,
+        -0.5540685224839401
+       ],
+       "stage_p50": [
+        0.024089935760171308,
+        0.44593147751605994
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.5540685224839401,
+        0.9759100642398287
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "docs": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 374.0,
+      "baseline_p95": 1415.1999999999998,
+      "baseline_mean": 631.2,
+      "stage_p50": 8.0,
+      "stage_p95": 30.199999999999996,
+      "stage_mean": 14.0,
+      "diff_of_medians": -366.0,
+      "median_of_diffs": -357.0,
+      "diff_p95": -1384.9999999999998,
+      "diff_mean": -617.2,
+      "reduction_ratio_of_medians": 0.9786096256684492,
+      "ci95": {
+       "diff_of_medians": [
+        -1667.0,
+        -341.0
+       ],
+       "median_of_diffs": [
+        -1667.0,
+        -341.0
+       ],
+       "diff_p95": [
+        -1667.0,
+        -341.0
+       ],
+       "stage_p50": [
+        8.0,
+        35.0
+       ],
+       "baseline_p50": [
+        363.0,
+        1675.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.9069148936170213,
+        0.9952238805970149
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 7.0,
+      "baseline_p95": 23.799999999999997,
+      "baseline_mean": 11.2,
+      "stage_p50": 1.0,
+      "stage_p95": 1.7999999999999998,
+      "stage_mean": 1.2,
+      "diff_of_medians": -6.0,
+      "median_of_diffs": -6.0,
+      "diff_p95": -21.999999999999996,
+      "diff_mean": -10.0,
+      "reduction_ratio_of_medians": 0.8571428571428572,
+      "ci95": {
+       "diff_of_medians": [
+        -27.0,
+        -5.0
+       ],
+       "median_of_diffs": [
+        -27.0,
+        -5.0
+       ],
+       "diff_p95": [
+        -27.0,
+        -5.0
+       ],
+       "stage_p50": [
+        1.0,
+        2.0
+       ],
+       "baseline_p50": [
+        7.0,
+        28.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.7142857142857143,
+        0.9642857142857143
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 0.0,
+      "stage_p95": 0.0,
+      "stage_mean": 0.0,
+      "diff_of_medians": -1.0,
+      "median_of_diffs": -1.0,
+      "diff_p95": -1.0,
+      "diff_mean": -1.0,
+      "reduction_ratio_of_medians": 1.0,
+      "ci95": {
+       "diff_of_medians": [
+        -1.0,
+        -1.0
+       ],
+       "median_of_diffs": [
+        -1.0,
+        -1.0
+       ],
+       "diff_p95": [
+        -1.0,
+        -1.0
+       ],
+       "stage_p50": [
+        0.0,
+        0.0
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        1.0,
+        1.0
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "frontend": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 385.0,
+      "baseline_p95": 1843.5999999999997,
+      "baseline_mean": 729.4,
+      "stage_p50": 165.0,
+      "stage_p95": 495.99999999999994,
+      "stage_mean": 243.6,
+      "diff_of_medians": -220.0,
+      "median_of_diffs": -201.0,
+      "diff_p95": -1347.5999999999997,
+      "diff_mean": -485.8,
+      "reduction_ratio_of_medians": 0.5714285714285714,
+      "ci95": {
+       "diff_of_medians": [
+        -1633.0,
+        -177.0
+       ],
+       "median_of_diffs": [
+        -1633.0,
+        -177.0
+       ],
+       "diff_p95": [
+        -1633.0,
+        -196.2
+       ],
+       "stage_p50": [
+        139.0,
+        574.0
+       ],
+       "baseline_p50": [
+        323.0,
+        2207.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.5175438596491229,
+        0.7399184413230631
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 7.0,
+      "baseline_p95": 30.999999999999993,
+      "baseline_mean": 12.6,
+      "stage_p50": 12.0,
+      "stage_p95": 16.799999999999997,
+      "stage_mean": 12.8,
+      "diff_of_medians": 5.0,
+      "median_of_diffs": 5.0,
+      "diff_p95": -14.199999999999996,
+      "diff_mean": 0.2,
+      "reduction_ratio_of_medians": -0.7142857142857142,
+      "ci95": {
+       "diff_of_medians": [
+        -19.0,
+        6.0
+       ],
+       "median_of_diffs": [
+        -19.0,
+        6.0
+       ],
+       "diff_p95": [
+        -19.0,
+        5.2
+       ],
+       "stage_p50": [
+        11.0,
+        18.0
+       ],
+       "baseline_p50": [
+        6.0,
+        37.0
+       ],
+       "reduction_ratio_of_medians": [
+        -1.0,
+        0.5135135135135135
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 0.10802139037433155,
+      "stage_p95": 0.17053884119798932,
+      "stage_mean": 0.11610237595892767,
+      "diff_of_medians": -0.8919786096256684,
+      "median_of_diffs": -0.8919786096256684,
+      "diff_p95": -0.8294611588020107,
+      "diff_mean": -0.8838976240410723,
+      "reduction_ratio_of_medians": 0.8919786096256684,
+      "ci95": {
+       "diff_of_medians": [
+        -0.9250936329588015,
+        -0.8196896736222579
+       ],
+       "median_of_diffs": [
+        -0.9250936329588015,
+        -0.8196896736222579
+       ],
+       "diff_p95": [
+        -0.8964187085960571,
+        -0.8196896736222579
+       ],
+       "stage_p50": [
+        0.0749063670411985,
+        0.1803103263777421
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.8196896736222579,
+        0.9250936329588015
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    },
+    "shared-lib": {
+     "n": 5,
+     "wall_clock_s": {
+      "n": 5,
+      "baseline_p50": 362.0,
+      "baseline_p95": 376.8,
+      "baseline_mean": 357.0,
+      "stage_p50": 168.0,
+      "stage_p95": 193.0,
+      "stage_mean": 174.0,
+      "diff_of_medians": -194.0,
+      "median_of_diffs": -179.0,
+      "diff_p95": -183.8,
+      "diff_mean": -183.0,
+      "reduction_ratio_of_medians": 0.5359116022099448,
+      "ci95": {
+       "diff_of_medians": [
+        -211.0,
+        -148.0
+       ],
+       "median_of_diffs": [
+        -211.0,
+        -148.0
+       ],
+       "diff_p95": [
+        -211.0,
+        -164.0
+       ],
+       "stage_p50": [
+        158.0,
+        194.0
+       ],
+       "baseline_p50": [
+        334.0,
+        379.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.4327485380116959,
+        0.5567282321899736
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "billable_min": {
+      "n": 5,
+      "baseline_p50": 6.0,
+      "baseline_p95": 7.0,
+      "baseline_mean": 6.4,
+      "stage_p50": 21.0,
+      "stage_p95": 22.6,
+      "stage_mean": 21.2,
+      "diff_of_medians": 15.0,
+      "median_of_diffs": 15.0,
+      "diff_p95": 15.600000000000001,
+      "diff_mean": 14.8,
+      "reduction_ratio_of_medians": -2.5,
+      "ci95": {
+       "diff_of_medians": [
+        14.0,
+        16.0
+       ],
+       "median_of_diffs": [
+        14.0,
+        16.0
+       ],
+       "diff_p95": [
+        14.0,
+        16.0
+       ],
+       "stage_p50": [
+        20.0,
+        23.0
+       ],
+       "baseline_p50": [
+        6.0,
+        7.0
+       ],
+       "reduction_ratio_of_medians": [
+        -2.5,
+        -2.0
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     },
+     "tests_share": {
+      "n": 5,
+      "baseline_p50": 1.0,
+      "baseline_p95": 1.0,
+      "baseline_mean": 1.0,
+      "stage_p50": 0.7012847965738758,
+      "stage_p95": 0.7488507979281023,
+      "stage_mean": 0.7147640684338907,
+      "diff_of_medians": -0.29871520342612423,
+      "median_of_diffs": -0.29871520342612423,
+      "diff_p95": -0.2511492020718977,
+      "diff_mean": -0.28523593156610927,
+      "reduction_ratio_of_medians": 0.29871520342612423,
+      "ci95": {
+       "diff_of_medians": [
+        -0.31497326203208553,
+        -0.24732334047109206
+       ],
+       "median_of_diffs": [
+        -0.31497326203208553,
+        -0.24732334047109206
+       ],
+       "diff_p95": [
+        -0.29871520342612423,
+        -0.24732334047109206
+       ],
+       "stage_p50": [
+        0.6850267379679145,
+        0.7526766595289079
+       ],
+       "baseline_p50": [
+        1.0,
+        1.0
+       ],
+       "reduction_ratio_of_medians": [
+        0.24732334047109206,
+        0.31497326203208553
+       ]
+      },
+      "ci95_resamples_used": {
+       "diff_of_medians": 10000,
+       "median_of_diffs": 10000,
+       "diff_p95": 10000,
+       "stage_p50": 10000,
+       "baseline_p50": 10000,
+       "reduction_ratio_of_medians": 10000
+      }
+     }
+    }
+   }
+  },
+  "ephemeral": {
+   "key": "ephemeral",
+   "round": "e",
+   "workflow": "ci-ephemeral.yml",
+   "label": "+ Ephemeral",
+   "description": "TIA stage on autoscaled ephemeral self-hosted runners (ARC)",
+   "pairs": [],
+   "excluded": [],
+   "branches_without_pair": [],
+   "metrics": {
+    "wall_clock_s": {
+     "n": 0
+    },
+    "time_to_first_job_s": {
+     "n": 0
+    },
+    "queue_total_s": {
+     "n": 0
+    },
+    "billable_min": {
+     "n": 0
+    },
+    "cost_usd": {
+     "n": 0
+    },
+    "cache_hit_rate": {
+     "n_stage_runs_with_logs": 0,
+     "n_stage_runs_with_lookups": 0,
+     "n_pairs": 0,
+     "stage_p50": null,
+     "stage_pooled": null,
+     "baseline_cache_lookups_total": null,
+     "baseline_runs_with_logs": 0,
+     "hits": 0,
+     "misses": 0
+    },
+    "overhead_share": {
+     "n": 0
+    },
+    "install_share": {
+     "n": 0
+    },
+    "ttfs_s": {
+     "n": 0
+    },
+    "tests_share": {
+     "n": 0
+    }
+   },
+   "by_category": {}
+  }
+ },
+ "rounds_present": [
+  "a",
+  "b"
+ ],
+ "pricing": {
+  "source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+  "checked": "2026-10-25",
+  "ubuntu_latest_per_minute_usd": 0.006
+ },
+ "tia_recall": {
+  "file": "experiments/results/tia-faults-20261025T183611Z.json",
+  "detected_by_full_suite": 47,
+  "caught_by_selection": 47,
+  "recall": 1.0
+ },
+ "total_resample_seed": 20261125,
+ "generated_at": "20261125T093138Z",
+ "config": {
+  "db": "experiments/results/cipro.sqlite",
+  "resamples": 10000,
+  "seed": 20261125,
+  "rng": "python random.Random, choices()",
+  "ci": "percentile bootstrap, 95%",
+  "pairing": "same head SHA per branch; latest SHA where both succeeded",
+  "test_job_regex": "(test|e2e|-it\\b|-unit\\b)",
+  "python": "3.13.5"
+ },
+ "figures": [
+  "fig6-phase6-paired-wallclock.svg",
+  "fig6-phase6-paired-wallclock.png",
+  "fig7-phase6-reduction-ci.svg",
+  "fig7-phase6-reduction-ci.png",
+  "fig8-phase6-time-vs-billable.svg",
+  "fig8-phase6-time-vs-billable.png",
+  "fig9-phase6-category-reduction.svg",
+  "fig9-phase6-category-reduction.png"
+ ]
+}
