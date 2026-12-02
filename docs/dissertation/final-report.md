@@ -2,8 +2,7 @@
 
 *Dissertation draft. M.Tech Computing Systems and Infrastructure (WIMS), research area: Cloud Computing. Carried out at Wipro. Student and supervisor details are in the submitted outline, not in this public repository.*
 *Every number in this draft is taken from a file under `docs/phase-results/` or `experiments/results/` in the
-project repository and can be regenerated from the archived GitHub API data (README, "Reproduce the numbers").
-Placeholders in [brackets] are filled in when replay round B is complete.*
+project repository and can be regenerated from the archived GitHub API data (README, "Reproduce the numbers").*
 
 ## Abstract
 
@@ -16,7 +15,9 @@ automated tests. Each stage was implemented as its own GitHub Actions workflow a
 commits as a frozen baseline, giving paired measurements.
 
 Against a baseline median of 6m 05s, caching reduced median wall-clock by 13.8% and cut the 95th percentile from
-27m 04s to 6m 35s, lowering mean cost per 1,000 runs by 42%. Parallelization with test impact analysis reduced median
+27m 04s to 6m 35s, lowering mean cost per 1,000 runs by 42%. Parallel jobs with sharding alone, measured against a
+6m 12s baseline median in a second round, reduced median wall-clock by 41.7% but raised median billable minutes from
+7 to 23 and missed the planned target of 40% of the baseline (measured: 58.3%). Parallelization with test impact analysis reduced median
 wall-clock by 62.5%, to 2m 17s, but billed one more minute per run at the median, because many short jobs are each
 rounded up to a whole minute. In a 60-fault injection study, test selection caught all 47 faults that the full suites
 detect. One unsafe rule was found by the study itself and corrected. The ephemeral-runner stage was built but not
@@ -106,7 +107,7 @@ the changed file. Hybrid selection (static graph + nightly coverage map) and sta
 
 - **cipro** (standard library only): fetches runs, jobs and steps; archives raw API JSON; parses logs for cache events
   and test counts; computes metrics, a heuristic critical path and paired bootstrap comparisons; renders HTML
-  dashboards. 52 tests, 96% coverage.
+  dashboards. 63 tests, 97% coverage.
 - **shardkit:** longest-processing-time-first bin packing over per-class or per-file durations from JUnit XML, using
   suite time where class set-up time is otherwise lost. 16 tests, 98% coverage.
 - **tia:** static dependency graphs for Java, TypeScript and Python; dynamic per-test coverage maps from JaCoCo,
@@ -188,12 +189,41 @@ and the rule had cut the only static path. The fixture-aware rule fixed it, rais
 Not measured. The runner image and cluster were built and the controller installed, but the author's disk filled
 twice, and the phase was stopped on the repository owner's instruction. The infrastructure is ready to run.
 
+### 5.6 All stages with confidence intervals (`phase-6-results.md`)
+
+Each stage is compared with the baseline runs of its own round, on the same 30 commits (10,000 bootstrap resamples of
+commit pairs, seed 20261125).
+
+| Metric | + Cache (round A) | + Parallel/Shard (round B) | + TIA (round A) |
+|---|---:|---:|---:|
+| Baseline wall-clock p50 / p95 | 6m 05s / 27m 04s | 6m 12s / 7m 35s | 6m 05s / 27m 04s |
+| Stage wall-clock p50 / p95 | 5m 14s / 6m 35s | 3m 37s / 13m 28s | 2m 17s / 3m 12s |
+| Reduction of the median [95% CI] | 13.8% [10.3%, 17.1%] | 41.7% [36.1%, 48.2%] | 62.5% [56.2%, 79.1%] |
+| Δ p95 [95% CI] | −20m 29s [−30m 32s, −6m 45s] | +5m 54s [−8m 18s, +10m 51s] | −23m 52s [−27m 13s, −9m 44s] |
+| Billable minutes p50 / mean (baseline → stage) | 7 / 10.0 → 6 / 5.8 | 7 / 7.3 → 23 / 23.6 | 7 / 10.0 → 8 / 9.6 |
+| Cost per 1,000 runs, mean (baseline → stage) | $59.80 → $34.80 | $43.80 → $141.40 | $59.80 → $57.80 |
+| Time in setup/install p50 (baseline → stage) | 19.1% → 26.1% | 24.2% → 60.4% | 19.1% → 51.8% |
+| Time-to-first-signal p50 (baseline → stage) | 6m 06s → 5m 14s | 6m 12s → 31s | 6m 06s → 34s |
+| Cache hit rate (pooled) | 100% (120/120) | 100% (480/480) | 100% (212/212) |
+| Tests executed, p50 share of baseline | 100% | 100% | 10.1% |
+
+Ephemeral stage: not measured. Queue time before the first job was 2–3 s at the median in every stage. A Wilcoxon
+signed-rank test was not computed (scipy is not installed), so no p-value is reported. Figures 6–9 in
+`docs/dissertation/figures/` show the paired runs, the reductions with their intervals, wall-clock against billable
+minutes, and the reduction by change category.
+
 ## 6. Discussion
 
 **Speed versus cost.** Parallelism buys wall-clock with billed minutes. On GitHub-hosted runners, every job is
 rounded up to a whole minute, so splitting a 6-minute job into nine short jobs raised a frontend change's bill from 7
 to 12 minutes even with test selection. Teams that pay for developer waiting time should parallelize. Teams that pay
 per compute minute should cache first and parallelize only suites long enough to amortize job start-up.
+
+**Parallelism alone versus parallelism with selection.** Without selection, the parallel stage cut the median by
+41.7% and more than tripled billed minutes (7 to 23). With selection, the median fell by 62.5% and billed minutes
+stayed near the baseline's (7 to 8). The two stages were measured in different rounds, each against its own baseline,
+so the difference between them is indicative, not a paired result. Both give a first test signal in about half a
+minute, against about six minutes for the baseline.
 
 **The tail drives cost.** The cache stage improved the median by 13.8% but cut mean cost by 42%, because it nearly
 removed the 25–40-minute runs. Reports that quote only the median understate the value of eliminating external
@@ -216,11 +246,18 @@ DevOps and GitLab CI. One finding is that Azure DevOps' built-in TIA supports on
 - **Replay artefacts:** in round A, commits 2–20 carried an extra one-line file outside every app (a script bug). It
   was verified not to affect any pipeline input. One baseline run was re-run after a transient registry error.
 - **Faults:** mutations are single-site and synthetic.
+- **Round B dates:** round B ran on two dates (2026-10-26 and 2026-11-25). Both sides of every pair ran together, so
+  paired differences are unaffected, but absolute times mix two periods (ADR-0008).
+- **Parallel-stage tail:** the parallel stage's p95 (13m 28s) comes from slow system-package installs in the
+  end-to-end jobs; the interval on its p95 difference spans zero.
+- **Cost:** list prices for a 2-core runner applied to billed minutes; public-repository minutes are free, so no
+  figure is an actual bill.
 - **Phase 5:** not measured, so the ephemeral-runner question is open.
 
 ## 8. Conclusion and future work
 
 Caching is the low-risk first step: it cut median wall-clock by 13.8% and mean cost by 42% on this workload.
+Parallel jobs with sharding alone cut it by 41.7% but more than tripled billed minutes and missed the 40% target.
 Parallelization with test impact analysis cut median wall-clock by 62.5% at a modest cost increase, with selection
 safety verified by fault injection. Future work: run Phase 5 on a managed Kubernetes cluster, add a Jenkins and Azure
 DevOps adapter to `cipro`, study coverage-map staleness, and evaluate predictive (ML-based) test selection against the
@@ -256,6 +293,6 @@ Every entry was checked online on 25 November 2026; sources and caveats per entr
 
 ## Appendices
 
-A. Decision records ADR-0001 to ADR-0007 (`docs/decisions/`). B. Replay patches and manifest (`experiments/commits/`).
+A. Decision records ADR-0001 to ADR-0008 (`docs/decisions/`). B. Replay patches and manifest (`experiments/commits/`).
 C. Injected faults (`experiments/faults/`). D. Per-run tables (`docs/phase-results/round-a-tables.md`).
 E. Figures (`docs/dissertation/figures/`).

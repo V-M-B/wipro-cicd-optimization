@@ -16,8 +16,9 @@
 
 *Scope of this report: Phases 0 to 4 of `PLAN.md` §4. Every number below is copied from a file under
 `docs/phase-results/` or `experiments/results/`; the source file is given next to each table or in a footnote.
-Values that are still being measured are marked with a PENDING-P3 token (Phase 3, replay round B) or a PENDING-P6
-token (Phase 6 analysis). Nothing has been estimated to fill a gap.*
+The Phase 3 (replay round B) and Phase 6 values, which were placeholders in the first version of this report, were
+filled in on 2026-12-02 from `docs/phase-results/phase-3-results.md` and `docs/phase-results/phase-6-results.md`.
+Nothing has been estimated to fill a gap.*
 
 ---
 
@@ -116,7 +117,7 @@ experiment is therefore split into rounds (ADR-0006 addendum):
 | Round | Branch prefix | Workflows | Status |
 |---|---|---|---|
 | A | `exp/a/**` | baseline, cache, optimized | Complete, 30 paired commits |
-| B | `exp/b/**` | baseline, parallel | Running; [PENDING-P3: round B completion status and number of paired commits] |
+| B | `exp/b/**` | baseline, parallel | Complete, 30 paired commits (22 pushed on 2026-10-26, the rest and the re-pushed commits on 2026-11-25; 20 runs excluded and listed, ADR-0008) |
 | E | `exp/e/**` | baseline, optimized (hosted), ephemeral (ARC) | Not run (Section 5.3) |
 
 Source: `docs/decisions/ADR-0006-experiment-design-and-baseline-weight.md`; round A status from
@@ -260,22 +261,31 @@ bin packing over per-class or per-file durations from JUnit XML, falls back to r
 and has 16 tests at 98% coverage (`tools/shardkit/README.md`). A committed durations snapshot is in
 `experiments/durations/`. `scripts/shard_curve.py` dispatches 1-, 2-, 4- and 8-shard runs for the shard-count curve.
 
-Measurement is in progress in replay round B. No Phase 3 result is reported here yet:
+Measured in replay round B on 30 paired commits:
 
 | Metric (round B, paired with baseline) | Baseline | Parallel + shards |
 |---|---:|---:|
-| Wall-clock p50 | [PENDING-P3: round B baseline wall-clock p50] | [PENDING-P3: ci-parallel.yml wall-clock p50] |
-| Wall-clock p95 | [PENDING-P3: round B baseline wall-clock p95] | [PENDING-P3: ci-parallel.yml wall-clock p95] |
-| Billable minutes p50 / mean | [PENDING-P3: round B baseline billable minutes p50 / mean] | [PENDING-P3: ci-parallel.yml billable minutes p50 / mean] |
-| Cost per 1000 runs (mean × 1000) | [PENDING-P3: round B baseline cost per 1000 runs] | [PENDING-P3: ci-parallel.yml cost per 1000 runs] |
-| Median paired wall-clock difference | | [PENDING-P3: median paired difference, 95% CI, % reduction] |
+| Wall-clock p50 | 6m 12s | 3m 37s |
+| Wall-clock p95 | 7m 35s | 13m 28s |
+| Billable minutes p50 / mean | 7 / 7.3 | 23 / 23.6 |
+| Cost per 1000 runs (mean × 1000) | $43.80 | $141.40 |
+| Median paired wall-clock difference | | −156 s [−195, −132], 41.7% reduction |
 
-Source (when available): [PENDING-P3: path of docs/phase-results/phase-3-results.md and the round B compare file].
+Source: `docs/phase-results/phase-3-results.md`, `docs/phase-results/round-b-compare-parallel.md`; means and cost per 1000 runs from
+`docs/phase-results/phase-6-results.md`. The parallel stage's median is 58.3% of the baseline's, so the Phase 3 target
+(at most 40%) is **not met**. Nine parallel runs on round B branches did not succeed (six job timeouts in
+"Install Playwright system dependencies", two transient Maven wrapper download failures, one cancellation of unknown
+cause); they are listed in the Phase 3 results and were replaced by re-pushing the commit.
 
 Shard-count curve (1, 2, 4, 8 shards):
-[PENDING-P3: wall-clock and billable minutes per shard count, from scripts/shard_curve.py summarize output].
+wall-clock p50 / billable minutes p50 over three successful runs per point: 1 shard 3m 48s / 20; 2 shards
+3m 41s / 23; 4 shards 3m 41s / 30; 8 shards 3m 28s / 44 (`experiments/results/shard-curve-20261125T123949Z.json`,
+figure `docs/dissertation/figures/fig-shard-curve.svg`).
 Shard imbalance, `shardkit` vs round-robin:
-[PENDING-P3: max − min shard time for LPT and round-robin per suite].
+planned max − min shard time at 2 shards, LPT vs round-robin: orders-api integration tests 2.7 s vs 17.9 s;
+web unit tests 0.0 s vs 1.6 s; analytics tests 0.0 s vs 28.5 s. Round-robin was not measured in CI; it is computed
+from the duration snapshot. Measured median test-step imbalance of the `shardkit` shards in the 30 paired runs:
+16 s, 2 s and 4 s (`docs/phase-results/phase-3-results.md`).
 
 ### 3.5 Phase 4: test impact analysis (`ci-optimized.yml`)
 
@@ -341,15 +351,15 @@ designed to do that.[^p4ci]
 
 | Metric | Baseline | + Cache | + Parallel/Shard | + TIA (includes parallel) | + Ephemeral |
 |---|---|---|---|---|---|
-| Wall-clock p50 | 6m 05s | 5m 14s | [PENDING-P3: ci-parallel.yml wall-clock p50] | 2m 17s | not measured (disk space) |
-| Wall-clock p95 | 27m 04s | 6m 35s | [PENDING-P3: ci-parallel.yml wall-clock p95] | 3m 12s | not measured (disk space) |
-| Median paired wall-clock difference vs baseline, 95% CI | — | −50 s [−62, −38] | [PENDING-P3: median paired difference and 95% CI] | −228 s [−291, −204] | not measured (disk space) |
-| Billable minutes p50 / mean | 7 / 10.0 | 6 / 5.8 | [PENDING-P3: billable minutes p50 / mean] | 8 / 9.6 | not measured (disk space) |
-| Cost per 1000 runs (mean × 1000) | $59.80 | $34.80 | [PENDING-P3: cost per 1000 runs (mean)] | $57.80 | not measured (disk space) |
-| Overhead share p50 | 19.1% | 26.1% | [PENDING-P3: overhead share p50] | 51.8% | not measured (disk space) |
-| Cache hit rate | n/a | 100% | [PENDING-P3: cache hit rate] | not reported in the phase results | not measured (disk space) |
+| Wall-clock p50 | 6m 05s | 5m 14s | 3m 37s (round B baseline 6m 12s) | 2m 17s | not measured (disk space) |
+| Wall-clock p95 | 27m 04s | 6m 35s | 13m 28s (round B baseline 7m 35s) | 3m 12s | not measured (disk space) |
+| Median paired wall-clock difference vs baseline, 95% CI | — | −50 s [−62, −38] | −156 s [−195, −132] | −228 s [−291, −204] | not measured (disk space) |
+| Billable minutes p50 / mean | 7 / 10.0 | 6 / 5.8 | 23 / 23.6 (round B baseline 7 / 7.3) | 8 / 9.6 | not measured (disk space) |
+| Cost per 1000 runs (mean × 1000) | $59.80 | $34.80 | $141.40 (round B baseline $43.80) | $57.80 | not measured (disk space) |
+| Overhead share p50 | 19.1% | 26.1% | 60.4% (round B baseline 24.2%) | 51.8% | not measured (disk space) |
+| Cache hit rate | n/a | 100% | 100% (480 of 480 lookups) | 100% (212 of 212 lookups) | not measured (disk space) |
 | TIA recall (fault injection) | n/a | n/a | n/a | 47 of 47 (100.0%) | not measured |
-| 95% CI on p95 differences | [PENDING-P6: bootstrap CI on p95 difference, all stages] | | | | |
+| Δ wall-clock p95 vs paired baseline, 95% CI | — | −20m 29s [−30m 32s, −6m 45s] | +5m 54s [−8m 18s, +10m 51s] | −23m 52s [−27m 13s, −9m 44s] | not measured (disk space) |
 
 Sources: baseline, cache and TIA columns from `docs/phase-results/round-a-tables.md`,
 `docs/phase-results/round-a-compare-cache.md`, `docs/phase-results/round-a-compare-optimized.md`; cache hit rate from
@@ -381,7 +391,7 @@ discussing how they would scale on larger workloads.
 
 Described in Section 2.2 (ADR-0006). It also means the git tags do not follow the plan's order: `opt-tia-v1` was
 created at the base of round A, before Phase 3 (the parallel-only stage) was measured.[^p4ci] Tag `opt-parallel-v1`:
-[PENDING-P3: whether tag opt-parallel-v1 has been created and at which commit].
+created on 2026-12-02 at commit `dff97c2`, the commit that adds the Phase 3 results.
 
 ### 5.3 Phase 5 (ephemeral runners) not measured
 
@@ -417,11 +427,11 @@ exact commands.[^p5]
 
 | Item | Phase | Status / plan |
 |---|---|---|
-| Finish replay round B (`ci-parallel.yml` vs baseline, 30 commits) | 3 | Running |
-| Shard-count curve (1, 2, 4, 8) and shard imbalance vs round-robin | 3 | `scripts/shard_curve.py` ready; [PENDING-P3: curve status] |
-| Phase 3 results file and acceptance check (wall-clock p50 ≤ 40% of baseline) | 3 | [PENDING-P3: measured ratio and met / not met] |
+| Finish replay round B (`ci-parallel.yml` vs baseline, 30 commits) | 3 | Done (2026-11-25), 30 paired commits |
+| Shard-count curve (1, 2, 4, 8) and shard imbalance vs round-robin | 3 | Done: 13 dispatches, 3 successful runs per shard count (`docs/phase-results/phase-3-results.md`) |
+| Phase 3 results file and acceptance check (wall-clock p50 ≤ 40% of baseline) | 3 | Done: 58.3% of baseline, **not met** |
 | Separate the effect of selection from parallelism (round B vs round A, each against its own baseline) | 4/6 | After round B |
-| Bootstrap CIs on p95 differences; headline table with CIs for every stage | 6 | [PENDING-P6: CI analysis status] |
+| Bootstrap CIs on p95 differences; headline table with CIs for every stage | 6 | Done: `docs/phase-results/phase-6-results.md` (`python scripts/analyze_experiment.py`, 10,000 resamples, seed 20261125) |
 | Regenerate figures and dashboard from final data | 6/7 | `python scripts/make_figures.py`, `cipro report` |
 | Phase 5 on adequate hardware, or reported as future work | 5 | Future work unless hardware becomes available |
 | Final report, slides, demo video, verified references | 7 | Draft report in `docs/dissertation/final-report.md` |

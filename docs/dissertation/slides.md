@@ -10,8 +10,8 @@ style: |
 ---
 
 <!-- Every number on these slides is copied from a file under docs/phase-results/ or experiments/results/.
-     The source file is on each slide. PENDING-P3 and PENDING-P6 tokens are filled in when replay
-     round B and the Phase 6 analysis are complete. Figures are regenerated with `python scripts/make_figures.py`. -->
+     The source file is on each slide. Round B and Phase 6 values were filled in on 2026-12-02 from
+     phase-3-results.md and phase-6-results.md. Figures are regenerated with `python scripts/make_figures.py`. -->
 
 # Performance Optimization of CI/CD Pipelines Using Parallelization, Caching, and Automated Resource Management
 
@@ -116,31 +116,31 @@ drives the bill.**
 
 | Metric | Baseline (round B) | Parallel + shards |
 |---|---:|---:|
-| Wall-clock p50 | [PENDING-P3: round B baseline wall-clock p50] | [PENDING-P3: ci-parallel.yml wall-clock p50] |
-| Median paired difference, 95% CI | | [PENDING-P3: median paired difference, CI, % reduction] |
-| Billable minutes p50 | [PENDING-P3: round B baseline billable p50] | [PENDING-P3: ci-parallel.yml billable p50] |
-| Cost per 1000 runs (mean) | [PENDING-P3: round B baseline cost per 1000 runs] | [PENDING-P3: ci-parallel.yml cost per 1000 runs] |
+| Wall-clock p50 | 6m 12s | 3m 37s |
+| Median paired difference, 95% CI | | −156 s [−195, −132], 41.7% reduction |
+| Billable minutes p50 | 7 | 23 |
+| Cost per 1000 runs (mean) | $43.80 | $141.40 |
 
 - `shardkit`: longest-processing-time-first bin packing over JUnit durations
-- Shard imbalance, LPT vs round-robin: [PENDING-P3: max − min shard time per suite, LPT vs round-robin]
-- Acceptance (p50 ≤ 40% of baseline): [PENDING-P3: measured ratio, met / not met]
+- Shard imbalance, LPT vs round-robin: planned at 2 shards, integration 2.7 s vs 17.9 s; web unit 0.0 s vs 1.6 s; analytics 0.0 s vs 28.5 s (round-robin computed from the duration snapshot, not measured in CI)
+- Acceptance (p50 ≤ 40% of baseline): 58.3% of baseline, **not met**
 
-<p class="src">Source: [PENDING-P3: docs/phase-results/phase-3-results.md and round B compare file]</p>
+<p class="src">Source: docs/phase-results/phase-3-results.md; round-b-compare-parallel.md; phase-6-results.md (means)</p>
 
 ---
 
 ## Shard count: speed vs billed minutes
 
-[PENDING-P3: shard-count curve figure path (1, 2, 4, 8 shards), from `scripts/shard_curve.py summarize`]
+![Wall-clock and billable minutes vs shards](figures/fig-shard-curve.svg)
 
 | Shards | Wall-clock p50 | Billable minutes p50 |
 |---:|---:|---:|
-| 1 | [PENDING-P3: wall-clock, 1 shard] | [PENDING-P3: billable, 1 shard] |
-| 2 | [PENDING-P3: wall-clock, 2 shards] | [PENDING-P3: billable, 2 shards] |
-| 4 | [PENDING-P3: wall-clock, 4 shards] | [PENDING-P3: billable, 4 shards] |
-| 8 | [PENDING-P3: wall-clock, 8 shards] | [PENDING-P3: billable, 8 shards] |
+| 1 | 3m 48s | 20 |
+| 2 | 3m 41s | 23 |
+| 4 | 3m 41s | 30 |
+| 8 | 3m 28s | 44 |
 
-<p class="src">Source: [PENDING-P3: experiments/results/shard-curve-*.json]</p>
+<p class="src">Source: experiments/results/shard-curve-20261125T123949Z.json (3 successful runs per point)</p>
 
 ---
 
@@ -218,7 +218,7 @@ Overall: 365 s → 137 s, −228 s, CI [−291, −204] (62.5%). Billable minute
   pipeline input)
 - **Faults:** single-site synthetic mutations; one coverage map; staleness not studied
 - **Cost:** list prices, modeled (public-repo minutes are free)
-- **Confidence intervals on p95 differences:** [PENDING-P6: bootstrap CI on p95 differences per stage]
+- **Confidence intervals on p95 differences:** cache −20m 29s [−30m 32s, −6m 45s]; parallel +5m 54s [−8m 18s, +10m 51s]; TIA −23m 52s [−27m 13s, −9m 44s] (phase-6-results.md)
 
 <p class="src">Sources: phase-0-results.md; phase-2-results.md; phase-4-tia-safety.md; ADR-0004</p>
 
@@ -245,9 +245,9 @@ Overall: 365 s → 137 s, −228 s, CI [−291, −204] (62.5%). Billable minute
 
 - **Caching** is the low-risk first step: −13.8% median wall-clock, −42% mean cost, tail almost removed
 - **Parallel + TIA** cut median wall-clock 62.5%, at +1 billable minute per run at the median
-- **Parallel alone:** [PENDING-P3: one-line round B result vs baseline]
+- **Parallel alone:** median wall-clock −41.7% (6m 12s → 3m 37s), billable minutes 7 → 23; the ≤ 40% target was not met (58.3%)
 - **TIA** caught 47 of 47 detectable faults, after a measured miss changed the design
-- Headline table with CIs for every stage: [PENDING-P6: final headline table location]
+- Headline table with CIs for every stage: `docs/phase-results/phase-6-results.md`
 
 **Future work:** Phase 5 on a managed cluster; `cipro` adapters for Jenkins and Azure DevOps; coverage-map staleness;
 predictive test selection.
