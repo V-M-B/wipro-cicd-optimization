@@ -78,3 +78,28 @@ def test_fetch_logs_and_rebuild(tmp_path, monkeypatch):
     c2 = store.connect(db2)
     assert c2.execute("SELECT COUNT(*) FROM jobs").fetchone()[0] == len(jobs)
     assert c2.execute("SELECT run_duration_ms FROM run_timing").fetchone()[0] == 330000
+
+
+def test_logs_export_and_rebuild_roundtrip(tmp_path, capsys):
+    db = tmp_path / "a.sqlite"
+    con = store.connect(db)
+    store.replace_log_events(con, 11, [("cache_hit", "maven-abc", None), ("tests", "pytest", 615.0)])
+    store.replace_log_events(con, 12, [])
+    con.commit()
+    con.close()
+    out = tmp_path / "res" / "log-events-20260101T000000Z.jsonl"
+    assert cli.main(["--db", str(db), "logs-export", "--out", str(out)]) == 0
+    assert len(out.read_text(encoding="utf-8").splitlines()) == 2
+    # archives are never overwritten
+    assert cli.main(["--db", str(db), "logs-export", "--out", str(out)]) == 1
+
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    db2 = tmp_path / "b.sqlite"
+    assert cli.main(["--db", str(db2), "rebuild", "--raw-dir", str(raw), "--log-events-dir", str(out.parent)]) == 0
+    c2 = store.connect(db2)
+    assert store.logs_done(c2, 11) and store.logs_done(c2, 12)
+    assert [tuple(r) for r in c2.execute(
+        "SELECT kind, detail, value FROM log_events WHERE job_id=11 ORDER BY rowid").fetchall()] == [
+        ("cache_hit", "maven-abc", None), ("tests", "pytest", 615.0)]
+    assert "2 jobs" in capsys.readouterr().out

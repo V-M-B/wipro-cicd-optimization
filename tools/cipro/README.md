@@ -34,7 +34,10 @@ cipro report --workflow ci-baseline.yml --workflow ci-optimized.yml --pair ci-ba
 # Immutable, timestamped CSV/JSON export for the dissertation
 cipro export --workflow ci-baseline.yml --label phase0-baseline
 
-# Rebuild the database offline from archived raw JSON
+# Archive the parsed log events (job logs expire on GitHub after the retention period)
+cipro logs-export                 # writes experiments/results/log-events-<UTC stamp>.jsonl, never overwrites
+
+# Rebuild the database offline from archived raw JSON; also loads the latest log-events-*.jsonl
 cipro rebuild
 ```
 
@@ -77,4 +80,4 @@ Step categories are assigned by name in `classify.py` (first matching rule wins)
 cd tools/cipro && pytest --cov=cipro
 ```
 
-52 tests, 96% statement coverage at the time of writing. Smoke-tested against `pallets/flask` (`tests.yaml`).
+63 tests, 97% statement coverage at the time of writing (2026-12-02). Smoke-tested against `pallets/flask` (`tests.yaml`).

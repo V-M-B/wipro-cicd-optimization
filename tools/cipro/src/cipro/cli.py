@@ -16,6 +16,7 @@ from .metrics import step_stats, summarize, workflow_runs
 
 DEFAULT_DB = "experiments/results/cipro.sqlite"
 DEFAULT_RAW = "experiments/results/raw"
+DEFAULT_LOG_EVENTS_DIR = "experiments/results"
 
 
 def _gh(args) -> GitHub:
@@ -60,6 +61,36 @@ def cmd_rebuild(args) -> int:
         _ingest(con, d["workflow"], d["run"], d["jobs"], d.get("timing"))
         n += 1
     print(f"rebuilt {args.db} from {n} raw run files")
+    archives = sorted(Path(args.log_events_dir).glob("log-events-*.jsonl"))
+    if archives:
+        jobs = 0
+        for line in archives[-1].read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                d = json.loads(line)
+                store.replace_log_events(con, d["job_id"], [tuple(e) for e in d["events"]])
+                jobs += 1
+        con.commit()
+        print(f"loaded parsed log events for {jobs} jobs from {archives[-1]}")
+    return 0
+
+
+def cmd_logs_export(args) -> int:
+    """Archive the parsed log events (job logs expire on GitHub; the archive keeps `rebuild` complete)."""
+    con = store.connect(args.db)
+    out = Path(args.out) if args.out else Path(DEFAULT_LOG_EVENTS_DIR) / (
+        f"log-events-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}.jsonl")
+    if out.exists():
+        print(f"{out} exists; archives are never overwritten", file=sys.stderr)
+        return 1
+    out.parent.mkdir(parents=True, exist_ok=True)
+    n = 0
+    with out.open("w", encoding="utf-8", newline="\n") as f:
+        for (job_id,) in con.execute("SELECT job_id FROM logs_fetched ORDER BY job_id").fetchall():
+            events = con.execute(
+                "SELECT kind, detail, value FROM log_events WHERE job_id=? ORDER BY rowid", (job_id,)).fetchall()
+            f.write(json.dumps({"job_id": job_id, "events": [list(e) for e in events]}) + "\n")
+            n += 1
+    print(f"wrote parsed log events for {n} jobs to {out}")
     return 0
 
 
@@ -186,7 +217,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     rb = sub.add_parser("rebuild", help="rebuild the database from archived raw JSON")
     rb.add_argument("--raw-dir", default=DEFAULT_RAW)
+    rb.add_argument("--log-events-dir", default=DEFAULT_LOG_EVENTS_DIR,
+                    help="directory holding log-events-*.jsonl archives (latest one is loaded)")
     rb.set_defaults(func=cmd_rebuild)
+
+    le = sub.add_parser("logs-export", help="archive parsed log events as JSONL for offline rebuilds")
+    le.add_argument("--out", help="output file (default experiments/results/log-events-<UTC stamp>.jsonl)")
+    le.set_defaults(func=cmd_logs_export)
 
     lg = sub.add_parser("logs", help="download job logs and extract cache/test events")
     lg.add_argument("--repo", required=True)
